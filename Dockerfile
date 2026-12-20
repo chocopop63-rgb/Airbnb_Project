@@ -37,14 +37,14 @@ COPY Airbnb_ModelPrediction /app/Airbnb_ModelPrediction
 COPY --from=build /out /app/Airbnb_Web
 # 複製啟動腳本
 COPY deploy/start.sh /app/deploy/start.sh
-# 以 UID 1000 執行：建立使用者並讓其可寫入 App_Data
-RUN useradd -m -u 1000 user && mkdir -p /app/Airbnb_Web/App_Data && chown -R 1000:1000 /app && chmod -R a+rX /opt/uv-python
+# 使用 .NET 映像內建的非 root 使用者 app（UID 由 $APP_UID 提供；Ubuntu 映像的 UID 1000 已被 ubuntu 使用者占用），並讓其可寫入 App_Data
+RUN mkdir -p /app/Airbnb_Web/App_Data && chown -R ${APP_UID}:${APP_UID} /app && chmod -R a+rX /opt/uv-python
 # 切換為非 root 使用者
-USER 1000
+USER ${APP_UID}
 # Python：單執行緒數值運算、限制 malloc arena、繪圖後端不需視窗
 ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=2 MPLBACKEND=Agg PYTHONUNBUFFERED=1
 # .NET：工作站 GC、節省記憶體模式、堆積上限 160 MB；正式環境（不顯示例外細節）
-ENV DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 DOTNET_GCHeapHardLimit=0xA000000 DOTNET_TieredPGO=0 ASPNETCORE_ENVIRONMENT=Production HOME=/home/user
+ENV DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 DOTNET_GCHeapHardLimit=0xA000000 DOTNET_TieredPGO=0 ASPNETCORE_ENVIRONMENT=Production HOME=/home/app
 # 預設對外埠（Render 會以 PORT 環境變數覆寫）
 ENV PORT=7860
 # 宣告對外埠

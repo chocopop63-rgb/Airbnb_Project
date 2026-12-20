@@ -48,12 +48,12 @@ COPY --from=source /repo/Airbnb_ModelPrediction /app/Airbnb_ModelPrediction
 COPY --from=build /out /app/Airbnb_Web
 # 複製啟動腳本
 COPY --from=source /repo/deploy/start.sh /app/deploy/start.sh
-# Spaces 以 UID 1000 執行：建立使用者並讓其可寫入 App_Data 與資料保護金鑰目錄
-RUN useradd -m -u 1000 user && mkdir -p /app/Airbnb_Web/App_Data && chown -R 1000:1000 /app && chmod -R a+rX /opt/uv-python
+# Spaces 以 UID 1000 執行（Ubuntu 映像內建 ubuntu 使用者即為 UID 1000，不需另建）：讓其可寫入 App_Data
+RUN mkdir -p /app/Airbnb_Web/App_Data && chown -R 1000:1000 /app && chmod -R a+rX /opt/uv-python
 # 切換為非 root 使用者
 USER 1000
 # 網站監聽 Spaces 預設埠 7860；正式環境設定（不顯示例外細節）
-ENV HOME=/home/user ASPNETCORE_URLS=http://0.0.0.0:7860 ASPNETCORE_ENVIRONMENT=Production DOTNET_RUNNING_IN_CONTAINER=true
+ENV HOME=/home/ubuntuASPNETCORE_URLS=http://0.0.0.0:7860 ASPNETCORE_ENVIRONMENT=Production DOTNET_RUNNING_IN_CONTAINER=true
 # 宣告對外埠
 EXPOSE 7860
 # 啟動：先推論 API、就緒後再啟動網站
