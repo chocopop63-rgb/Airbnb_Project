@@ -1,0 +1,22 @@
+# =============================================================================
+# render.yaml（Render Blueprint）：以根目錄 Dockerfile 建置單一 Web Service（免費方案）
+# 用途：在 Render 選「New → Blueprint」並連結本 repo，即依此設定建立服務
+# =============================================================================
+services:
+  # 網站 + 推論 API（同一容器）
+  - type: web
+    # 服務名稱（決定網址 https://<name>.onrender.com）
+    name: airbnb-rating-prediction
+    # 以 Dockerfile 建置
+    runtime: docker
+    # 免費方案（512 MB、閒置 15 分鐘休眠）
+    plan: free
+    # 區域：新加坡（離台灣最近）
+    region: singapore
+    # Dockerfile 位置與建置內容
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # main 分支有新 commit 時自動重新部署
+    autoDeploy: true
+    # 健康檢查：網站首頁（推論 API 就緒後網站才會啟動）
+    healthCheckPath: /

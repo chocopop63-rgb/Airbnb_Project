@@ -7,11 +7,15 @@
 | `Airbnb_DataCleaning` | Step 1–6：資料清洗、EDA、資料切分、特徵工程、模型訓練、調參、校準、選模（Python） |
 | `Airbnb_ModelPrediction` | Step 7 推論服務：FastAPI，載入 Step 6 已核准的模型，提供預測、批次預測、模擬、SHAP 解釋 |
 | `Airbnb_Web` | Step 7 網站：ASP.NET Core MVC（.NET 10），資料以 CSV 保存，不使用資料庫；`Tests/` 為 xUnit 測試 |
-| `deploy/` | Hugging Face Spaces 的部署檔（Dockerfile、啟動腳本） |
+| `Dockerfile`、`render.yaml`、`deploy/` | 部署檔：Render（免費方案）、啟動腳本；`deploy/huggingface` 是 Hugging Face Docker Space 的版本（需付費方案） |
 
 ## 線上 Demo
 
-Hugging Face Space：<https://huggingface.co/spaces/__HF_SPACE__>
+Render：<https://airbnb-rating-prediction.onrender.com>
+
+- 免費方案閒置 15 分鐘會休眠，休眠後第一次開啟要等 1–3 分鐘喚醒。
+- 為了放進 512 MB 記憶體，部署版沒有安裝 `shap`，SHAP 解釋改用 LightGBM／XGBoost 內建的 TreeSHAP（`pred_contrib`），兩者算出的值相同。
+- 容器重新啟動時，歷史紀錄（`App_Data`）會清空。
 
 ## 本機執行
 

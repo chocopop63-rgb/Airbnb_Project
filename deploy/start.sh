@@ -15,7 +15,7 @@ cd "$APP_ROOT/Airbnb_ModelPrediction"                           # 切換到推�
 API_PID=$!                                                      # 記錄程序 ID
 
 echo "[start] 等待推論服務就緒…"                                  # 提示訊息
-for i in $(seq 1 180); do                                       # 最多等待 180 × 2 秒
+for i in $(seq 1 450); do                                       # 最多等待 450 × 2 秒（免費方案 CPU 很少，載入套件與模型較慢）
     if "$PY" -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8001/health/ready', timeout=2).status == 200 else 1)" 2>/dev/null; then  # 呼叫就緒檢查
         echo "[start] 推論服務已就緒（${i}）"                     # 就緒
         break                                                   # 離開迴圈
@@ -28,4 +28,5 @@ for i in $(seq 1 180); do                                       # 最多等待 1
 done
 
 cd "$APP_ROOT/Airbnb_Web"                                       # 切換到網站發布目錄（ContentRoot，TrainingRoot 以此解析）
+export ASPNETCORE_URLS="http://0.0.0.0:${PORT:-7860}"           # 監聽平台指定的埠（Render 提供 PORT；未提供時用 7860）
 exec dotnet Airbnb_Web.dll                                      # 以前景程序啟動網站（接收容器停止訊號）

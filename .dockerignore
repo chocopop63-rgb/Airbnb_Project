@@ -1,0 +1,11 @@
+# Docker 建置時排除：本機虛擬環境、建置輸出、執行資料、文件與版本控制資料夾
+**/env/
+**/bin/
+**/obj/
+**/__pycache__/
+**/.pytest_cache/
+**/TestResults/
+Airbnb_Web/App_Data/
+Airbnb_DataCleaning/VibeCode_Info/
+.vs/
+.git/
