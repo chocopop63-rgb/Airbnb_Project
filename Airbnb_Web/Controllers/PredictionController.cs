@@ -122,6 +122,7 @@ public class PredictionController : AppControllerBase // 繼承共用基底
         if (!AppPaths.IsValidId(jobId)) return BadRequest(); // 非法 job_id
         var vm = NewBatchVm(experimentId); // 檢視模型
         await FillModelsAsync(vm, ct); // 模型選單
+        if (!ModelState.IsValid) return View("Batch", vm); // 指定模型不可用：不執行、不改用其他模型
         try // 執行
         {
             vm.Job = await _batch.RunAsync(jobId, vm.ExperimentId, ct); // 執行批次

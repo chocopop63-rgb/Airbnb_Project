@@ -27,7 +27,14 @@ public abstract class AppControllerBase : Controller // 繼承 MVC Controller
             vm.Models = models.Models.Where(m => m.Status == "ready").ToList(); // 只列出可用模型
             vm.Options = models.Options; // 下拉選項
             vm.RunId = models.RunId; // 版本
-            if (string.IsNullOrEmpty(vm.ExperimentId) || vm.Models.All(m => m.ExperimentId != vm.ExperimentId)) vm.ExperimentId = models.DefaultExperiment; // 未選或不合法時用預設
+            if (string.IsNullOrEmpty(vm.ExperimentId)) vm.ExperimentId = models.DefaultExperiment; // 未指定模型時才用預設
+            else if (vm.Models.All(m => m.ExperimentId != vm.ExperimentId)) // 指定的模型不存在或未就緒
+            {
+                if (HttpMethods.IsPost(Request.Method)) // 送出推論時：不可默默改用其他模型（08 文件規則）
+                    ModelState.AddModelError(nameof(vm.ExperimentId), $"模型 {vm.ExperimentId} 目前不可用，請改選其他模型；系統不會自動改用其他模型"); // 顯示錯誤並停止推論
+                else // 開啟頁面時（連結帶入的模型不可用）：下拉選單改為預設模型，使用者看得到實際選擇
+                    vm.ExperimentId = models.DefaultExperiment; // 選單預選預設模型
+            }
         }
         catch (PredictionApiException ex) // API 不可用
         {

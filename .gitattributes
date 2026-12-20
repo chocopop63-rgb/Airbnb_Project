@@ -7,3 +7,5 @@ Dockerfile text eol=lf
 # 模型與圖片為二進位，不做換行轉換
 *.joblib binary
 *.png binary
+# Step 1–6 產出（Datas）逐位元組保存：推論服務會核對 schema.json / metadata.json 等檔案的 SHA256，換行被轉換就會驗證失敗
+Airbnb_DataCleaning/Datas/** -text
