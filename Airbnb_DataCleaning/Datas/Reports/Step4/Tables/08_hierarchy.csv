@@ -1,0 +1,215 @@
+﻿neighbourhood,neighbourhood_group,n_groups,n_rows
+Wakefield,Bronx,1,39
+Mott Haven,Bronx,1,37
+Williamsbridge,Bronx,1,34
+Kingsbridge,Bronx,1,33
+Fordham,Bronx,1,24
+Concourse,Bronx,1,21
+Longwood,Bronx,1,21
+Norwood,Bronx,1,20
+Allerton,Bronx,1,19
+Belmont,Bronx,1,16
+Clason Point,Bronx,1,16
+Pelham Gardens,Bronx,1,16
+Concourse Village,Bronx,1,15
+Hunts Point,Bronx,1,15
+Baychester,Bronx,1,14
+Claremont Village,Bronx,1,14
+Mount Hope,Bronx,1,14
+Throgs Neck,Bronx,1,14
+Melrose,Bronx,1,13
+Morris Park,Bronx,1,11
+Edenwald,Bronx,1,10
+Parkchester,Bronx,1,10
+Schuylerville,Bronx,1,10
+Morris Heights,Bronx,1,9
+Port Morris,Bronx,1,8
+Unionport,Bronx,1,8
+Fieldston,Bronx,1,7
+Soundview,Bronx,1,7
+Van Nest,Bronx,1,7
+Bronxdale,Bronx,1,6
+Highbridge,Bronx,1,6
+Pelham Bay,Bronx,1,6
+Co-op City,Bronx,1,5
+East Morrisania,Bronx,1,5
+Westchester Square,Bronx,1,5
+Woodlawn,Bronx,1,5
+City Island,Bronx,1,4
+Morrisania,Bronx,1,4
+Mount Eden,Bronx,1,4
+Tremont,Bronx,1,4
+Eastchester,Bronx,1,3
+Olinville,Bronx,1,3
+Castle Hill,Bronx,1,2
+North Riverdale,Bronx,1,2
+Spuyten Duyvil,Bronx,1,2
+University Heights,Bronx,1,2
+West Farms,Bronx,1,1
+Bedford-Stuyvesant,Brooklyn,1,899
+Williamsburg,Brooklyn,1,536
+Bushwick,Brooklyn,1,407
+Crown Heights,Brooklyn,1,396
+East Flatbush,Brooklyn,1,227
+Flatbush,Brooklyn,1,166
+East New York,Brooklyn,1,165
+Greenpoint,Brooklyn,1,161
+Prospect-Lefferts Gardens,Brooklyn,1,119
+Canarsie,Brooklyn,1,117
+Clinton Hill,Brooklyn,1,111
+Sunset Park,Brooklyn,1,105
+Fort Greene,Brooklyn,1,104
+Park Slope,Brooklyn,1,96
+Cypress Hills,Brooklyn,1,94
+Brownsville,Brooklyn,1,61
+Carroll Gardens,Brooklyn,1,55
+Prospect Heights,Brooklyn,1,52
+Gowanus,Brooklyn,1,51
+South Slope,Brooklyn,1,46
+Bay Ridge,Brooklyn,1,43
+Sheepshead Bay,Brooklyn,1,41
+Flatlands,Brooklyn,1,39
+Kensington,Brooklyn,1,39
+Windsor Terrace,Brooklyn,1,33
+Midwood,Brooklyn,1,31
+Borough Park,Brooklyn,1,28
+Boerum Hill,Brooklyn,1,27
+Brooklyn Heights,Brooklyn,1,24
+Brighton Beach,Brooklyn,1,21
+Bensonhurst,Brooklyn,1,20
+Gravesend,Brooklyn,1,19
+Fort Hamilton,Brooklyn,1,17
+Bath Beach,Brooklyn,1,15
+Cobble Hill,Brooklyn,1,15
+Red Hook,Brooklyn,1,14
+Sea Gate,Brooklyn,1,12
+Coney Island,Brooklyn,1,10
+DUMBO,Brooklyn,1,10
+Downtown Brooklyn,Brooklyn,1,10
+Bergen Beach,Brooklyn,1,8
+Dyker Heights,Brooklyn,1,8
+Vinegar Hill,Brooklyn,1,7
+Manhattan Beach,Brooklyn,1,5
+Columbia St,Brooklyn,1,4
+Gerritsen Beach,Brooklyn,1,2
+Mill Basin,Brooklyn,1,2
+Navy Yard,Brooklyn,1,1
+Harlem,Manhattan,1,649
+Hell's Kitchen,Manhattan,1,472
+Upper East Side,Manhattan,1,448
+Midtown,Manhattan,1,405
+Upper West Side,Manhattan,1,344
+East Village,Manhattan,1,239
+East Harlem,Manhattan,1,219
+Chelsea,Manhattan,1,189
+Washington Heights,Manhattan,1,180
+Lower East Side,Manhattan,1,154
+West Village,Manhattan,1,125
+Financial District,Manhattan,1,113
+Murray Hill,Manhattan,1,107
+Kips Bay,Manhattan,1,101
+Gramercy,Manhattan,1,86
+Chinatown,Manhattan,1,84
+SoHo,Manhattan,1,70
+Theater District,Manhattan,1,68
+Little Italy,Manhattan,1,45
+Inwood,Manhattan,1,43
+Greenwich Village,Manhattan,1,42
+Nolita,Manhattan,1,40
+Morningside Heights,Manhattan,1,31
+Tribeca,Manhattan,1,30
+Flatiron District,Manhattan,1,24
+Battery Park City,Manhattan,1,18
+Roosevelt Island,Manhattan,1,15
+Two Bridges,Manhattan,1,11
+Stuyvesant Town,Manhattan,1,6
+Civic Center,Manhattan,1,5
+NoHo,Manhattan,1,5
+Marble Hill,Manhattan,1,4
+Astoria,Queens,1,247
+Flushing,Queens,1,195
+Long Island City,Queens,1,160
+Jamaica,Queens,1,150
+East Elmhurst,Queens,1,125
+Ridgewood,Queens,1,104
+Woodside,Queens,1,104
+Ditmars Steinway,Queens,1,84
+Sunnyside,Queens,1,84
+Jackson Heights,Queens,1,83
+St. Albans,Queens,1,76
+Elmhurst,Queens,1,73
+Springfield Gardens,Queens,1,65
+Richmond Hill,Queens,1,58
+Rosedale,Queens,1,47
+Forest Hills,Queens,1,45
+Maspeth,Queens,1,42
+Arverne,Queens,1,39
+Rockaway Beach,Queens,1,39
+Woodhaven,Queens,1,39
+South Ozone Park,Queens,1,38
+Queens Village,Queens,1,36
+Corona,Queens,1,35
+Laurelton,Queens,1,32
+Ozone Park,Queens,1,29
+Glendale,Queens,1,25
+Rego Park,Queens,1,24
+Briarwood,Queens,1,23
+College Point,Queens,1,23
+Jamaica Estates,Queens,1,22
+Cambria Heights,Queens,1,20
+Far Rockaway,Queens,1,20
+Fresh Meadows,Queens,1,19
+Bayside,Queens,1,18
+Hollis,Queens,1,14
+Middle Village,Queens,1,14
+Howard Beach,Queens,1,13
+Whitestone,Queens,1,11
+Kew Gardens Hills,Queens,1,10
+Bayswater,Queens,1,9
+Kew Gardens,Queens,1,9
+Bellerose,Queens,1,7
+Edgemere,Queens,1,7
+Belle Harbor,Queens,1,4
+Jamaica Hills,Queens,1,4
+Douglaston,Queens,1,3
+Holliswood,Queens,1,3
+Bay Terrace,Queens,1,2
+Neponsit,Queens,1,1
+St. George,Staten Island,1,22
+Tompkinsville,Staten Island,1,20
+Mariners Harbor,Staten Island,1,12
+Clifton,Staten Island,1,10
+West Brighton,Staten Island,1,9
+Shore Acres,Staten Island,1,8
+Stapleton,Staten Island,1,8
+Arrochar,Staten Island,1,7
+Grant City,Staten Island,1,7
+New Brighton,Staten Island,1,6
+Concord,Staten Island,1,5
+Midland Beach,Staten Island,1,5
+Randall Manor,Staten Island,1,5
+Port Richmond,Staten Island,1,4
+Prince's Bay,Staten Island,1,4
+Arden Heights,Staten Island,1,3
+Castleton Corners,Staten Island,1,3
+Great Kills,Staten Island,1,3
+Grymes Hill,Staten Island,1,3
+New Dorp Beach,Staten Island,1,3
+Bull's Head,Staten Island,1,2
+Eltingville,Staten Island,1,2
+Emerson Hill,Staten Island,1,2
+Graniteville,Staten Island,1,2
+Huguenot,Staten Island,1,2
+New Springville,Staten Island,1,2
+Richmondtown,Staten Island,1,2
+Rosebank,Staten Island,1,2
+Silver Lake,Staten Island,1,2
+South Beach,Staten Island,1,2
+Tottenville,Staten Island,1,2
+Westerleigh,Staten Island,1,2
+Woodrow,Staten Island,1,2
+Dongan Hills,Staten Island,1,1
+Howland Hook,Staten Island,1,1
+Rossville,Staten Island,1,1
+Todt Hill,Staten Island,1,1
+Willowbrook,Staten Island,1,1

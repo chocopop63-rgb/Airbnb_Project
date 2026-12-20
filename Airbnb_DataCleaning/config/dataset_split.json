@@ -1,0 +1,61 @@
+{
+  "_description": "Step 3 分層群組切分設定（依 04_Airbnb_Step3_分層群組切分Pipeline流程框架）；驗收門檻為預先設定值，不得在看到結果後調整",
+  "split_method": "stratified_group",
+  "target_column": "rating_label",
+  "group_column": "host_id",
+  "id_column": "id",
+  "rating_column": "rating",
+  "rating_status_column": "rating_status",
+  "split_column": "dataset_split",
+  "rating_threshold": 4.49,
+  "rating_range": [1.0, 5.0],
+  "labeled_status": ["Rated"],
+  "unlabeled_status": ["New", "No rating"],
+  "random_state": 42,
+  "n_splits": 20,
+  "fold_allocation": {
+    "Train": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    "Validation": [14, 15, 16],
+    "Test": [17, 18, 19]
+  },
+  "target_ratio": {
+    "Train": 0.70,
+    "Validation": 0.15,
+    "Test": 0.15
+  },
+  "split_tolerance_pp": 2.0,
+  "label_tolerance_pp": 0.5,
+  "numeric_features": [
+    "latitude",
+    "longitude",
+    "price",
+    "minimum_nights",
+    "calculated_host_listings_count",
+    "availability_365",
+    "bedrooms",
+    "beds",
+    "baths"
+  ],
+  "categorical_features": [
+    "neighbourhood_group",
+    "neighbourhood",
+    "room_type",
+    "license"
+  ],
+  "binary_features": [
+    "is_Studio"
+  ],
+  "excluded_from_X": [
+    "id",
+    "host_id",
+    "rating",
+    "rating_status",
+    "rating_label"
+  ],
+  "expected_counts": {
+    "total": 20758,
+    "labeled": 17006,
+    "unlabeled": 3752
+  },
+  "run_method_comparison": true
+}

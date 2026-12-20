@@ -1,0 +1,83 @@
+@* ============================================================================
+   Prediction/Batch.cshtml：批次預測：下載範本 → 上傳 CSV → 預覽驗證 → 執行 → 下載結果與錯誤列
+   依據：08 文件 7.7 批次預測、7.9 Uploads / Predictions
+   ============================================================================ *@
+@model BatchViewModel
+@{
+    ViewData["Title"] = "批次預測"; // 頁面標題
+}
+<h1 class="h3 mb-3">批次預測</h1> @* 標題 *@
+<div asp-validation-summary="All" class="text-danger small"></div> @* 錯誤摘要 *@
+<div class="card mb-3"><div class="card-body"> @* 步驟 1：上傳 *@
+    <h2 class="h6">1. 上傳 CSV</h2> @* 標題 *@
+    <p class="small text-muted mb-2">必要欄位為 14 個業務欄位；id、host_id 可選（只供追溯），rating 等其他欄位會被忽略。上限 @(Model.MaxUploadBytes / 1024 / 1024) MB、@Model.MaxBatchRows 列。<a asp-action="Template">下載範本</a></p> @* 規則說明 *@
+    <form method="post" asp-action="Upload" enctype="multipart/form-data" class="js-once"> @* 上傳表單 *@
+        <partial name="_ModelSelect" model="Model" /> @* 模型切換 *@
+        <div class="input-group"> @* 檔案欄 *@
+            <input class="form-control" type="file" name="file" accept=".csv,text/csv" required /> @* 檔案 *@
+            <button class="btn btn-primary" type="submit">上傳並預覽</button> @* 送出 *@
+        </div>
+    </form>
+</div></div>
+@if (Model.Preview is { } p) // 有預覽
+{
+    <div class="card mb-3"><div class="card-body"> @* 步驟 2：預覽 *@
+        <h2 class="h6">2. 預覽：@p.FileName（共 @p.TotalRows 列）</h2> @* 標題 *@
+        @if (p.MissingColumns.Count > 0) // 缺少欄位
+        {
+            <div class="alert alert-danger small">缺少必要欄位：@string.Join(", ", p.MissingColumns)</div> @* 錯誤 *@
+        }
+        @if (p.ExtraColumns.Count > 0) // 額外欄位
+        {
+            <div class="alert alert-secondary small">以下欄位會被忽略：@string.Join(", ", p.ExtraColumns)</div> @* 提示 *@
+        }
+        <div class="table-responsive"><table class="table table-sm table-striped small"> @* 預覽表 *@
+            <thead><tr><th>列</th><th>id</th>@foreach (var c in BatchPredictionService.RequiredColumns) { <th>@c</th> }</tr></thead> @* 標題列 *@
+            <tbody>
+                @foreach (var r in p.Rows) // 逐一預覽列
+                {
+                    <tr><td>@r.RowNumber</td><td>@r.Id</td>@foreach (var c in BatchPredictionService.RequiredColumns) { <td>@(r.Listing.GetValueOrDefault(c))</td> }</tr> @* 資料列 *@
+                }
+            </tbody>
+        </table></div>
+        @if (p.CanRun) // 可執行
+        {
+            <form method="post" asp-action="Run" class="js-once"> @* 執行表單 *@
+                <input type="hidden" name="jobId" value="@p.JobId" /> @* 任務 ID *@
+                <input type="hidden" name="experimentId" value="@Model.ExperimentId" /> @* 模型 *@
+                <button class="btn btn-success" type="submit">3. 執行批次預測（@Model.ExperimentId）</button> @* 送出 *@
+            </form>
+        }
+    </div></div>
+}
+@if (Model.Job is { } j) // 已完成
+{
+    <div class="card mb-3"><div class="card-body"> @* 結果 *@
+        <h2 class="h6">結果：任務 <code>@j.JobId</code></h2> @* 標題 *@
+        <p class="mb-2">模型 @j.ExperimentId｜run_id @j.RunId｜總列數 @j.TotalRows｜成功 <span class="text-success">@j.SuccessRows</span>｜失敗 <span class="text-danger">@j.ErrorRows</span></p> @* 摘要 *@
+        <a class="btn btn-outline-primary btn-sm" asp-action="Download" asp-route-jobId="@j.JobId" asp-route-kind="results">下載 results.csv</a> @* 下載結果 *@
+        <a class="btn btn-outline-danger btn-sm" asp-action="Download" asp-route-jobId="@j.JobId" asp-route-kind="errors">下載 errors.csv</a> @* 下載錯誤 *@
+        <div class="table-responsive mt-3"><table class="table table-sm small"> @* 結果預覽 *@
+            <thead><tr><th>列</th><th>id</th><th>低分機率</th><th>類別</th><th>警示</th><th></th></tr></thead> @* 標題列 *@
+            <tbody>
+                @foreach (var r in Model.ResultPreview) // 逐一結果
+                {
+                    <tr><td>@r.RowNumber</td><td>@r.Id</td><td>@r.ProbLow.ToString("P2")</td><td class="@(r.PredictedRatingLabel == 0 ? "text-danger" : "text-success")">@(r.PredictedRatingLabel == 0 ? "低分" : "高分")</td><td><code class="small">@r.WarningCodes</code></td><td><a asp-controller="Explain" asp-action="Details" asp-route-id="@r.PredictionId">XAI</a></td></tr> @* 資料列 *@
+                }
+            </tbody>
+        </table></div>
+        @if (Model.ErrorPreview.Count > 0) // 有錯誤列
+        {
+            <h3 class="h6 text-danger">錯誤列</h3> @* 標題 *@
+            <table class="table table-sm small"> @* 錯誤表 *@
+                <thead><tr><th>列</th><th>id</th><th>代碼</th><th>欄位</th><th>原因</th></tr></thead> @* 標題列 *@
+                <tbody>
+                    @foreach (var e in Model.ErrorPreview) // 逐一錯誤
+                    {
+                        <tr><td>@e.RowNumber</td><td>@e.Id</td><td>@e.ErrorCode</td><td>@e.Field</td><td>@e.Message</td></tr> @* 資料列 *@
+                    }
+                </tbody>
+            </table>
+        }
+    </div></div>
+}

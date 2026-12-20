@@ -1,0 +1,12 @@
+﻿metric,value
+rows,11908.0
+columns,20.0
+numeric_features,9.0
+categorical_features,5.0
+model_input_features,14.0
+excluded_columns,6.0
+unique_id,11908.0
+unique_host_id,7614.0
+duplicate_rows,0.0
+total_missing_cells,1077.0
+memory_mb,5.2324

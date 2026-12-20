@@ -1,0 +1,55 @@
+@* ============================================================================
+   History/Index.cshtml：推論歷史：依日期、模型、房源、來源、類別篩選，分頁瀏覽並匯出 CSV
+   依據：08 文件 7.7 歷史
+   ============================================================================ *@
+@model HistoryViewModel
+@{
+    ViewData["Title"] = "推論歷史"; // 頁面標題
+    var f = Model.Filter; // 篩選條件
+    var routes = new Dictionary<string, string?> // 篩選條件路由值（分頁與匯出共用）
+    {
+        ["From"] = f.From?.ToString("yyyy-MM-dd"), ["To"] = f.To?.ToString("yyyy-MM-dd"), ["ExperimentId"] = f.ExperimentId, // 日期與模型
+        ["ListingKey"] = f.ListingKey, ["Source"] = f.Source, ["PredictedLabel"] = f.PredictedLabel?.ToString(), // 房源、來源、類別
+    }; // 結束字典
+    string SourceText(string s) => s switch { "single" => "單筆", "batch" => "批次", "simulation" => "模擬", "revision" => "修訂", _ => s }; // 來源中文
+}
+<h1 class="h3 mb-3">推論歷史</h1> @* 標題 *@
+<form method="get" asp-action="Index" class="row g-2 align-items-end small mb-3"> @* 篩選表單 *@
+    <div class="col-md-2"><label class="form-label" for="From">起日</label><input class="form-control form-control-sm" type="date" id="From" name="From" value="@routes["From"]" /></div> @* 起日 *@
+    <div class="col-md-2"><label class="form-label" for="To">迄日</label><input class="form-control form-control-sm" type="date" id="To" name="To" value="@routes["To"]" /></div> @* 迄日 *@
+    <div class="col-md-2"><label class="form-label" for="ExperimentId">模型</label> @* 模型 *@
+        <select class="form-select form-select-sm" id="ExperimentId" name="ExperimentId"><option value="">全部</option>@foreach (var m in Model.Models) { <option value="@m.ExperimentId" selected="@(m.ExperimentId == f.ExperimentId)">@m.ExperimentId</option> }</select></div> @* 選項 *@
+    <div class="col-md-2"><label class="form-label" for="ListingKey">房源鍵</label><input class="form-control form-control-sm" id="ListingKey" name="ListingKey" value="@f.ListingKey" /></div> @* 房源 *@
+    <div class="col-md-1"><label class="form-label" for="Source">來源</label> @* 來源 *@
+        <select class="form-select form-select-sm" id="Source" name="Source"><option value="">全部</option>@foreach (var s in new[] { "single", "batch", "simulation", "revision" }) { <option value="@s" selected="@(s == f.Source)">@SourceText(s)</option> }</select></div> @* 選項 *@
+    <div class="col-md-1"><label class="form-label" for="PredictedLabel">類別</label> @* 類別 *@
+        <select class="form-select form-select-sm" id="PredictedLabel" name="PredictedLabel"><option value="">全部</option><option value="0" selected="@(f.PredictedLabel == 0)">低分</option><option value="1" selected="@(f.PredictedLabel == 1)">高分</option></select></div> @* 選項 *@
+    <div class="col-md-1"><button class="btn btn-primary btn-sm w-100" type="submit">查詢</button></div> @* 查詢 *@
+    <div class="col-md-1"><a class="btn btn-outline-secondary btn-sm w-100" asp-action="Export" asp-all-route-data="routes">匯出</a></div> @* 匯出 *@
+</form>
+<p class="small text-muted">共 @Model.Total 筆（第 @Model.Page / @Model.TotalPages 頁）</p> @* 筆數 *@
+<div class="table-responsive"><table class="table table-sm table-hover small align-middle"> @* 歷史表 *@
+    <thead><tr><th>時間</th><th>來源</th><th>房源鍵</th><th>模型</th><th>低分機率</th><th>類別</th><th>警示</th><th></th></tr></thead> @* 標題列 *@
+    <tbody>
+        @foreach (var h in Model.Rows) // 逐一紀錄
+        {
+            <tr>
+                <td>@h.CreatedAt[..Math.Min(19, h.CreatedAt.Length)].Replace('T', ' ')</td> @* 時間 *@
+                <td>@SourceText(h.Source)</td> @* 來源 *@
+                <td>@(string.IsNullOrEmpty(h.ListingKey) ? "（新房源）" : h.ListingKey)</td> @* 房源 *@
+                <td>@h.ExperimentId</td> @* 模型 *@
+                <td>@h.ProbLow.ToString("P2")</td> @* 機率 *@
+                <td class="@(h.PredictedRatingLabel == 0 ? "text-danger" : "text-success")">@(h.PredictedRatingLabel == 0 ? "低分" : "高分")</td> @* 類別 *@
+                <td><code class="small">@h.WarningCodes</code></td> @* 警示 *@
+                <td class="text-nowrap"><a asp-action="Details" asp-route-id="@h.PredictionId">明細</a> · <a asp-controller="Explain" asp-action="Details" asp-route-id="@h.PredictionId">XAI</a></td> @* 連結 *@
+            </tr>
+        }
+    </tbody>
+</table></div>
+<nav aria-label="分頁"><ul class="pagination pagination-sm"> @* 分頁 *@
+    @for (var i = Math.Max(1, Model.Page - 4); i <= Math.Min(Model.TotalPages, Model.Page + 4); i++) // 顯示鄰近頁碼
+    {
+        var pageRoutes = new Dictionary<string, string?>(routes) { ["page"] = i.ToString() }; // 該頁路由
+        <li class="page-item @(i == Model.Page ? "active" : "")"><a class="page-link" asp-action="Index" asp-all-route-data="pageRoutes">@i</a></li> @* 頁碼 *@
+    }
+</ul></nav>

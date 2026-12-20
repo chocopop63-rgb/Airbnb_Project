@@ -1,0 +1,344 @@
+{
+  "_description": "Step 6 模型訓練設定（依 07_Airbnb_Step6_模型訓練Pipeline流程框架 修訂版：A1 單一特徵方案）；本專案資料根目錄為 Datas/；權重於每次 fit 依該次 y 動態計算，不寫死於此檔",
+  "split_dir": "Datas/Processed/Split",
+  "feature_dir": "Datas/Processed/Features",
+  "step5_artifact_dir": "Datas/Artifacts/Step5",
+  "step5_manifest_path": "Datas/Reports/Step5/feature_manifest.json",
+  "feature_config_path": "config/feature_engineering.json",
+  "model_dir": "Datas/Artifacts/Step6",
+  "report_dir": "Datas/Reports/Step6",
+  "prediction_dir": "Datas/Processed/Predictions/Step6",
+  "split_files": {
+    "Train": "train.csv",
+    "Validation": "validation.csv",
+    "Test": "test.csv",
+    "Predict": "predict.csv"
+  },
+  "row_files": {
+    "Train": "train_rows.csv",
+    "Validation": "validation_rows.csv",
+    "Test": "test_rows.csv",
+    "Predict": "predict_rows.csv"
+  },
+  "variants": [
+    "A1"
+  ],
+  "allowed_variants": [
+    "A1"
+  ],
+  "target": "rating_label",
+  "group": "host_id",
+  "id_column": "id",
+  "forbidden_columns": [
+    "id",
+    "host_id",
+    "rating",
+    "rating_status",
+    "rating_label",
+    "dataset_split",
+    "row_number"
+  ],
+  "class_mapping": {
+    "0": "low",
+    "1": "high"
+  },
+  "baselines": [
+    "most_frequent",
+    "stratified",
+    "prior"
+  ],
+  "models": [
+    "xgboost",
+    "lightgbm"
+  ],
+  "weights": [
+    "none",
+    "balanced"
+  ],
+  "model_codes": {
+    "xgboost": "M02",
+    "lightgbm": "M03"
+  },
+  "weight_codes": {
+    "none": "A",
+    "balanced": "B"
+  },
+  "random_state": 42,
+  "device": "cpu",
+  "n_jobs": 8,
+  "initial_params": {
+    "xgboost": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "max_depth": 4,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 1,
+      "reg_lambda": 1,
+      "reg_alpha": 0,
+      "gamma": 0
+    },
+    "lightgbm": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "max_depth": 4,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "min_child_samples": 20,
+      "reg_lambda": 1,
+      "reg_alpha": 0,
+      "min_split_gain": 0
+    }
+  },
+  "search_space": {
+    "xgboost": {
+      "n_estimators": [
+        200,
+        300,
+        500,
+        700
+      ],
+      "learning_rate": [
+        0.03,
+        0.05,
+        0.1
+      ],
+      "max_depth": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "min_child_weight": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "reg_lambda": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reg_alpha": [
+        0,
+        0.1,
+        1
+      ],
+      "gamma": [
+        0,
+        0.1,
+        0.5
+      ],
+      "subsample": [
+        0.7,
+        0.8,
+        1.0
+      ],
+      "colsample_bytree": [
+        0.7,
+        0.8,
+        1.0
+      ]
+    },
+    "lightgbm": {
+      "n_estimators": [
+        200,
+        300,
+        500,
+        700
+      ],
+      "learning_rate": [
+        0.03,
+        0.05,
+        0.1
+      ],
+      "max_depth": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "num_leaves": [
+        7,
+        15,
+        31
+      ],
+      "min_child_samples": [
+        20,
+        50,
+        80,
+        100
+      ],
+      "reg_lambda": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "reg_alpha": [
+        0,
+        0.1,
+        1
+      ],
+      "min_split_gain": [
+        0,
+        0.01,
+        0.1
+      ],
+      "subsample": [
+        0.7,
+        0.8,
+        1.0
+      ],
+      "colsample_bytree": [
+        0.7,
+        0.8,
+        1.0
+      ]
+    }
+  },
+  "fixed_params": {
+    "xgboost": {},
+    "lightgbm": {
+      "subsample_freq": 1
+    }
+  },
+  "previous_best": {
+    "_description": "歷史批次 20261220_183449 的 A1 實際選出參數（anchor，非本次新結果）；未列出的 reg_alpha、gamma、min_split_gain 固定為 0",
+    "source_run_id": "20261220_183449",
+    "source_table": "Datas/Reports/Step6/20261220_183449/Tables/model_comparison.csv",
+    "A1-M02-A": {
+      "n_estimators": 300,
+      "learning_rate": 0.1,
+      "max_depth": 6,
+      "min_child_weight": 5,
+      "reg_lambda": 5,
+      "reg_alpha": 0,
+      "gamma": 0,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "A1-M02-B": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "min_child_weight": 3,
+      "reg_lambda": 1,
+      "reg_alpha": 0,
+      "gamma": 0,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "A1-M03-A": {
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "num_leaves": 31,
+      "min_child_samples": 50,
+      "reg_lambda": 5,
+      "reg_alpha": 0,
+      "min_split_gain": 0,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8
+    },
+    "A1-M03-B": {
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "num_leaves": 31,
+      "min_child_samples": 50,
+      "reg_lambda": 5,
+      "reg_alpha": 0,
+      "min_split_gain": 0,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8
+    }
+  },
+  "cv": {
+    "type": "stratified_group",
+    "n_splits": 5,
+    "shuffle": true
+  },
+  "tuning": {
+    "method": "random",
+    "n_iter": 20,
+    "primary_metric": "ap_low",
+    "score_threshold": 0.5,
+    "include_previous_best": true,
+    "sort_rule": [
+      "cv_ap_low_mean desc",
+      "cv_roc_auc_low_mean desc",
+      "cv_ap_low_std asc",
+      "complexity asc",
+      "trial asc"
+    ]
+  },
+  "calibration": {
+    "methods": [
+      "raw",
+      "sigmoid"
+    ],
+    "fit_source": "train_oof",
+    "selection_metric": "brier",
+    "n_bins": 10,
+    "logit_clip": 1e-06
+  },
+  "threshold": {
+    "min": 0.05,
+    "max": 0.95,
+    "step": 0.01,
+    "default": 0.5,
+    "metric": "macro_f1",
+    "event_label": 0
+  },
+  "selection": {
+    "rank_sum": [
+      "macro_f1",
+      "brier"
+    ]
+  },
+  "qc": {
+    "strict_regression": true,
+    "test_after_lock": true,
+    "expected_features": 124,
+    "low_recall_warn": 0.3,
+    "shift_warn": 0.05,
+    "tolerance": 1e-09
+  },
+  "test_reuse": {
+    "reused": true,
+    "previous_run_id": "20261220_183449",
+    "note": "Test 已於前次批次 20261220_183449 檢視；本次為重用測試集的比較結果，不是全新獨立驗證"
+  },
+  "figure_dpi": 150,
+  "reference_values": {
+    "_description": "本次資料版本的回歸參考值（07 文件第 1 節）；不符時記錄 WARN",
+    "rows": {
+      "Train": 11908,
+      "Validation": 2549,
+      "Test": 2549,
+      "Predict": 3752
+    },
+    "labels": {
+      "Train": [
+        1669,
+        10239
+      ],
+      "Validation": [
+        355,
+        2194
+      ],
+      "Test": [
+        356,
+        2193
+      ]
+    },
+    "predict_host_overlap": 716
+  }
+}

@@ -1,0 +1,125 @@
+﻿rank,feature,kind,mutual_info,mi_zero
+1,log_calculated_host_listings_count,numeric,0.022300932442804067,False
+2,longitude,numeric,0.019757140766516024,False
+3,latitude,numeric,0.017456985119627344,False
+4,is_multi_listing_host,binary,0.009706479095156803,False
+5,log_price_per_effective_bedroom,numeric,0.00839396110262669,False
+6,minimum_nights,numeric,0.008161338998675438,False
+7,license_Exempt,binary,0.006447498708115437,False
+8,neighbourhood_group_Brooklyn,binary,0.005391865670123369,False
+9,availability_365,numeric,0.005231578939857151,False
+10,neighbourhood_group_Manhattan,binary,0.0047628248107390025,False
+11,log_beds,numeric,0.004718206292854132,False
+12,license_License,binary,0.004099178897121466,False
+13,log_baths,numeric,0.0036376060887854944,False
+14,log_price,numeric,0.0025784316183565803,False
+15,neighbourhood_Midtown,binary,0.0016716075027565641,False
+16,neighbourhood_Hell's Kitchen,binary,0.0016294690740142823,False
+17,room_type_Entire home/apt,binary,0.0014931518195715754,False
+18,log_price_per_bed,numeric,0.0013805292135620206,False
+19,room_type_Hotel room,binary,0.0012348941736564749,False
+20,license_No License,binary,0.0010877749859152935,False
+21,neighbourhood_Williamsburg,binary,0.0008618896256692675,False
+22,room_type_Private room,binary,0.000821031294674035,False
+23,neighbourhood_Greenpoint,binary,0.000811884112641359,False
+24,neighbourhood_Theater District,binary,0.0007174451939987309,False
+25,is_Studio,binary,0.0006207935202020703,False
+26,neighbourhood_Upper East Side,binary,0.0004675762884165796,False
+27,neighbourhood_Laurelton,binary,0.00045764948245305935,False
+28,neighbourhood_infrequent_sklearn,binary,0.0004437875091135163,False
+29,neighbourhood_Woodside,binary,0.0004350385560841132,False
+30,neighbourhood_Park Slope,binary,0.00043300229645203657,False
+31,neighbourhood_Carroll Gardens,binary,0.0004313810201926159,False
+32,neighbourhood_Clinton Hill,binary,0.00036414267564328787,False
+33,neighbourhood_Crown Heights,binary,0.00034560485802961893,False
+34,neighbourhood_Flatiron District,binary,0.0003429251416333717,False
+35,neighbourhood_Boerum Hill,binary,0.0003428092677526945,False
+36,neighbourhood_Gramercy,binary,0.00033813104568444427,False
+37,neighbourhood_Little Italy,binary,0.0002805496595887323,False
+38,neighbourhood_Nolita,binary,0.0002674988755454645,False
+39,neighbourhood_Lower East Side,binary,0.0002642853046755482,False
+40,neighbourhood_Cambria Heights,binary,0.00025385209413038463,False
+41,neighbourhood_Canarsie,binary,0.0002538191296965935,False
+42,neighbourhood_Prospect Heights,binary,0.0002530101268018892,False
+43,neighbourhood_Upper West Side,binary,0.00024012682108652886,False
+44,neighbourhood_Financial District,binary,0.00022887982915417195,False
+45,neighbourhood_group_Staten Island,binary,0.0002240806793944658,False
+46,neighbourhood_Chelsea,binary,0.0002238645207724571,False
+47,neighbourhood_Astoria,binary,0.00021617626103224638,False
+48,room_type_Shared room,binary,0.00021059707264495069,False
+49,neighbourhood_Rosedale,binary,0.00020673396696052615,False
+50,neighbourhood_Jackson Heights,binary,0.0001987989476265658,False
+51,neighbourhood_South Slope,binary,0.00019770771507807519,False
+52,neighbourhood_East Elmhurst,binary,0.0001838526653116495,False
+53,neighbourhood_Sunset Park,binary,0.00017635333754822177,False
+54,neighbourhood_Fort Greene,binary,0.00017030556632229368,False
+55,neighbourhood_Borough Park,binary,0.0001674733350865874,False
+56,neighbourhood_Kingsbridge,binary,0.00016621456704732276,False
+57,neighbourhood_Bedford-Stuyvesant,binary,0.00015771642534461588,False
+58,neighbourhood_Williamsbridge,binary,0.00015258342405432938,False
+59,neighbourhood_Gowanus,binary,0.00014609197948555809,False
+60,neighbourhood_Forest Hills,binary,0.00014528606322818279,False
+61,neighbourhood_Murray Hill,binary,0.00014428174396689981,False
+62,neighbourhood_Brownsville,binary,0.00014363035513692947,False
+63,neighbourhood_Norwood,binary,0.00014194559555512744,False
+64,neighbourhood_Arverne,binary,0.00013711468730724131,False
+65,neighbourhood_Woodhaven,binary,0.00013711468730724131,False
+66,neighbourhood_Rockaway Beach,binary,0.00013711468730724131,False
+67,neighbourhood_Bushwick,binary,0.00013679717891690313,False
+68,neighbourhood_East New York,binary,0.0001197576870430924,False
+69,neighbourhood_group_Bronx,binary,0.00010379030631954556,False
+70,neighbourhood_Flushing,binary,9.963722795916508e-05,False
+71,neighbourhood_Harlem,binary,9.926642459769791e-05,False
+72,neighbourhood_College Point,binary,9.870850693778979e-05,False
+73,neighbourhood_Kensington,binary,9.669743533871449e-05,False
+74,neighbourhood_St. George,binary,8.982817249308548e-05,False
+75,neighbourhood_Jamaica Estates,binary,8.982817249308548e-05,False
+76,neighbourhood_Windsor Terrace,binary,8.974870463022847e-05,False
+77,neighbourhood_Fordham,binary,8.518771762042665e-05,False
+78,neighbourhood_Jamaica,binary,7.826727702310576e-05,False
+79,neighbourhood_Midwood,binary,7.518892747789018e-05,False
+80,neighbourhood_Springfield Gardens,binary,7.358909699090206e-05,False
+81,neighbourhood_Far Rockaway,binary,7.096139582091687e-05,False
+82,neighbourhood_Bensonhurst,binary,7.096139582091687e-05,False
+83,neighbourhood_St. Albans,binary,6.869397244431939e-05,False
+84,neighbourhood_Tribeca,binary,6.818522012788002e-05,False
+85,neighbourhood_Richmond Hill,binary,6.706965684300263e-05,False
+86,neighbourhood_Flatbush,binary,6.320370998833501e-05,False
+87,neighbourhood_Longwood,binary,6.0140036587831916e-05,False
+88,neighbourhood_South Ozone Park,binary,5.767715930813386e-05,False
+89,neighbourhood_Kips Bay,binary,4.801547781863903e-05,False
+90,neighbourhood_Ozone Park,binary,4.0285301100815e-05,False
+91,neighbourhood_East Flatbush,binary,3.792064021595348e-05,False
+92,neighbourhood_Bay Ridge,binary,3.7211009189813075e-05,False
+93,neighbourhood_West Village,binary,3.7060656092958826e-05,False
+94,neighbourhood_Ditmars Steinway,binary,3.452087300529101e-05,False
+95,neighbourhood_Queens Village,binary,3.373296581565127e-05,False
+96,neighbourhood_Brooklyn Heights,binary,3.09623652785607e-05,False
+97,neighbourhood_East Harlem,binary,2.896650080645019e-05,False
+98,neighbourhood_Washington Heights,binary,2.6889822571743785e-05,False
+99,neighbourhood_Wakefield,binary,1.964615699831182e-05,False
+100,neighbourhood_East Village,binary,1.874938481560319e-05,False
+101,neighbourhood_Brighton Beach,binary,1.6381349427443135e-05,False
+102,neighbourhood_Concourse,binary,1.6381349427443135e-05,False
+103,neighbourhood_Mott Haven,binary,1.4243597985238304e-05,False
+104,neighbourhood_Long Island City,binary,1.4195739192514323e-05,False
+105,neighbourhood_Sunnyside,binary,1.373006311470009e-05,False
+106,neighbourhood_Tompkinsville,binary,1.2315581740639974e-05,False
+107,neighbourhood_Corona,binary,1.12928483828891e-05,False
+108,neighbourhood_Greenwich Village,binary,9.824510951226065e-06,False
+109,neighbourhood_Maspeth,binary,9.824510951226065e-06,False
+110,neighbourhood_Ridgewood,binary,8.664926308370527e-06,False
+111,neighbourhood_Rego Park,binary,5.605072013839443e-06,False
+112,neighbourhood_Sheepshead Bay,binary,4.935659913639975e-06,False
+113,neighbourhood_Morningside Heights,binary,4.647609653652199e-06,False
+114,neighbourhood_Glendale,binary,3.700364171958792e-06,False
+115,neighbourhood_Chinatown,binary,2.5447630793888967e-06,False
+116,neighbourhood_Cypress Hills,binary,2.5010875142495587e-06,False
+117,neighbourhood_Flatlands,binary,1.996021286710444e-06,False
+118,neighbourhood_group_Queens,binary,1.5281307764319907e-06,False
+119,neighbourhood_Briarwood,binary,7.742622497226327e-07,False
+120,neighbourhood_Prospect-Lefferts Gardens,binary,3.0353008104860857e-07,False
+121,neighbourhood_Elmhurst,binary,2.590520331025026e-07,False
+122,neighbourhood_SoHo,binary,1.7780408523987434e-07,False
+123,neighbourhood_Inwood,binary,5.843038430267816e-09,False
+124,bedrooms,numeric,0.0,True

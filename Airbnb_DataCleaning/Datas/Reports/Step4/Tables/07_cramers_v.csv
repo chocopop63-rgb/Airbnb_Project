@@ -1,0 +1,7 @@
+﻿feature,variant,n_categories,cramers_v,cramers_v_corrected,expected_check,rank
+neighbourhood,grouped_min20,99,0.18734043881579046,0.1639153557451393,PASS,1
+neighbourhood,original,214,0.2108885290609991,0.1630569461542495,WARN,2
+license,original,3,0.14182251081052816,0.14123502190163467,PASS,3
+neighbourhood_group,original,5,0.1149402768960489,0.11347427824998145,PASS,4
+room_type,original,4,0.07792538330450698,0.07629483333802377,PASS,5
+is_Studio,original,2,0.036399681609353,0.035228636639435304,PASS,6

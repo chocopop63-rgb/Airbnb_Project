@@ -1,0 +1,642 @@
+{
+  "batch_id": "20261220_211210",
+  "created_at": "2026-12-20 21:12:16",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "qc_counts": {
+    "PASS": 62,
+    "WARN": 7
+  },
+  "data": {
+    "train_path": "Datas/Processed/Split/train.csv",
+    "train_file_sha256": "3d9f30a433cd3f50dba91c6c2c12b38dc090fff86068c4067950408effcfd0da",
+    "train_frame_sha256": "2ec24872ef566c9074dd7659c71fda87baf8a646b23ef60ac6ae1046917aa196",
+    "train_rows": 11908,
+    "train_columns": 20
+  },
+  "environment": {
+    "python": "3.15.2",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "scikit-learn": "1.10.0",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "code_sha256": {
+    "main.py": "36cbe32a7d05ee0a53c31052bba2c4b5aa95e9c8d4e7d7e20a04293bc91e460b",
+    "ExploratoryDataAnalysis.py": "3476f251bf8e6af59aa69833060b60413fcf7bc1852c5b44b4f16c14b845e31b",
+    "EDAValidation.py": "8c923a1688a35a2022dc627a9c52025b8357e22fc506e19b7a0640407494ff21",
+    "EDAReporting.py": "e0965e7d4e064196fc36c3382c6748b5ac404a042e036f59a56997eba1f089bc"
+  },
+  "steps_completed": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8"
+  ],
+  "key_metrics": {
+    "train_rows": 11908,
+    "train_columns": 20,
+    "bedrooms_missing": 1070,
+    "baths_missing": 7,
+    "studio_consistent": true,
+    "label_0_count": 1669,
+    "label_1_count": 10239,
+    "imbalance_ratio": 6.134811264230078,
+    "majority_baseline_pct": 85.98421229425595,
+    "baseline_low_rate_pct": 14.015787705744037,
+    "price_skewness": 70.93770525350436,
+    "minimum_nights_skewness": 19.321646764447046,
+    "price_log1p_skewness": 0.851815674705618,
+    "neighbourhood_categories": 214,
+    "neighbourhood_grouped_categories": 99,
+    "neighbourhood_other_rows": 829,
+    "full_ohe_columns": 227,
+    "reduced_ohe_columns": 112,
+    "price_iqr_outliers": 779,
+    "price_p99": 965.510000000002,
+    "price_p999": 5755.475000001192,
+    "iqr_zero_features": [
+      "minimum_nights",
+      "baths"
+    ],
+    "host_listings_rank_biserial": 0.2772380021617553,
+    "host_single_low_rate_pct": 8.830022075055188,
+    "host_largest_low_rate_pct": 33.33333333333333,
+    "price_bin_low_rate_min": 11.628883291351805,
+    "price_bin_low_rate_max": 19.206680584551147,
+    "neighbourhood_cramers_v_original": 0.1630569461542495,
+    "neighbourhood_cramers_v_grouped": 0.1639153557451393,
+    "neighbourhood_expected_lt5_original_pct": 46.96261682242991,
+    "neighbourhood_expected_lt5_grouped_pct": 14.14141414141414,
+    "license_cramers_v": 0.14123502190163467,
+    "cramers_v_by_feature": {
+      "neighbourhood_group": 0.11347427824998145,
+      "neighbourhood": 0.1630569461542495,
+      "room_type": 0.07629483333802377,
+      "license": 0.14123502190163467,
+      "is_Studio": 0.035228636639435304
+    },
+    "room_type_low_rates": {
+      "Entire home/apt": 12.312811980033278,
+      "Private room": 15.654574132492113,
+      "Shared room": 20.833333333333336,
+      "Hotel room": 38.2716049382716
+    },
+    "bedrooms_beds_pearson": 0.752822808447202,
+    "bedrooms_beds_spearman": 0.7236647860548125,
+    "price_longitude_spearman": -0.3042000627044547,
+    "vif_max_complete_case": 2.4766042127079224,
+    "vif_max_by_scenario": {
+      "complete_case": 2.4766,
+      "median_fill": 2.4421,
+      "studio_zero": 2.1402,
+      "studio_zero_plus_is_Studio": 3.0821
+    },
+    "correlation_pairs": 36,
+    "high_corr_pairs": [
+      "bedrooms×beds"
+    ],
+    "neighbourhood_hierarchy_pure": true
+  },
+  "warnings": [
+    {
+      "step": "4.5",
+      "feature": "minimum_nights",
+      "message": "IQR = 0，一般 IQR 規則不適用（結果僅供參考）"
+    },
+    {
+      "step": "4.5",
+      "feature": "minimum_nights",
+      "message": "MAD = 0，Modified Z-Score 不適用"
+    },
+    {
+      "step": "4.5",
+      "feature": "bedrooms",
+      "message": "MAD = 0，Modified Z-Score 不適用"
+    },
+    {
+      "step": "4.5",
+      "feature": "beds",
+      "message": "MAD = 0，Modified Z-Score 不適用"
+    },
+    {
+      "step": "4.5",
+      "feature": "baths",
+      "message": "IQR = 0，一般 IQR 規則不適用（結果僅供參考）"
+    },
+    {
+      "step": "4.5",
+      "feature": "baths",
+      "message": "MAD = 0，Modified Z-Score 不適用"
+    },
+    {
+      "step": "4.7",
+      "feature": "neighbourhood[original]",
+      "message": "期望次數 < 5 的格數比例 46.96% > 20%，卡方近似不可靠"
+    }
+  ],
+  "config_snapshot": {
+    "train_path": "Datas/Processed/Split/train.csv",
+    "manifest_path": "Datas/Processed/Split/split_manifest.csv",
+    "step3_qc_path": "Datas/Reports/Step3/qc_report.csv",
+    "report_dir": "Datas/Reports/Step4",
+    "target": "rating_label",
+    "class_labels": [
+      0,
+      1
+    ],
+    "class_names": {
+      "0": "Low rating (<=4.49)",
+      "1": "High rating (>4.49)"
+    },
+    "id_column": "id",
+    "group_column": "host_id",
+    "split_column": "dataset_split",
+    "train_split_name": "Train",
+    "excluded_from_X": [
+      "id",
+      "host_id",
+      "rating",
+      "rating_status",
+      "rating_label",
+      "dataset_split"
+    ],
+    "numeric_features": [
+      "price",
+      "latitude",
+      "longitude",
+      "minimum_nights",
+      "calculated_host_listings_count",
+      "availability_365",
+      "bedrooms",
+      "beds",
+      "baths"
+    ],
+    "categorical_features": [
+      "neighbourhood_group",
+      "neighbourhood",
+      "room_type",
+      "license",
+      "is_Studio"
+    ],
+    "log_features": [
+      "price",
+      "minimum_nights",
+      "calculated_host_listings_count"
+    ],
+    "rare_ratio": 0.01,
+    "rare_min_counts": [
+      5,
+      10,
+      20,
+      50,
+      120
+    ],
+    "neighbourhood_min_count": 20,
+    "high_cardinality_threshold": 20,
+    "top_n": 20,
+    "extreme_top_n": 5,
+    "iqr_multiplier": 1.5,
+    "z_threshold": 3.0,
+    "modified_z_threshold": 3.5,
+    "percentiles": [
+      0.01,
+      0.05,
+      0.95,
+      0.99,
+      0.999
+    ],
+    "quantile_bins": 5,
+    "custom_bins": {
+      "minimum_nights": {
+        "edges": [
+          1.0,
+          30.0,
+          31.0,
+          91.0,
+          Infinity
+        ],
+        "labels": [
+          "<30",
+          "30",
+          "31-90",
+          "91+"
+        ]
+      },
+      "calculated_host_listings_count": {
+        "edges": [
+          1.0,
+          2.0,
+          6.0,
+          21.0,
+          101.0,
+          Infinity
+        ],
+        "labels": [
+          "1",
+          "2-5",
+          "6-20",
+          "21-100",
+          "101+"
+        ]
+      },
+      "availability_365": {
+        "edges": [
+          0.0,
+          1.0,
+          91.0,
+          181.0,
+          271.0,
+          365.0,
+          366.0
+        ],
+        "labels": [
+          "0",
+          "1-90",
+          "91-180",
+          "181-270",
+          "271-364",
+          "365"
+        ]
+      },
+      "bedrooms": {
+        "edges": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          Infinity
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4+"
+        ]
+      },
+      "beds": {
+        "edges": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          Infinity
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4+"
+        ]
+      },
+      "baths": {
+        "edges": [
+          0.0,
+          1.0,
+          1.5,
+          2.0,
+          Infinity
+        ],
+        "labels": [
+          "<1",
+          "1",
+          "1.5",
+          "2+"
+        ]
+      }
+    },
+    "correlation_threshold": 0.7,
+    "vif_warn_threshold": 5,
+    "alpha": 0.05,
+    "chi_expected_lt5_max_rate": 0.2,
+    "figure_dpi": 160,
+    "save_figures": true,
+    "reference_values": {
+      "_description": "目前資料版本的回歸參考值（05 文件第 4–5 節）；新資料重跑不符時只記錄 WARN，不寫死於分析程式",
+      "train_rows": 11908,
+      "train_columns": 20,
+      "bedrooms_missing": 1070,
+      "baths_missing": 7,
+      "label_0_count": 1669,
+      "label_1_count": 10239,
+      "imbalance_ratio": 6.13,
+      "majority_baseline_pct": 85.98,
+      "price_skewness": 70.9377,
+      "price_log1p_skewness": 0.8518,
+      "minimum_nights_skewness": 19.3216,
+      "neighbourhood_categories": 214,
+      "neighbourhood_grouped_categories": 99,
+      "neighbourhood_other_rows": 829,
+      "price_iqr_outliers": 779,
+      "price_p99": 965.51,
+      "price_p999": 5755.475,
+      "host_listings_rank_biserial": 0.2772,
+      "neighbourhood_cramers_v_original": 0.1631,
+      "neighbourhood_cramers_v_grouped": 0.1639,
+      "license_cramers_v": 0.1412,
+      "bedrooms_beds_pearson": 0.7528,
+      "bedrooms_beds_spearman": 0.7237,
+      "vif_max_complete_case": 2.4766,
+      "full_ohe_columns": 227,
+      "reduced_ohe_columns": 112,
+      "tolerance_rel": 0.001
+    }
+  },
+  "outputs": [
+    {
+      "path": "eda_qc_report.csv",
+      "bytes": 7119,
+      "sha256": "916155b0861d12b498d78cd29a6323be0e1f05681e8cbc5d39116a5b4ea53d68"
+    },
+    {
+      "path": "eda_summary.csv",
+      "bytes": 3047,
+      "sha256": "5f517fd68e31682eb061020db3f09bc93ba1bed7455d53473a8ab894ed779fb7"
+    },
+    {
+      "path": "feature_candidates.csv",
+      "bytes": 4733,
+      "sha256": "e2358aa6567901a7ab086018d59193bcbce8923a6cf530052d9a4e5390f11272"
+    },
+    {
+      "path": "Figures/02_target_count.png",
+      "bytes": 28257,
+      "sha256": "c85b201479e3f581f08155178f64d554ef15782c64a99ea30b5fe781934d326d"
+    },
+    {
+      "path": "Figures/02_target_percentage.png",
+      "bytes": 33371,
+      "sha256": "15b0eebb164f87d65eb8e4a73d4a20ec016218c9e4bb35a728d750000138b15f"
+    },
+    {
+      "path": "Figures/03_histogram.png",
+      "bytes": 221344,
+      "sha256": "fb00a1c9faf662e1eeb6e74564f5b0fbc940d883aa6d2767534f7b0280dc3851"
+    },
+    {
+      "path": "Figures/03_kde.png",
+      "bytes": 255420,
+      "sha256": "2b40389c7b7ea13778041f9acac91771c277396c3bff15b3c4a6838bca948af2"
+    },
+    {
+      "path": "Figures/03_log_comparison.png",
+      "bytes": 125273,
+      "sha256": "e068f077163e1a2ecb4e48b796cb4629251250f1c8bb523e89b20c0d20780459"
+    },
+    {
+      "path": "Figures/04_category_distribution.png",
+      "bytes": 104255,
+      "sha256": "ed086b623c7f25fa8ae04a6370d760d262f5098c89eda681fa56f14d4dbea761"
+    },
+    {
+      "path": "Figures/04_neighbourhood_top20.png",
+      "bytes": 84946,
+      "sha256": "3207899d32c734c2fac5a439d242debd2b09353e656e70b4b03597464815bb20"
+    },
+    {
+      "path": "Figures/05_boxplot.png",
+      "bytes": 107996,
+      "sha256": "0ef12cbec746d10b32257433c9d060a2b3133ecd90d3cfa4dfd5c11681c190f5"
+    },
+    {
+      "path": "Figures/06_bin_rates.png",
+      "bytes": 276355,
+      "sha256": "858802370059b131da6907966d0ec6b34f6f1a7213dd97343e7137ccdd4d06d9"
+    },
+    {
+      "path": "Figures/06_boxplot.png",
+      "bytes": 168968,
+      "sha256": "71901ea0435ea5dff5ed479408edbd58c6060e39260ba8fb42c9ab529b449887"
+    },
+    {
+      "path": "Figures/06_effect_size.png",
+      "bytes": 59801,
+      "sha256": "54cd037ac7e552c553e16859a797f67f6b13b5054532d60bc3b257fe60ac8340"
+    },
+    {
+      "path": "Figures/06_violin.png",
+      "bytes": 289892,
+      "sha256": "ad29df6bf3703b241bd20568319f7a4242fe9641e9dfb9c56f5687e8ae8f2d62"
+    },
+    {
+      "path": "Figures/07_cramers_v.png",
+      "bytes": 53535,
+      "sha256": "8720762d2a6a686aefdba7cea720098298f851ee822d8a1ee23d982f53843ef3"
+    },
+    {
+      "path": "Figures/07_neighbourhood_rates.png",
+      "bytes": 120705,
+      "sha256": "40a77ce27430c52e59801a48b1fb1d056133c5dc8d9919c484336eac719d3585"
+    },
+    {
+      "path": "Figures/07_stacked.png",
+      "bytes": 151633,
+      "sha256": "082f8035aeef86ef7e0ebfa644c3f277a9d1db31c6af75c386d4c4f239b8c6cb"
+    },
+    {
+      "path": "Figures/08_categorical_heatmap.png",
+      "bytes": 76412,
+      "sha256": "d6afe5ab55aee1e030b1e7ee1c30a849f5227a281653b69ad4b0a06299250eb8"
+    },
+    {
+      "path": "Figures/08_high_corr_bedrooms__beds.png",
+      "bytes": 48667,
+      "sha256": "1e5f48fc7000956df5d100d8db03f723270b2fefb70f52d47cfa1bb86af9ec1d"
+    },
+    {
+      "path": "Figures/08_numeric_heatmap.png",
+      "bytes": 226971,
+      "sha256": "0099a8b401f17c3c6bb6aa0a3ac303d49fd69ff75a2c8bd8a71d7339291b1182"
+    },
+    {
+      "path": "Tables/01_categorical_describe.csv",
+      "bytes": 342,
+      "sha256": "f13fb8000956851a645c5081e535725b021c3a2822ac00823e366da36652cb31"
+    },
+    {
+      "path": "Tables/01_missing_unique.csv",
+      "bytes": 897,
+      "sha256": "e65b8b89696c60f9863d95b561f6ef3d0b150315e8bfa5e9ac451b934ff40880"
+    },
+    {
+      "path": "Tables/01_numeric_describe.csv",
+      "bytes": 901,
+      "sha256": "9af476b053085a467d784ddeff60e565971a0dd7aae7699f1be9706779d59f03"
+    },
+    {
+      "path": "Tables/01_overview.csv",
+      "bytes": 250,
+      "sha256": "aec1365a6bb675e41c0ca3ca7588859db38078e3d8d6477e7484fa54c23f0a01"
+    },
+    {
+      "path": "Tables/01_schema.csv",
+      "bytes": 1064,
+      "sha256": "68087808228db46f38ce11ab81eb82fa84280b591f7dec455cf108d63b8a60d5"
+    },
+    {
+      "path": "Tables/01_studio_check.csv",
+      "bytes": 126,
+      "sha256": "fc141f55cc2c6935b7990fd93c9e23bf0186881a8442101ccf75c99aa1d8ea8b"
+    },
+    {
+      "path": "Tables/02_baseline.csv",
+      "bytes": 284,
+      "sha256": "e948ccec85b8e68fd8801d71cad521f9b2b5eacecaaf164a7eb53004c1492d8a"
+    },
+    {
+      "path": "Tables/02_target_summary.csv",
+      "bytes": 132,
+      "sha256": "bad7640377bcd0cb726e28843285118f94df61b12be54163df1abc1ab76d8a3f"
+    },
+    {
+      "path": "Tables/03_log_comparison.csv",
+      "bytes": 668,
+      "sha256": "a19e0269b9016a333a6265231a2886cb296f1c156c02460c63b1eef0d9815d7b"
+    },
+    {
+      "path": "Tables/03_numeric_distribution.csv",
+      "bytes": 1486,
+      "sha256": "94e9a9375929eab5019cd586ed45096cb88d83a205659def443c567c759018c3"
+    },
+    {
+      "path": "Tables/04_category_counts.csv",
+      "bytes": 17342,
+      "sha256": "1b5c69270b12d75db6cb9f3de22814b96bcd670c51e24aa2498f72de67c6d951"
+    },
+    {
+      "path": "Tables/04_category_summary.csv",
+      "bytes": 641,
+      "sha256": "98e340070eab5bb312d009649f4312aa3199fc5f6d74ba4d6feb01f2d036e4ef"
+    },
+    {
+      "path": "Tables/04_rare_thresholds.csv",
+      "bytes": 1012,
+      "sha256": "dc3380d646134a88bf0423eaea815becea371955ec8fbe83e6817b85a3256185"
+    },
+    {
+      "path": "Tables/05_extreme_rows.csv",
+      "bytes": 3105,
+      "sha256": "e76a7c07becb7638e629f2e1a0ff557f746946684d6c20c4eb31f74c68a6b9c8"
+    },
+    {
+      "path": "Tables/05_iqr.csv",
+      "bytes": 877,
+      "sha256": "b4ad8ba363e472306e8c1aae378cef004ec86baa162fc4da4a1432c248ed9e38"
+    },
+    {
+      "path": "Tables/05_modified_z.csv",
+      "bytes": 559,
+      "sha256": "06b12ca274fbd0272ba42d8395b4d1d512fd256860c2d3270417392c3b958db4"
+    },
+    {
+      "path": "Tables/05_outlier_summary.csv",
+      "bytes": 1387,
+      "sha256": "2f29bda074c68f72c9ab2877cfd181d73be2b069b5861ee4224f0bc0589c51e5"
+    },
+    {
+      "path": "Tables/05_percentiles.csv",
+      "bytes": 808,
+      "sha256": "859e2f68e9c469b5a70201ddb22cf2b5054ae632fd3584258e92faf1280d5189"
+    },
+    {
+      "path": "Tables/05_zscore.csv",
+      "bytes": 965,
+      "sha256": "3e781a32825faa4e23321ff5ea368f531350c1a8c6718a510e862cbd890abd13"
+    },
+    {
+      "path": "Tables/06_bin_target_rates.csv",
+      "bytes": 5719,
+      "sha256": "559d503d686583149a1b64ce4e5fb67d4f64f2b0a400a8f68fd3bc95cecc493e"
+    },
+    {
+      "path": "Tables/06_grouped_stats.csv",
+      "bytes": 1750,
+      "sha256": "11cce51a5c17599cd389510403131fc9e2f5931e4b8397ef9ee4ae081635b408"
+    },
+    {
+      "path": "Tables/06_mann_whitney.csv",
+      "bytes": 2096,
+      "sha256": "526e23fc32441a62ac2eb7eeb40bd5801fcfae7aacf5f52d511132a3e8c0ceb9"
+    },
+    {
+      "path": "Tables/06_rank_biserial.csv",
+      "bytes": 893,
+      "sha256": "afab100377602804eb6b79513d1c2dd97c87099f34159a5e344bc6c8a22d894e"
+    },
+    {
+      "path": "Tables/07_category_rates.csv",
+      "bytes": 31279,
+      "sha256": "962d64e91338a4fb23bb9140471851cd2b5ca20fe076aee2fad33d5a0e4fa9ac"
+    },
+    {
+      "path": "Tables/07_chi_square.csv",
+      "bytes": 1096,
+      "sha256": "7178e538ae1183cd992b8f9aabb06d68cbc43e9bb8508586bf234512a22f0e92"
+    },
+    {
+      "path": "Tables/07_cramers_v.csv",
+      "bytes": 516,
+      "sha256": "805b2ed2b4076a416373149f2c9f3c715a032955dccbcd44023dfecf78de0299"
+    },
+    {
+      "path": "Tables/07_crosstab.csv",
+      "bytes": 8030,
+      "sha256": "a41468866a5ab91a0294d0b24cd9291d188d3938210a7ff59740c3d80cda955b"
+    },
+    {
+      "path": "Tables/07_grouped_neighbourhood.csv",
+      "bytes": 6571,
+      "sha256": "a6fc52c0acfced237bef6f836b128051d3f38548cc5fd4a8783233de7e9097f1"
+    },
+    {
+      "path": "Tables/08_categorical_corr.csv",
+      "bytes": 553,
+      "sha256": "49907a5fd92e65a4aaa5ba88d1af0f983b2076512e3e89dbe91c7ee02f38cbcf"
+    },
+    {
+      "path": "Tables/08_correlation_pairs.csv",
+      "bytes": 3623,
+      "sha256": "fa3eb38276e0d18e16763da3323e6a596a9c6344240f62cdf1693816b38be97c"
+    },
+    {
+      "path": "Tables/08_hierarchy.csv",
+      "bytes": 5818,
+      "sha256": "017c083c43bd4fb6b2878ee6cb5e3e776ea3172b2deb7bccd24bfadbf78e1357"
+    },
+    {
+      "path": "Tables/08_pair_count.csv",
+      "bytes": 723,
+      "sha256": "d31013c5addecfc82e84f6a88d2abd1c307bee07cb398287a82693eb63631b37"
+    },
+    {
+      "path": "Tables/08_pearson.csv",
+      "bytes": 1773,
+      "sha256": "981377f45ac93828665dc6dac765c2c3cd7a4ecd262b6000e911edfec1c91233"
+    },
+    {
+      "path": "Tables/08_spearman.csv",
+      "bytes": 1769,
+      "sha256": "1edef1ab194262f5bbe8b50891e5b96629d03fa27163958a29940d9f02a6140e"
+    },
+    {
+      "path": "Tables/08_vif.csv",
+      "bytes": 439,
+      "sha256": "336165a82bbb5ee453a783401e3a9ee48143dbb4d3e99966afb4043d9e2bea4f"
+    },
+    {
+      "path": "Tables/08_vif_sensitivity.csv",
+      "bytes": 2287,
+      "sha256": "8fe9f3ec839f05807bd45fd304d34e60cc60138292ade335d40cb451356342b0"
+    }
+  ]
+}

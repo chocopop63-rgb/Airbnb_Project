@@ -1,0 +1,11 @@
+﻿metric,value
+n_valid,11908
+n_missing,0
+minority_class,0
+majority_class,1
+minority_pct,14.015787705744037
+imbalance_ratio,6.134811264230078
+majority_baseline_accuracy_pct,85.98421229425595
+baseline_minority_recall,0.0
+baseline_balanced_accuracy,0.5
+resampling_applied,No

@@ -1,0 +1,11 @@
+﻿step,step_name,input_columns,output_columns,rule
+5.1,選欄,20,14,固定 14 個 allowlist 特徵；識別、目標、dataset_split 不進 X；y = rating_label
+5.2,型態,14,14,數值 9、類別 4、二元 1；數值必須有限
+5.3,缺失值,14,14,Studio 缺臥室→0；非 Studio→Train 非 Studio 中位數 1.0；其餘數值 Train 中位數；類別→__MISSING__
+5.4,類別編碼,14,121,OHE 111 欄（neighbourhood min_frequency=20）＋ 數值 9 ＋ is_Studio
+5.5,離群值截尾,121,121,Train P99（higher）上界截尾：price=966、minimum_nights=90、calculated_host_listings_count=236、beds=6、baths=3；不刪除房源
+5.6,Log 轉換,121,121,log1p：price、calculated_host_listings_count、beds、baths；B 方案房東數使用未截尾值
+5.7,縮放,121,121,A2/B2 各自擬合 StandardScaler（9 數值欄）；OHE 與 is_Studio 不縮放；A1/B1 不縮放
+5.8,衍生特徵,121,125,新增 is_multi_listing_host、log_price_per_bed、log_price_per_effective_bedroom、availability_ratio
+5.9,特徵選擇,125,124,排除 ['availability_ratio']；VarianceThreshold=0.0（移除 0）；低頻、相關、MI 只記錄
+5.10,最終驗證,124,124,16 組矩陣結構、參數、標籤、群組、二元欄、重現性及 A/B 變因控制驗證

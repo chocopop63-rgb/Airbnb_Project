@@ -1,0 +1,44 @@
+{
+  "selection_rule": "rank_sum(macro_f1 desc, brier asc) → ap_low → balanced_accuracy → log_loss → experiment_id",
+  "validation_metrics": {
+    "macro_f1": 0.6337428009469184,
+    "balanced_accuracy": 0.6467735308844864,
+    "recall_low": 0.4225352112676056,
+    "precision_low": 0.3464203233256351,
+    "ap_low": 0.32944814994412297,
+    "brier_low": 0.10925292628989709,
+    "log_loss": 0.3659223078256734,
+    "accuracy": 0.808552373479796
+  },
+  "validation_mean_p_low": 0.136896506440715,
+  "config_snapshot": "training_config.json",
+  "experiment_id": "A1-M03-A",
+  "variant": "A1",
+  "model_name": "lightgbm",
+  "weight_strategy": "none",
+  "calibration": "raw",
+  "is_raw": true,
+  "threshold_low": 0.22,
+  "class_mapping": {
+    "0": "low",
+    "1": "high"
+  },
+  "params": {
+    "n_estimators": 300,
+    "learning_rate": 0.03,
+    "max_depth": 6,
+    "num_leaves": 7,
+    "min_child_samples": 80,
+    "reg_lambda": 10,
+    "reg_alpha": 0,
+    "min_split_gain": 0,
+    "subsample": 0.7,
+    "colsample_bytree": 0.7,
+    "subsample_freq": 1
+  },
+  "schema_hash": "92a206f447e61cccbb0b8f2a9177e6efca9a7a17c3def2dde2b04b70b60babb4",
+  "run_id": "20261220_211228",
+  "bundle_sha256": "f709c57c2788994587c8e25c1837b25ac754f5a13345805889cfb68563fbb138",
+  "locked_at": "2026-12-20 21:14:07",
+  "test_read_during_train": false
+}

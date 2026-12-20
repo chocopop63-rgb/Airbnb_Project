@@ -1,0 +1,17 @@
+﻿dataset,feature,unknown_rows,unknown_pct,unknown_values,handling
+Train,neighbourhood_group,0,0.0,,ignore
+Train,neighbourhood,0,0.0,,infrequent_if_exist
+Train,room_type,0,0.0,,ignore
+Train,license,0,0.0,,ignore
+Validation,neighbourhood_group,0,0.0,,ignore
+Validation,neighbourhood,3,0.1177,Little Neck; Riverdale,infrequent_if_exist
+Validation,room_type,0,0.0,,ignore
+Validation,license,0,0.0,,ignore
+Test,neighbourhood_group,0,0.0,,ignore
+Test,neighbourhood,11,0.4315,Breezy Point; Lighthouse Hill; Oakwood,infrequent_if_exist
+Test,room_type,0,0.0,,ignore
+Test,license,0,0.0,,ignore
+Predict,neighbourhood_group,0,0.0,,ignore
+Predict,neighbourhood,5,0.1333,"Bay Terrace, Staten Island; Chelsea, Staten Island; Little Neck; Oakwood; Riverdale",infrequent_if_exist
+Predict,room_type,0,0.0,,ignore
+Predict,license,0,0.0,,ignore

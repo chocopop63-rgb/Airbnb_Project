@@ -1,0 +1,33 @@
+@* ============================================================================
+   Prediction/Single.cshtml：單筆預測：14 欄表單 → 機率、類別、閾值、模型版本、警示，並可前往 XAI
+   依據：08 文件 7.7 單筆預測
+   ============================================================================ *@
+@model SinglePredictionViewModel
+@{
+    ViewData["Title"] = "單筆預測"; // 頁面標題
+    ViewData["Prefix"] = "Listing"; // 欄位前綴
+    ViewData["Options"] = Model.Options; // 下拉選項
+}
+<h1 class="h3 mb-3">單筆預測</h1> @* 標題 *@
+@if (!string.IsNullOrEmpty(Model.ListingKey)) // 由既有房源帶入
+{
+    <p class="text-muted">房源 <code>@Model.ListingKey</code> 的目前資料已帶入，可修改後預測（不會改寫房源，修訂請由歷史頁建立）。</p> @* 說明 *@
+}
+<form method="post" asp-action="Single" class="js-once mb-4"> @* 表單（防重複送出） *@
+    <div asp-validation-summary="All" class="text-danger small"></div> @* 錯誤摘要 *@
+    <input type="hidden" asp-for="ListingKey" /> @* 來源房源鍵 *@
+    <partial name="_ModelSelect" model="Model" /> @* 模型切換 *@
+    @await Html.PartialAsync("_ListingFields", Model.Listing, ViewData) @* 14 欄 *@
+    <button type="submit" class="btn btn-primary mt-3">預測</button> @* 送出 *@
+</form>
+@if (Model.Result is not null) // 有結果
+{
+    <h2 class="h5">預測結果</h2> @* 標題 *@
+    <partial name="_PredictionResult" model="Model.Result" /> @* 結果卡 *@
+    @if (Model.PredictionId is not null) // 已寫入歷史
+    {
+        <a class="btn btn-outline-secondary btn-sm" asp-controller="Explain" asp-action="Details" asp-route-id="@Model.PredictionId">查看 SHAP 解釋</a> @* XAI *@
+        <a class="btn btn-outline-secondary btn-sm" asp-controller="History" asp-action="Details" asp-route-id="@Model.PredictionId">查看歷史紀錄</a> @* 歷史 *@
+    }
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /> } @* 前端驗證 *@

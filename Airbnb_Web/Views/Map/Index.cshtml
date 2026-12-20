@@ -1,0 +1,49 @@
+@* ============================================================================
+   Map/Index.cshtml：房源分布地圖：行政區、房型、價格、模型與實際 / 預測類別篩選（Leaflet + MarkerCluster）
+   依據：08 文件 7.7 地圖、7.9 房源分布地圖（實際評分與預測分開圖層）
+   ============================================================================ *@
+@model MapViewModel
+@{
+    ViewData["Title"] = "房源地圖"; // 頁面標題
+}
+@section Styles { @* Leaflet 樣式（CDN） *@
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" /> @* 地圖 *@
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="" /> @* 群集 *@
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="" /> @* 群集預設 *@
+}
+<h1 class="h3 mb-3">房源分布地圖</h1> @* 標題 *@
+@if (!string.IsNullOrEmpty(Model.ApiMessage)) { <div class="alert alert-warning">推論服務目前無法使用：@Model.ApiMessage</div> } @* API 提示 *@
+<form id="mapFilter" class="row g-2 align-items-end mb-2 small" data-url="@Url.Action("Data")"> @* 篩選（由 map.js 送出） *@
+    <div class="col-md-2"><label class="form-label" for="f_group">行政區</label> @* 行政區 *@
+        <select class="form-select form-select-sm" id="f_group" name="NeighbourhoodGroup"><option value="">全部</option>@foreach (var g in Model.Options.NeighbourhoodGroup) { <option>@g</option> }</select></div> @* 選項 *@
+    <div class="col-md-2"><label class="form-label" for="f_room">房型</label> @* 房型 *@
+        <select class="form-select form-select-sm" id="f_room" name="RoomType"><option value="">全部</option>@foreach (var r in Model.Options.RoomType) { <option>@r</option> }</select></div> @* 選項 *@
+    <div class="col-md-1"><label class="form-label" for="f_pmin">最低價</label><input class="form-control form-control-sm" type="number" min="0" id="f_pmin" name="PriceMin" /></div> @* 最低價 *@
+    <div class="col-md-1"><label class="form-label" for="f_pmax">最高價</label><input class="form-control form-control-sm" type="number" min="0" id="f_pmax" name="PriceMax" /></div> @* 最高價 *@
+    <div class="col-md-2"><label class="form-label" for="f_layer">圖層</label> @* 圖層 *@
+        <select class="form-select form-select-sm" id="f_layer" name="Layer"> @* 選項 *@
+            <option value="all">全部</option> @* 全部 *@
+            <option value="actual">實際評分</option> @* 實際 *@
+            <option value="predicted">模型預測（未評分）</option> @* 預測 *@
+            <option value="unpredicted">未評分且未預測</option> @* 未預測 *@
+        </select></div>
+    <div class="col-md-1"><label class="form-label" for="f_class">類別</label> @* 類別 *@
+        <select class="form-select form-select-sm" id="f_class" name="ClassFilter"><option value="">全部</option><option value="low">低分</option><option value="high">高分</option></select></div> @* 選項 *@
+    <div class="col-md-2"><label class="form-label" for="f_model">預測模型</label> @* 模型 *@
+        <select class="form-select form-select-sm" id="f_model" name="ExperimentId">@foreach (var m in Model.Models) { <option value="@m.ExperimentId" selected="@(m.ExperimentId == Model.ExperimentId)">@m.ExperimentId@(m.IsDefault ? "（預設）" : "")</option> }</select></div> @* 選項 *@
+    <div class="col-md-1"><button class="btn btn-primary btn-sm w-100" type="submit">套用</button></div> @* 送出 *@
+</form>
+<div id="mapStatus" class="small text-muted mb-2">載入中…</div> @* 狀態列 *@
+<div id="map" class="map-canvas"></div> @* 地圖 *@
+<div class="small mt-2"> @* 圖例 *@
+    <span class="legend-dot" style="background:#198754"></span>實際高分　 @* 實際高分 *@
+    <span class="legend-dot" style="background:#dc3545"></span>實際低分　 @* 實際低分 *@
+    <span class="legend-ring" style="border-color:#0d6efd"></span>預測高分　 @* 預測高分 *@
+    <span class="legend-ring" style="border-color:#fd7e14"></span>預測低分　 @* 預測低分 *@
+    <span class="legend-dot" style="background:#adb5bd"></span>未評分且未預測 @* 未預測 *@
+</div>
+@section Scripts { @* 地圖 JS *@
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script> @* Leaflet *@
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script> @* 群集 *@
+    <script src="~/js/map.js" asp-append-version="true"></script> @* 地圖邏輯 *@
+}

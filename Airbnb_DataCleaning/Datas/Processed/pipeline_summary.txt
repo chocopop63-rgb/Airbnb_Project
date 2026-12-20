@@ -1,0 +1,251 @@
+﻿======================================================================
+Step 2.10 欄位篩選 & 資料清洗 Pipeline
+執行時間：2026-12-20 21:11:42
+Python 3.15.2｜pandas 3.1.2｜numpy 2.5.5
+======================================================================
+[01 原始輸入] new_york_listings_2024.csv：20,758 筆 × 22 欄
+[02 欄位篩選] 22 → 16 欄（保留率 72.73%），筆數 20,758 不變
+[03-04 清洗]   20,758 × 16 → 20,758 × 18（通用品質關卡、固定統計核對 PASS）
+[05 一致性]   同一 22 欄 df 執行兩次結果一致；原始 df 未變更 → PASS
+[05 回歸驗收] Step 2.9：69 / 69 PASS
+    - A.欄位及資料規模：4 / 4
+    - B.資料型態：18 / 18
+    - C.缺失值：1 / 1
+    - D.唯一性及完整性：4 / 4
+    - E.原始資料逐筆對照：17 / 17
+    - F.合法類別、邏輯及筆數：10 / 10
+    - G.範圍/無限值/非空白/不變：15 / 15
+[06 匯出]     Datas\Processed\new_york_listings_2024_cleaned.csv（20,758 × 18，讀回比對一致）
+----------------------------------------------------------------------
+交接 Step 3：有標籤 17,006 筆、待預測 3,752 筆
+  rating_label 於 Step 3.1 以固定門檻建立（≤4.49 為 0；>4.49 為 1）
+  未處理：baths 13 筆補值、price 等 Log1p/Capping（資料切分後由訓練集學習）
+  缺失值：{'rating': 3752, 'bedrooms': 1815, 'baths': 13}
+  rating_status：{'Rated': 17006, 'No rating': 3593, 'New': 159}
+  license：{'No License': 17569, 'Exempt': 2135, 'License': 1054}
+  is_Studio：{0: 18943, 1: 1815}
+======================================================================
+Step 3 分層群組切分 Pipeline（Stratified Group Split）
+scikit-learn 1.10.0
+----------------------------------------------------------------------
+[3.0 設定]     config\dataset_split.json：stratified_group，n_splits=20，random_state=42，門檻 4.49
+[3.1 標籤]     20,758 × 19；rating_label {0: 2,380, 1: 14,626, <NA>: 3,752}
+[3.2 分離]     有標籤 17,006 筆、無標籤 3,752 筆；X (17006, 14)、X_predict (3752, 14)
+[3.3 QC]       34 / 34 PASS → Datas\Reports\Step3\qc_report.csv
+    - Train      房源 11,908｜房東 7,614｜比例 70.0223%｜低 1,669／高 10,239
+    - Validation 房源  2,549｜房東 1,622｜比例 14.9888%｜低 355／高 2,194
+    - Test       房源  2,549｜房東 1,619｜比例 14.9888%｜低 356／高 2,193
+    - Predict    房源  3,752｜房東 2,310｜不參與切分
+    最大房源比例偏差 0.0223 pp（≤ 2.0）；最大標籤比例偏差 0.068030 pp（≤ 0.5）
+    [比較] random            比例偏差 0.0106 pp｜標籤偏差 0.9069 pp｜房東重疊  1929｜不符合規格
+    [比較] stratified        比例偏差 0.0106 pp｜標籤偏差 0.0049 pp｜房東重疊  1883｜不符合規格
+    [比較] group             比例偏差 0.9279 pp｜標籤偏差 1.2814 pp｜房東重疊     0｜不符合規格
+    [比較] stratified_group  比例偏差 0.0223 pp｜標籤偏差 0.0680 pp｜房東重疊     0｜符合規格
+[3.4 發布]     批次 20261220_211204，共 11 個檔案（讀回比對一致）
+    - Datas\Processed\Split\predict.csv
+    - Datas\Processed\Split\split_manifest.csv
+    - Datas\Processed\Split\test.csv
+    - Datas\Processed\Split\train.csv
+    - Datas\Processed\Split\validation.csv
+    - Datas\Reports\Step3\fold_summary.csv
+    - Datas\Reports\Step3\label_distribution.csv
+    - Datas\Reports\Step3\method_comparison.csv
+    - Datas\Reports\Step3\method_comparison.png
+    - Datas\Reports\Step3\split_config.json
+    - Datas\Reports\Step3\split_summary.csv
+交接 Step 4：EDA、補值、編碼與標準化參數以 Train 為基準；集合 ['Train', 'Validation', 'Test', 'Predict']
+======================================================================
+Step 4 探索性資料分析 Pipeline（EDA，僅使用 Train）
+----------------------------------------------------------------------
+[4.0 輸入]     Datas\Processed\Split\train.csv：11,908 × 20
+[4.0 輸入驗證] {'PASS': 13, 'WARN': 0, 'FAIL': 0}
+[4.1] overview：11,908 筆 × 20 欄；數值 9、類別 5；房東 7,614
+      → bedrooms 缺失 1,070 筆（Studio 結構性缺失，一致=True）；baths 缺失 7 筆
+[4.2] target_distribution：0 = 1,669（14.02%）；1 = 10,239（85.98%）
+      → IR 6.13:1；多數類別基準準確率 85.98%；不作重採樣，建模優先對照 Class Weight
+[4.3] numerical_distribution：price skew 70.9377；latitude skew 0.2004；longitude skew 0.8719；minimum_nights skew 19.3216；calculated_host_listings_count skew 5.4294；availability_365 skew -0.2118；bedrooms skew 2.8112；beds skew 5.2706；baths skew 5.9744
+      → 高偏態欄位：['price', 'minimum_nights', 'calculated_host_listings_count', 'bedrooms', 'beds', 'baths']；price log1p 後偏態 0.8518
+[4.4] categorical_distribution：neighbourhood_group 5 類；neighbourhood 214 類；room_type 4 類；license 3 類；is_Studio 2 類
+      → neighbourhood 門檻 20 合併後 99 類、Other 829 筆（6.96%）；OHE 欄數 227 → 112（減少 115，50.66%）
+[4.5] outlier_analysis：price IQR 離群 779 筆（6.54%）；P99 965.51、P99.9 5755.475
+      → IQR = 0 的欄位 ['minimum_nights', 'baths']；所有極端值僅標記待查核，不自動刪除
+[4.6] numeric_target：calculated_host_listings_count r=0.2772；latitude r=0.1319；price r=-0.1122；availability_365 r=0.0931；minimum_nights r=-0.0484；beds r=-0.0429；longitude r=-0.0423；bedrooms r=-0.0241；baths r=0.0035
+      → 效果量最大：calculated_host_listings_count（0.2772）；房東規模 1 與 101+ 組低評分率 8.83% / 33.33%；同房東房源不獨立，p 值偏樂觀
+[4.7] categorical_target：neighbourhood[grouped_min20] V=0.1639；neighbourhood[original] V=0.1631；license[original] V=0.1412；neighbourhood_group[original] V=0.1135；room_type[original] V=0.0763；is_Studio[original] V=0.0352
+      → neighbourhood 合併前後修正 V 0.1631 → 0.1639；期望次數<5 比例 46.96% → 14.14%
+[4.8] feature_correlation：36 配對；高相關 ['bedrooms×beds']；VIF 最大（完整案例 n=10,833）2.4766；各情境 {'complete_case': 2.4766, 'median_fill': 2.4421, 'studio_zero': 2.1402, 'studio_zero_plus_is_Studio': 3.0821}
+      → bedrooms×beds Pearson 0.7528、Spearman 0.7237；VIF 可接受，數值相關性不構成直接剔除欄位的理由；neighbourhood→group 純階層=True
+[4.9] feature_candidates：14 個原始候選特徵；OHE 欄數 227 → 112
+      → 只產出候選策略；正式轉換於 Step 5 由 Train 擬合，Step 6 以 Validation 比較
+[4.9 輸出驗證] {'PASS': 49, 'WARN': 7, 'FAIL': 0}
+[4.9 匯出]     Datas\Reports\Step4：共 58 個檔案
+    WARN W01（4.5）IQR = 0，一般 IQR 規則不適用（結果僅供參考）：minimum_nights
+    WARN W02（4.5）MAD = 0，Modified Z-Score 不適用：minimum_nights
+    WARN W03（4.5）MAD = 0，Modified Z-Score 不適用：bedrooms
+    WARN W04（4.5）MAD = 0，Modified Z-Score 不適用：beds
+    WARN W05（4.5）IQR = 0，一般 IQR 規則不適用（結果僅供參考）：baths
+    WARN W06（4.5）MAD = 0，Modified Z-Score 不適用：baths
+    WARN W07（4.7）期望次數 < 5 的格數比例 46.96% > 20%，卡方近似不可靠：neighbourhood[original]
+交接 Step 5：以 feature_candidates.csv 作為設計輸入；正式轉換參數由 Train 擬合後套用 Validation / Test / Predict
+======================================================================
+Step 5 特徵工程 Pipeline（mode=fit，experiment=['A1', 'A2', 'B1', 'B2']）
+----------------------------------------------------------------------
+[5.0 輸入]     Train      11,908 × 20
+[5.0 輸入]     Validation  2,549 × 20
+[5.0 輸入]     Test        2,549 × 20
+[5.0 輸入]     Predict     3,752 × 20
+[5.0 輸入驗證] {'PASS': 31, 'WARN': 1, 'FAIL': 0}
+[5.1 ] 選欄：20 → 14 欄｜固定 14 個 allowlist 特徵；識別、目標、dataset_split 不進 X；y = rating_label
+[5.2 ] 型態：14 → 14 欄｜數值 9、類別 4、二元 1；數值必須有限
+[5.3 ] 缺失值：14 → 14 欄｜Studio 缺臥室→0；非 Studio→Train 非 Studio 中位數 1.0；其餘數值 Train 中位數；類別→__MISSING__
+[5.4 ] 類別編碼：14 → 121 欄｜OHE 111 欄（neighbourhood min_frequency=20）＋ 數值 9 ＋ is_Studio
+[5.5 ] 離群值截尾：121 → 121 欄｜Train P99（higher）上界截尾：price=966、minimum_nights=90、calculated_host_listings_count=236、beds=6、baths=3；不刪除房源
+[5.6 ] Log 轉換：121 → 121 欄｜log1p：price、calculated_host_listings_count、beds、baths；B 方案房東數使用未截尾值
+[5.7 ] 縮放：121 → 121 欄｜A2/B2 各自擬合 StandardScaler（9 數值欄）；OHE 與 is_Studio 不縮放；A1/B1 不縮放
+[5.8 ] 衍生特徵：121 → 125 欄｜新增 is_multi_listing_host、log_price_per_bed、log_price_per_effective_bedroom、availability_ratio
+[5.9 ] 特徵選擇：125 → 124 欄｜排除 ['availability_ratio']；VarianceThreshold=0.0（移除 0）；低頻、相關、MI 只記錄
+[5.10] 最終驗證：124 → 124 欄｜16 組矩陣結構、參數、標籤、群組、二元欄、重現性及 A/B 變因控制驗證
+[5.10 輸出驗證] {'PASS': 355, 'WARN': 3, 'FAIL': 0}
+[5.10 重現性]   16 / 16 組矩陣一致；{'PASS': 16, 'WARN': 0, 'FAIL': 0}
+[5.11 發布]     run_id=20261220_211216，共 54 個檔案（整體狀態 PASS_WITH_WARNINGS）
+    - A1：Train 11,908×124｜Validation 2,549×124｜Test 2,549×124｜Predict 3,752×124
+    - A2：Train 11,908×124｜Validation 2,549×124｜Test 2,549×124｜Predict 3,752×124
+    - B1：Train 11,908×124｜Validation 2,549×124｜Test 2,549×124｜Predict 3,752×124
+    - B2：Train 11,908×124｜Validation 2,549×124｜Test 2,549×124｜Predict 3,752×124
+    WARN IN11（input／ALL／ALL）Predict 與 Train/Validation/Test 有房東群組重疊（非房源重複；部署限定未見房東時需額外限制）：{'Train': 491, 'Validation': 108, 'Test': 117, 'total': 716}
+    WARN QC34（5.5／ALL／ALL）IQR=0 的特徵不做 IQR 截尾（以 P99 截尾）：['baths', 'minimum_nights']
+    WARN QC44（5.6／ALL／Predict）Predict 房東數超過 Train 上界（分布差異；不得以 Predict 重算上界）：rows=380, hosts=7
+    WARN QC69（5.9／A1／Train）MI（random_state=42、n_neighbors=3）：rows=124, MI=0: ['bedrooms']
+交接 Step 6：A1/B1 → 樹模型候選；A2/B2 → 線性與距離模型候選；以 Validation 或群組 CV 選模，Test 報告，Predict 只出分數
+======================================================================
+Step 6 模型訓練 Pipeline（mode=all，experiment=['A1']，run_id=新建）
+----------------------------------------------------------------------
+[6.0 輸入]     Train      原始 11,908 × 20｜A1 124 欄
+[6.0 輸入]     Validation 原始 2,549 × 20｜A1 124 欄
+[6.0 輸入驗證] {'PASS': 17, 'WARN': 0, 'FAIL': 0}
+[6.1 目標]     rating_label 二元分類；事件=低分(0)；Train 低/高 1,669/10,239（不平衡比 6.13:1）
+[6.2 基準]     M01-F most_frequent Acc 0.8607｜BA 0.5000｜Macro F1 0.4626｜Brier 0.1393
+[6.2 基準]     M01-S stratified    Acc 0.7525｜BA 0.4938｜Macro F1 0.4938｜Brier 0.2475
+[6.2 基準]     M01-P prior         Acc 0.8607｜BA 0.5000｜Macro F1 0.4626｜Brier 0.1199
+[6.3 規格]     4 組：['A1-M02-A', 'A1-M02-B', 'A1-M03-A', 'A1-M03-B']
+[6.7 群組折]   StratifiedGroupKFold(n_splits=5)；各折 val 筆數 [2382, 2381, 2382, 2382, 2381]；折內欄數 [109, 111, 112, 109, 108]
+  ▶ A1-M02-A（XGBoost／none）
+    [6.5 初始]   Macro F1 0.4949｜BA 0.5135｜低分 Recall 0.0366｜AP 0.3034
+      trial  0（previous_best）：cv AP 0.2531 ± 0.0246｜AUC 0.6835｜raw@0.5 Macro F1 0.5321
+      trial  1（random       ）：cv AP 0.2638 ± 0.0266｜AUC 0.6963｜raw@0.5 Macro F1 0.5090
+      trial  2（random       ）：cv AP 0.2630 ± 0.0263｜AUC 0.6986｜raw@0.5 Macro F1 0.4872
+      trial  3（random       ）：cv AP 0.2549 ± 0.0243｜AUC 0.6849｜raw@0.5 Macro F1 0.5213
+      trial  4（random       ）：cv AP 0.2629 ± 0.0181｜AUC 0.6883｜raw@0.5 Macro F1 0.5212
+      trial  5（random       ）：cv AP 0.2491 ± 0.0256｜AUC 0.6745｜raw@0.5 Macro F1 0.5349
+      trial  6（random       ）：cv AP 0.2546 ± 0.0273｜AUC 0.6827｜raw@0.5 Macro F1 0.5282
+      trial  7（random       ）：cv AP 0.2578 ± 0.0191｜AUC 0.6982｜raw@0.5 Macro F1 0.4817
+      trial  8（random       ）：cv AP 0.2642 ± 0.0240｜AUC 0.6919｜raw@0.5 Macro F1 0.5138
+      trial  9（random       ）：cv AP 0.2526 ± 0.0117｜AUC 0.6946｜raw@0.5 Macro F1 0.4835
+      trial 10（random       ）：cv AP 0.2556 ± 0.0174｜AUC 0.6979｜raw@0.5 Macro F1 0.4840
+      trial 11（random       ）：cv AP 0.2593 ± 0.0228｜AUC 0.6922｜raw@0.5 Macro F1 0.5154
+      trial 12（random       ）：cv AP 0.2565 ± 0.0159｜AUC 0.6966｜raw@0.5 Macro F1 0.4866
+      trial 13（random       ）：cv AP 0.2613 ± 0.0331｜AUC 0.6921｜raw@0.5 Macro F1 0.5124
+      trial 14（random       ）：cv AP 0.2451 ± 0.0089｜AUC 0.6935｜raw@0.5 Macro F1 0.4671
+      trial 15（random       ）：cv AP 0.2641 ± 0.0246｜AUC 0.6921｜raw@0.5 Macro F1 0.5256
+      trial 16（random       ）：cv AP 0.2606 ± 0.0202｜AUC 0.7005｜raw@0.5 Macro F1 0.4866
+      trial 17（random       ）：cv AP 0.2623 ± 0.0251｜AUC 0.6899｜raw@0.5 Macro F1 0.5247
+      trial 18（random       ）：cv AP 0.2568 ± 0.0170｜AUC 0.6939｜raw@0.5 Macro F1 0.4895
+      trial 19（random       ）：cv AP 0.2587 ± 0.0217｜AUC 0.6983｜raw@0.5 Macro F1 0.4952
+    [6.8 調參]   最佳 trial 8（random）cv AP 0.2642｜AUC 0.6919｜{"colsample_bytree": 0.7, "gamma": 0.1, "learning_rate": 0.05, "max_depth": 4, "min_child_weight": 7, "n_estimators": 700, "reg_alpha": 0, "reg_lambda": 3, "subsample": 1.0}
+    [6.9 校準]   sigmoid（Brier raw 0.1134 / sigmoid 0.1126）｜threshold_low=0.25
+    [6.9 結果]   t=0.50 Macro F1 0.4618 → t=0.25 Macro F1 0.6086｜BA 0.5946｜低分 Recall 0.2535｜Brier 0.1126｜31.47s
+  ▶ A1-M02-B（XGBoost／balanced）
+    [6.5 初始]   Macro F1 0.5776｜BA 0.6596｜低分 Recall 0.6141｜AP 0.3173
+      trial  0（previous_best）：cv AP 0.2566 ± 0.0167｜AUC 0.6859｜raw@0.5 Macro F1 0.5832
+      trial  1（random       ）：cv AP 0.2594 ± 0.0120｜AUC 0.6904｜raw@0.5 Macro F1 0.5699
+      trial  2（random       ）：cv AP 0.2646 ± 0.0208｜AUC 0.6981｜raw@0.5 Macro F1 0.5725
+      trial  3（random       ）：cv AP 0.2594 ± 0.0230｜AUC 0.6832｜raw@0.5 Macro F1 0.5877
+      trial  4（random       ）：cv AP 0.2569 ± 0.0134｜AUC 0.6843｜raw@0.5 Macro F1 0.5699
+      trial  5（random       ）：cv AP 0.2459 ± 0.0212｜AUC 0.6731｜raw@0.5 Macro F1 0.5750
+      trial  6（random       ）：cv AP 0.2506 ± 0.0215｜AUC 0.6817｜raw@0.5 Macro F1 0.5823
+      trial  7（random       ）：cv AP 0.2617 ± 0.0139｜AUC 0.6956｜raw@0.5 Macro F1 0.5639
+      trial  8（random       ）：cv AP 0.2543 ± 0.0175｜AUC 0.6856｜raw@0.5 Macro F1 0.5644
+      trial  9（random       ）：cv AP 0.2500 ± 0.0112｜AUC 0.6897｜raw@0.5 Macro F1 0.5604
+      trial 10（random       ）：cv AP 0.2552 ± 0.0103｜AUC 0.6899｜raw@0.5 Macro F1 0.5688
+      trial 11（random       ）：cv AP 0.2564 ± 0.0153｜AUC 0.6849｜raw@0.5 Macro F1 0.5793
+      trial 12（random       ）：cv AP 0.2538 ± 0.0198｜AUC 0.6895｜raw@0.5 Macro F1 0.5583
+      trial 13（random       ）：cv AP 0.2645 ± 0.0230｜AUC 0.6910｜raw@0.5 Macro F1 0.5667
+      trial 14（random       ）：cv AP 0.2485 ± 0.0124｜AUC 0.6935｜raw@0.5 Macro F1 0.5515
+      trial 15（random       ）：cv AP 0.2604 ± 0.0180｜AUC 0.6903｜raw@0.5 Macro F1 0.5754
+      trial 16（random       ）：cv AP 0.2642 ± 0.0213｜AUC 0.7002｜raw@0.5 Macro F1 0.5571
+      trial 17（random       ）：cv AP 0.2601 ± 0.0247｜AUC 0.6851｜raw@0.5 Macro F1 0.5694
+      trial 18（random       ）：cv AP 0.2577 ± 0.0175｜AUC 0.6892｜raw@0.5 Macro F1 0.5662
+      trial 19（random       ）：cv AP 0.2651 ± 0.0233｜AUC 0.6979｜raw@0.5 Macro F1 0.5621
+    [6.8 調參]   最佳 trial 19（random）cv AP 0.2651｜AUC 0.6979｜{"colsample_bytree": 0.7, "gamma": 0.1, "learning_rate": 0.05, "max_depth": 4, "min_child_weight": 7, "n_estimators": 300, "reg_alpha": 0, "reg_lambda": 3, "subsample": 0.7}
+    [6.9 校準]   sigmoid（Brier raw 0.1956 / sigmoid 0.1112）｜threshold_low=0.25
+    [6.9 結果]   t=0.50 Macro F1 0.4626 → t=0.25 Macro F1 0.6163｜BA 0.6017｜低分 Recall 0.2676｜Brier 0.1112｜30.22s
+  ▶ A1-M03-A（LightGBM／none）
+    [6.5 初始]   Macro F1 0.4878｜BA 0.5102｜低分 Recall 0.0282｜AP 0.3015
+      trial  0（previous_best）：cv AP 0.2568 ± 0.0246｜AUC 0.6879｜raw@0.5 Macro F1 0.5223
+      trial  1（random       ）：cv AP 0.2589 ± 0.0165｜AUC 0.6986｜raw@0.5 Macro F1 0.4814
+      trial  2（random       ）：cv AP 0.2581 ± 0.0176｜AUC 0.6971｜raw@0.5 Macro F1 0.4982
+      trial  3（random       ）：cv AP 0.2643 ± 0.0261｜AUC 0.6995｜raw@0.5 Macro F1 0.4904
+      trial  4（random       ）：cv AP 0.2484 ± 0.0200｜AUC 0.6820｜raw@0.5 Macro F1 0.5279
+      trial  5（random       ）：cv AP 0.2546 ± 0.0141｜AUC 0.6923｜raw@0.5 Macro F1 0.4955
+      trial  6（random       ）：cv AP 0.2493 ± 0.0191｜AUC 0.6787｜raw@0.5 Macro F1 0.5261
+      trial  7（random       ）：cv AP 0.2619 ± 0.0160｜AUC 0.7031｜raw@0.5 Macro F1 0.4688
+      trial  8（random       ）：cv AP 0.2548 ± 0.0182｜AUC 0.6886｜raw@0.5 Macro F1 0.5141
+      trial  9（random       ）：cv AP 0.2646 ± 0.0246｜AUC 0.6964｜raw@0.5 Macro F1 0.4905
+      trial 10（random       ）：cv AP 0.2634 ± 0.0233｜AUC 0.6990｜raw@0.5 Macro F1 0.4981
+      trial 11（random       ）：cv AP 0.2635 ± 0.0271｜AUC 0.7006｜raw@0.5 Macro F1 0.4820
+      trial 12（random       ）：cv AP 0.2603 ± 0.0260｜AUC 0.6899｜raw@0.5 Macro F1 0.5204
+      trial 13（random       ）：cv AP 0.2664 ± 0.0233｜AUC 0.7031｜raw@0.5 Macro F1 0.4716
+      trial 14（random       ）：cv AP 0.2570 ± 0.0262｜AUC 0.6881｜raw@0.5 Macro F1 0.5197
+      trial 15（random       ）：cv AP 0.2603 ± 0.0226｜AUC 0.6951｜raw@0.5 Macro F1 0.4995
+      trial 16（random       ）：cv AP 0.2583 ± 0.0219｜AUC 0.6976｜raw@0.5 Macro F1 0.4843
+      trial 17（random       ）：cv AP 0.2599 ± 0.0206｜AUC 0.6951｜raw@0.5 Macro F1 0.5014
+      trial 18（random       ）：cv AP 0.2488 ± 0.0274｜AUC 0.6751｜raw@0.5 Macro F1 0.5373
+      trial 19（random       ）：cv AP 0.2635 ± 0.0224｜AUC 0.7001｜raw@0.5 Macro F1 0.4813
+    [6.8 調參]   最佳 trial 13（random）cv AP 0.2664｜AUC 0.7031｜{"colsample_bytree": 0.7, "learning_rate": 0.03, "max_depth": 6, "min_child_samples": 80, "min_split_gain": 0, "n_estimators": 300, "num_leaves": 7, "reg_alpha": 0, "reg_lambda": 10, "subsample": 0.7}
+    [6.9 校準]   raw（Brier raw 0.1093 / sigmoid 0.1095）｜threshold_low=0.22
+    [6.9 結果]   t=0.50 Macro F1 0.4622 → t=0.22 Macro F1 0.6337｜BA 0.6468｜低分 Recall 0.4225｜Brier 0.1093｜16.86s
+  ▶ A1-M03-B（LightGBM／balanced）
+    [6.5 初始]   Macro F1 0.5742｜BA 0.6612｜低分 Recall 0.6282｜AP 0.2972
+      trial  0（previous_best）：cv AP 0.2568 ± 0.0213｜AUC 0.6864｜raw@0.5 Macro F1 0.5782
+      trial  1（random       ）：cv AP 0.2552 ± 0.0138｜AUC 0.6962｜raw@0.5 Macro F1 0.5607
+      trial  2（random       ）：cv AP 0.2633 ± 0.0145｜AUC 0.6955｜raw@0.5 Macro F1 0.5693
+      trial  3（random       ）：cv AP 0.2589 ± 0.0156｜AUC 0.6966｜raw@0.5 Macro F1 0.5560
+      trial  4（random       ）：cv AP 0.2504 ± 0.0159｜AUC 0.6800｜raw@0.5 Macro F1 0.5742
+      trial  5（random       ）：cv AP 0.2514 ± 0.0119｜AUC 0.6877｜raw@0.5 Macro F1 0.5634
+      trial  6（random       ）：cv AP 0.2498 ± 0.0205｜AUC 0.6808｜raw@0.5 Macro F1 0.5796
+      trial  7（random       ）：cv AP 0.2622 ± 0.0154｜AUC 0.7029｜raw@0.5 Macro F1 0.5579
+      trial  8（random       ）：cv AP 0.2512 ± 0.0132｜AUC 0.6841｜raw@0.5 Macro F1 0.5780
+      trial  9（random       ）：cv AP 0.2582 ± 0.0162｜AUC 0.6936｜raw@0.5 Macro F1 0.5571
+      trial 10（random       ）：cv AP 0.2689 ± 0.0241｜AUC 0.6992｜raw@0.5 Macro F1 0.5626
+      trial 11（random       ）：cv AP 0.2685 ± 0.0189｜AUC 0.7004｜raw@0.5 Macro F1 0.5567
+      trial 12（random       ）：cv AP 0.2606 ± 0.0214｜AUC 0.6890｜raw@0.5 Macro F1 0.5744
+      trial 13（random       ）：cv AP 0.2660 ± 0.0195｜AUC 0.7027｜raw@0.5 Macro F1 0.5547
+      trial 14（random       ）：cv AP 0.2611 ± 0.0226｜AUC 0.6883｜raw@0.5 Macro F1 0.5705
+      trial 15（random       ）：cv AP 0.2608 ± 0.0156｜AUC 0.6962｜raw@0.5 Macro F1 0.5734
+      trial 16（random       ）：cv AP 0.2619 ± 0.0228｜AUC 0.6953｜raw@0.5 Macro F1 0.5575
+      trial 17（random       ）：cv AP 0.2647 ± 0.0133｜AUC 0.6952｜raw@0.5 Macro F1 0.5688
+      trial 18（random       ）：cv AP 0.2452 ± 0.0220｜AUC 0.6748｜raw@0.5 Macro F1 0.5810
+      trial 19（random       ）：cv AP 0.2660 ± 0.0170｜AUC 0.7020｜raw@0.5 Macro F1 0.5572
+    [6.8 調參]   最佳 trial 10（random）cv AP 0.2689｜AUC 0.6992｜{"colsample_bytree": 1.0, "learning_rate": 0.03, "max_depth": 4, "min_child_samples": 50, "min_split_gain": 0.01, "n_estimators": 700, "num_leaves": 7, "reg_alpha": 0.1, "reg_lambda": 1, "subsample": 0.8}
+    [6.9 校準]   sigmoid（Brier raw 0.1994 / sigmoid 0.1109）｜threshold_low=0.28
+    [6.9 結果]   t=0.50 Macro F1 0.4643 → t=0.28 Macro F1 0.6132｜BA 0.5921｜低分 Recall 0.2225｜Brier 0.1109｜17.67s
+[6.10 選模]    A1-M03-A（raw，threshold_low=0.22）Macro F1 0.6337｜Brier 0.1093
+[6.QC 調參]    QC105 {'PASS': 17, 'WARN': 1, 'FAIL': 0}
+[6.QC 折/輸出] folds {'PASS': 16, 'WARN': 0, 'FAIL': 0}｜output {'PASS': 57, 'WARN': 3, 'FAIL': 0}
+[6.10 鎖定]    model_bundle sha256=f709c57c27889945…｜{'PASS': 5, 'WARN': 0, 'FAIL': 0}
+[6.10 發布]    run_id=20261220_211228，共 37 個檔案 → Datas\Reports\Step6\20261220_211228、Datas\Artifacts\Step6\20261220_211228
+    WARN QC105（6.8／ALL／ALL）找不到歷史 model_comparison.csv，無法比對 anchor：missing
+    WARN QC100（6.10／A1-M02-A／ALL）低分 Recall 未過低：0.2535
+    WARN QC100（6.10／A1-M02-B／ALL）低分 Recall 未過低：0.2676
+    WARN QC100（6.10／A1-M03-B／ALL）低分 Recall 未過低：0.2225
+[6.11 鎖定]    A1-M03-A（raw，t=0.22）locked_at 2026-12-20 21:14:07
+[6.11 Test]    A1-M03-A t=0.22：Acc 0.7889｜BA 0.6162｜Macro F1 0.6036｜低分 Recall 0.3764｜AP 0.3154｜Brier 0.1110
+    基準 M01-F most_frequent Acc 0.8603｜BA 0.5000｜Macro F1 0.4625｜Brier 0.1397
+    基準 M01-S stratified    Acc 0.7489｜BA 0.4870｜Macro F1 0.4872｜Brier 0.2511
+    基準 M01-P prior         Acc 0.8603｜BA 0.5000｜Macro F1 0.4625｜Brier 0.1202
+[6.11 輸出]    3 個檔案（Tables/test_metrics.csv、Figures/08_test_selected.png、qc_report、manifest）
+[6.12 Predict] 3,752 筆：預測低分 1,193／高分 2,559｜平均 prob_low 0.1925｜已見房東房源 1,919
+[6.12 輸出]    Datas\Processed\Predictions\Step6\20261220_211228\predict_results.csv
+    WARN QC103（6.12／ALL／Predict）Predict 房東與既有 split 重疊（非一律未見房東）：房東 716（房源 1919）
+    WARN QC103（6.12／ALL／Predict）Predict 與 Validation 平均 p_low 差距（分布偏移）：0.0556
+======================================================================

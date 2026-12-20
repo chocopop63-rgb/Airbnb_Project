@@ -1,0 +1,35 @@
+{
+  "_description": "Step 7 推論服務設定（依 08_Airbnb_Step7_網頁應用Pipeline流程框架 7.4–7.8）；路徑以 training_root 為基準，{run_id} 會被替換為固定批次",
+  "training_root": "../Airbnb_DataCleaning",
+  "run_id": "20261220_211228",
+  "variant": "A1",
+  "default_experiment": "A1-M03-A",
+  "paths": {
+    "selected_dir": "Datas/Artifacts/Step6/{run_id}/Selected",
+    "candidates_dir": "Datas/Artifacts/Step6/{run_id}/Candidates",
+    "step5_dir": "Datas/Artifacts/Step5/A1",
+    "train_split": "Datas/Processed/Split/train.csv",
+    "predict_split": "Datas/Processed/Split/predict.csv",
+    "cleaned_csv": "Datas/Processed/new_york_listings_2024_cleaned.csv",
+    "predict_results": "Datas/Processed/Predictions/Step6/{run_id}/predict_results.csv"
+  },
+  "limits": {
+    "batch_max_rows": 500,
+    "max_scenarios": 10,
+    "max_body_bytes": 2000000
+  },
+  "explain": {
+    "top_k": 10,
+    "cache_size": 256,
+    "additivity_tolerance": 0.0001
+  },
+  "warnings": {
+    "nyc_latitude": [40.49, 40.92],
+    "nyc_longitude": [-74.27, -73.68],
+    "rare_category_count": 20
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8001
+  }
+}

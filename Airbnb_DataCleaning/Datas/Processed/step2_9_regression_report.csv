@@ -1,0 +1,70 @@
+﻿category,check,passed,result
+A.欄位及資料規模,"清洗前 shape = (20758, 16)",True,PASS
+A.欄位及資料規模,"清洗後 shape = (20758, 18)",True,PASS
+A.欄位及資料規模,清洗後欄位 = 18 欄契約,True,PASS
+A.欄位及資料規模,僅新增 2 欄、未移除原欄位,True,PASS
+B.資料型態,id 型態 = int64,True,PASS
+B.資料型態,host_id 型態 = int64,True,PASS
+B.資料型態,neighbourhood_group 型態 = str,True,PASS
+B.資料型態,neighbourhood 型態 = str,True,PASS
+B.資料型態,latitude 型態 = float64,True,PASS
+B.資料型態,longitude 型態 = float64,True,PASS
+B.資料型態,room_type 型態 = str,True,PASS
+B.資料型態,price 型態 = float64,True,PASS
+B.資料型態,minimum_nights 型態 = int64,True,PASS
+B.資料型態,calculated_host_listings_count 型態 = int64,True,PASS
+B.資料型態,availability_365 型態 = int64,True,PASS
+B.資料型態,license 型態 = str,True,PASS
+B.資料型態,rating 型態 = float64,True,PASS
+B.資料型態,bedrooms 型態 = Int64,True,PASS
+B.資料型態,beds 型態 = int64,True,PASS
+B.資料型態,baths 型態 = float64,True,PASS
+B.資料型態,rating_status 型態 = str,True,PASS
+B.資料型態,is_Studio 型態 = int64,True,PASS
+C.缺失值,各欄缺失差異均為 0,True,PASS
+D.唯一性及完整性,id 唯一,True,PASS
+D.唯一性及完整性,id 缺失 = 0,True,PASS
+D.唯一性及完整性,完全重複列 = 0,True,PASS
+D.唯一性及完整性,id 集合與原始一致,True,PASS
+E.原始資料逐筆對照,host_id 逐筆一致,True,PASS
+E.原始資料逐筆對照,neighbourhood_group 逐筆一致,True,PASS
+E.原始資料逐筆對照,neighbourhood 逐筆一致,True,PASS
+E.原始資料逐筆對照,latitude 逐筆一致,True,PASS
+E.原始資料逐筆對照,longitude 逐筆一致,True,PASS
+E.原始資料逐筆對照,room_type 逐筆一致,True,PASS
+E.原始資料逐筆對照,price 逐筆一致,True,PASS
+E.原始資料逐筆對照,minimum_nights 逐筆一致,True,PASS
+E.原始資料逐筆對照,calculated_host_listings_count 逐筆一致,True,PASS
+E.原始資料逐筆對照,availability_365 逐筆一致,True,PASS
+E.原始資料逐筆對照,license 逐筆一致,True,PASS
+E.原始資料逐筆對照,rating 逐筆一致,True,PASS
+E.原始資料逐筆對照,bedrooms 逐筆一致,True,PASS
+E.原始資料逐筆對照,beds 逐筆一致,True,PASS
+E.原始資料逐筆對照,baths 逐筆一致,True,PASS
+E.原始資料逐筆對照,rating_status 逐筆一致,True,PASS
+E.原始資料逐筆對照,is_Studio 逐筆一致,True,PASS
+F.合法類別、邏輯及筆數,neighbourhood_group ∈ 5 類,True,PASS
+F.合法類別、邏輯及筆數,room_type ∈ 4 類,True,PASS
+F.合法類別、邏輯及筆數,license ∈ 3 類,True,PASS
+F.合法類別、邏輯及筆數,rating_status ∈ 3 類,True,PASS
+F.合法類別、邏輯及筆數,"is_Studio ∈ {0, 1}",True,PASS
+F.合法類別、邏輯及筆數,rating 缺失 ⇔ rating_status ≠ Rated,True,PASS
+F.合法類別、邏輯及筆數,bedrooms 缺失 ⇔ is_Studio = 1,True,PASS
+F.合法類別、邏輯及筆數,rating_status 筆數 = 17006/159/3593,True,PASS
+F.合法類別、邏輯及筆數,is_Studio 筆數 = 18943/1815,True,PASS
+F.合法類別、邏輯及筆數,license 筆數 = 1054/17569/2135,True,PASS
+G.範圍/無限值/非空白/不變,"rating ∈ [1, 5]",True,PASS
+G.範圍/無限值/非空白/不變,price > 0,True,PASS
+G.範圍/無限值/非空白/不變,minimum_nights ≥ 1,True,PASS
+G.範圍/無限值/非空白/不變,calculated_host_listings_count ≥ 1,True,PASS
+G.範圍/無限值/非空白/不變,"availability_365 ∈ [0, 365]",True,PASS
+G.範圍/無限值/非空白/不變,bedrooms ≥ 1（非 Studio）,True,PASS
+G.範圍/無限值/非空白/不變,beds ≥ 0,True,PASS
+G.範圍/無限值/非空白/不變,baths ≥ 0,True,PASS
+G.範圍/無限值/非空白/不變,"latitude ∈ (40.4, 41.0)",True,PASS
+G.範圍/無限值/非空白/不變,"longitude ∈ (-74.3, -73.6)",True,PASS
+G.範圍/無限值/非空白/不變,id、host_id > 0,True,PASS
+G.範圍/無限值/非空白/不變,數值欄位無無限值,True,PASS
+G.範圍/無限值/非空白/不變,字串欄位非空白,True,PASS
+G.範圍/無限值/非空白/不變,字串欄位無首尾空白,True,PASS
+G.範圍/無限值/非空白/不變,原始 df 未被修改,True,PASS

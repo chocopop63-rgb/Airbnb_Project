@@ -1,0 +1,159 @@
+﻿check_id,stage,step,experiment,dataset,status,actual,expected,message,run_id
+QC89,input,6.0,ALL,ALL,PASS,PASS_WITH_WARNINGS,PASS / PASS_WITH_WARNINGS,Step 5 feature_manifest 整體狀態通過,20261220_211228
+QC90,input,6.0,ALL,Train,PASS,"id=True, host=True, y=True, order=True, rows=True",全部 True,X / y / Rows 對齊（id、host_id、rating_label、列序、筆數）,20261220_211228
+QC90,input,6.0,ALL,Train,PASS,11908,11908,筆數與參考值一致,20261220_211228
+QC90,input,6.0,ALL,Train,PASS,"[1669, 10239]","[1669, 10239]",低 / 高標籤數與參考值一致,20261220_211228
+QC90,input,6.0,ALL,Validation,PASS,"id=True, host=True, y=True, order=True, rows=True",全部 True,X / y / Rows 對齊（id、host_id、rating_label、列序、筆數）,20261220_211228
+QC90,input,6.0,ALL,Validation,PASS,2549,2549,筆數與參考值一致,20261220_211228
+QC90,input,6.0,ALL,Validation,PASS,"[355, 2194]","[355, 2194]",低 / 高標籤數與參考值一致,20261220_211228
+QC91,input,6.0,ALL,ALL,PASS,"{'Train∩Validation': 0, 'Train∩Test': 0, 'Validation∩Test': 0}",全部 0,Train / Validation / Test 房東完全互斥,20261220_211228
+QC91,input,6.0,ALL,Train,PASS,"[0, 1]","[0, 1] 且無空值",標籤只含 0/1 且無缺失,20261220_211228
+QC91,input,6.0,ALL,Validation,PASS,"[0, 1]","[0, 1] 且無空值",標籤只含 0/1 且無缺失,20261220_211228
+QC92,input,6.0,A1,Train,PASS,124,124,特徵欄名、順序與 Step 5 schema 一致且為 124 欄,20261220_211228
+QC92,input,6.0,A1,Validation,PASS,124,124,特徵欄名、順序與 Step 5 schema 一致且為 124 欄,20261220_211228
+QC92,input,6.0,A1,Train,PASS,True,True,Step 5 artifact transform(原始 X) 與 Feature CSV 一致,20261220_211228
+QC92,input,6.0,A1,Validation,PASS,True,True,Step 5 artifact transform(原始 X) 與 Feature CSV 一致,20261220_211228
+QC93,input,6.0,A1,ALL,PASS,[],[],X 不含 id、host_id、rating、rating_label、dataset_split 等欄位,20261220_211228
+QC94,input,6.0,A1,Train,PASS,True,True,特徵矩陣無 NaN / Inf,20261220_211228
+QC94,input,6.0,A1,Validation,PASS,True,True,特徵矩陣無 NaN / Inf,20261220_211228
+QC95,folds,6.7,ALL,fold0,PASS,0,0,折內 fit / val 房東交集為 0,20261220_211228
+QC96,folds,6.7,ALL,fold0,PASS,"fit=[np.int64(0), np.int64(1)], val=[np.int64(0), np.int64(1)]","[0, 1]",fit / val 兩類別皆存在,20261220_211228
+QC95,folds,6.7,ALL,fold1,PASS,0,0,折內 fit / val 房東交集為 0,20261220_211228
+QC96,folds,6.7,ALL,fold1,PASS,"fit=[np.int64(0), np.int64(1)], val=[np.int64(0), np.int64(1)]","[0, 1]",fit / val 兩類別皆存在,20261220_211228
+QC95,folds,6.7,ALL,fold2,PASS,0,0,折內 fit / val 房東交集為 0,20261220_211228
+QC96,folds,6.7,ALL,fold2,PASS,"fit=[np.int64(0), np.int64(1)], val=[np.int64(0), np.int64(1)]","[0, 1]",fit / val 兩類別皆存在,20261220_211228
+QC95,folds,6.7,ALL,fold3,PASS,0,0,折內 fit / val 房東交集為 0,20261220_211228
+QC96,folds,6.7,ALL,fold3,PASS,"fit=[np.int64(0), np.int64(1)], val=[np.int64(0), np.int64(1)]","[0, 1]",fit / val 兩類別皆存在,20261220_211228
+QC95,folds,6.7,ALL,fold4,PASS,0,0,折內 fit / val 房東交集為 0,20261220_211228
+QC96,folds,6.7,ALL,fold4,PASS,"fit=[np.int64(0), np.int64(1)], val=[np.int64(0), np.int64(1)]","[0, 1]",fit / val 兩類別皆存在,20261220_211228
+QC97,folds,6.7,ALL,ALL,PASS,"min=1, max=1",每筆恰 1 次,五折 val 互斥且完整涵蓋 Train,20261220_211228
+QC94,folds,6.7,A1,fold0,PASS,"cols=109, finite=True",fit 與 val 欄位一致且有限,CV 折內 schema 一致（折內重新擬合 Step 5）,20261220_211228
+QC94,folds,6.7,A1,fold1,PASS,"cols=111, finite=True",fit 與 val 欄位一致且有限,CV 折內 schema 一致（折內重新擬合 Step 5）,20261220_211228
+QC94,folds,6.7,A1,fold2,PASS,"cols=112, finite=True",fit 與 val 欄位一致且有限,CV 折內 schema 一致（折內重新擬合 Step 5）,20261220_211228
+QC94,folds,6.7,A1,fold3,PASS,"cols=109, finite=True",fit 與 val 欄位一致且有限,CV 折內 schema 一致（折內重新擬合 Step 5）,20261220_211228
+QC94,folds,6.7,A1,fold4,PASS,"cols=108, finite=True",fit 與 val 欄位一致且有限,CV 折內 schema 一致（折內重新擬合 Step 5）,20261220_211228
+QC105,tuning,6.3,ALL,ALL,PASS,"['A1-M02-A', 'A1-M02-B', 'A1-M03-A', 'A1-M03-B']","['A1-M02-A', 'A1-M02-B', 'A1-M03-A', 'A1-M03-B']",只允許 A1 × 2 演算法 × 2 權重共四組實驗,20261220_211228
+QC105,tuning,6.8,A1-M02-A,ALL,PASS,"n=20, valid=True, unique=True","n=20, valid=True, unique=True",每組有效且不重複的候選數,20261220_211228
+QC105,tuning,6.8,A1-M02-A,ALL,PASS,1,1,納入 1 組前次最佳參數（anchor）,20261220_211228
+QC105,tuning,6.8,A1-M02-A,ALL,PASS,8,8,最佳參數依折均 AP low 排序選出,20261220_211228
+QC105,tuning,6.8,A1-M02-B,ALL,PASS,"n=20, valid=True, unique=True","n=20, valid=True, unique=True",每組有效且不重複的候選數,20261220_211228
+QC105,tuning,6.8,A1-M02-B,ALL,PASS,1,1,納入 1 組前次最佳參數（anchor）,20261220_211228
+QC105,tuning,6.8,A1-M02-B,ALL,PASS,19,19,最佳參數依折均 AP low 排序選出,20261220_211228
+QC105,tuning,6.8,A1-M03-A,ALL,PASS,"n=20, valid=True, unique=True","n=20, valid=True, unique=True",每組有效且不重複的候選數,20261220_211228
+QC105,tuning,6.8,A1-M03-A,ALL,PASS,1,1,納入 1 組前次最佳參數（anchor）,20261220_211228
+QC105,tuning,6.8,A1-M03-A,ALL,PASS,13,13,最佳參數依折均 AP low 排序選出,20261220_211228
+QC105,tuning,6.8,A1-M03-B,ALL,PASS,"n=20, valid=True, unique=True","n=20, valid=True, unique=True",每組有效且不重複的候選數,20261220_211228
+QC105,tuning,6.8,A1-M03-B,ALL,PASS,1,1,納入 1 組前次最佳參數（anchor）,20261220_211228
+QC105,tuning,6.8,A1-M03-B,ALL,PASS,10,10,最佳參數依折均 AP low 排序選出,20261220_211228
+QC105,tuning,6.7,ALL,ALL,PASS,1,1,所有候選與試驗共用同一組五折,20261220_211228
+QC105,tuning,6.8,ALL,ALL,PASS,80,80,tuning_results 完整記錄全部候選,20261220_211228
+QC105,tuning,6.8,M02,ALL,PASS,1,1,同演算法 none / balanced 使用同一組隨機候選,20261220_211228
+QC105,tuning,6.8,M03,ALL,PASS,1,1,同演算法 none / balanced 使用同一組隨機候選,20261220_211228
+QC105,tuning,6.8,ALL,ALL,WARN,missing,Datas/Reports/Step6/20261220_183449/Tables/model_comparison.csv,找不到歷史 model_comparison.csv，無法比對 anchor,20261220_211228
+QC97,output,6.9,A1-M02-A,ALL,PASS,"hits min=1, max=1",每筆恰 1 次,OOF 每筆恰由一個未見其房東的折產生,20261220_211228
+QC97,output,6.7,A1-M02-A,fold0,PASS,1.0/1.0,1/1,none 不加權,20261220_211228
+QC97,output,6.7,A1-M02-A,fold1,PASS,1.0/1.0,1/1,none 不加權,20261220_211228
+QC97,output,6.7,A1-M02-A,fold2,PASS,1.0/1.0,1/1,none 不加權,20261220_211228
+QC97,output,6.7,A1-M02-A,fold3,PASS,1.0/1.0,1/1,none 不加權,20261220_211228
+QC97,output,6.7,A1-M02-A,fold4,PASS,1.0/1.0,1/1,none 不加權,20261220_211228
+QC97,output,6.8,A1-M02-A,ALL,PASS,True,True,最佳參數重跑 CV 與調參結果一致（重現性）,20261220_211228
+QC98,output,6.9,A1-M02-A,Train_OOF,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC98,output,6.9,A1-M02-A,Validation_raw,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC98,output,6.9,A1-M02-A,Validation_chosen,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC99,output,6.6,A1-M02-A,ALL,PASS,"[0, 1]","[0, 1]",classes_ 正確且 p_low 依 classes_ 取值,20261220_211228
+QC100,output,6.9,A1-M02-A,ALL,PASS,0.25,"[0.05, 0.95] 步長 0.01",threshold_low 於 Validation 格點選出,20261220_211228
+QC100,output,6.9,A1-M02-A,ALL,PASS,train_oof/11908,train_oof/11908,校準器擬合來源為 Train OOF（未使用 Validation / Test）,20261220_211228
+QC100,output,6.10,A1-M02-A,ALL,PASS,"F1=0.6086, Brier=0.1126","F1>0.4938, Brier<0.1199",模型同時優於 Dummy 基準（Macro F1 與 Brier）,20261220_211228
+QC100,output,6.10,A1-M02-A,ALL,WARN,0.2535,≥ 0.3,低分 Recall 未過低,20261220_211228
+QC97,output,6.9,A1-M02-B,ALL,PASS,"hits min=1, max=1",每筆恰 1 次,OOF 每筆恰由一個未見其房東的折產生,20261220_211228
+QC97,output,6.7,A1-M02-B,fold0,PASS,9526.0,9526,balanced 權重依該折 fit y 計算（加權總和 = N_fit）,20261220_211228
+QC97,output,6.7,A1-M02-B,fold1,PASS,9527.0,9527,balanced 權重依該折 fit y 計算（加權總和 = N_fit）,20261220_211228
+QC97,output,6.7,A1-M02-B,fold2,PASS,9526.0,9526,balanced 權重依該折 fit y 計算（加權總和 = N_fit）,20261220_211228
+QC97,output,6.7,A1-M02-B,fold3,PASS,9526.0,9526,balanced 權重依該折 fit y 計算（加權總和 = N_fit）,20261220_211228
+QC97,output,6.7,A1-M02-B,fold4,PASS,9527.0,9527,balanced 權重依該折 fit y 計算（加權總和 = N_fit）,20261220_211228
+QC97,output,6.8,A1-M02-B,ALL,PASS,True,True,最佳參數重跑 CV 與調參結果一致（重現性）,20261220_211228
+QC98,output,6.9,A1-M02-B,Train_OOF,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC98,output,6.9,A1-M02-B,Validation_raw,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC98,output,6.9,A1-M02-B,Validation_chosen,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC99,output,6.6,A1-M02-B,ALL,PASS,"[0, 1]","[0, 1]",classes_ 正確且 p_low 依 classes_ 取值,20261220_211228
+QC100,output,6.9,A1-M02-B,ALL,PASS,0.25,"[0.05, 0.95] 步長 0.01",threshold_low 於 Validation 格點選出,20261220_211228
+QC100,output,6.9,A1-M02-B,ALL,PASS,train_oof/11908,train_oof/11908,校準器擬合來源為 Train OOF（未使用 Validation / Test）,20261220_211228
+QC100,output,6.10,A1-M02-B,ALL,PASS,"F1=0.6163, Brier=0.1112","F1>0.4938, Brier<0.1199",模型同時優於 Dummy 基準（Macro F1 與 Brier）,20261220_211228
+QC100,output,6.10,A1-M02-B,ALL,WARN,0.2676,≥ 0.3,低分 Recall 未過低,20261220_211228
+QC97,output,6.9,A1-M03-A,ALL,PASS,"hits min=1, max=1",每筆恰 1 次,OOF 每筆恰由一個未見其房東的折產生,20261220_211228
+QC97,output,6.7,A1-M03-A,fold0,PASS,1.0/1.0,1/1,none 不加權,20261220_211228
+QC97,output,6.7,A1-M03-A,fold1,PASS,1.0/1.0,1/1,none 不加權,20261220_211228
+QC97,output,6.7,A1-M03-A,fold2,PASS,1.0/1.0,1/1,none 不加權,20261220_211228
+QC97,output,6.7,A1-M03-A,fold3,PASS,1.0/1.0,1/1,none 不加權,20261220_211228
+QC97,output,6.7,A1-M03-A,fold4,PASS,1.0/1.0,1/1,none 不加權,20261220_211228
+QC97,output,6.8,A1-M03-A,ALL,PASS,True,True,最佳參數重跑 CV 與調參結果一致（重現性）,20261220_211228
+QC98,output,6.9,A1-M03-A,Train_OOF,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC98,output,6.9,A1-M03-A,Validation_raw,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC98,output,6.9,A1-M03-A,Validation_chosen,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC99,output,6.6,A1-M03-A,ALL,PASS,"[0, 1]","[0, 1]",classes_ 正確且 p_low 依 classes_ 取值,20261220_211228
+QC100,output,6.9,A1-M03-A,ALL,PASS,0.22,"[0.05, 0.95] 步長 0.01",threshold_low 於 Validation 格點選出,20261220_211228
+QC100,output,6.9,A1-M03-A,ALL,PASS,train_oof/11908,train_oof/11908,校準器擬合來源為 Train OOF（未使用 Validation / Test）,20261220_211228
+QC100,output,6.10,A1-M03-A,ALL,PASS,"F1=0.6337, Brier=0.1093","F1>0.4938, Brier<0.1199",模型同時優於 Dummy 基準（Macro F1 與 Brier）,20261220_211228
+QC100,output,6.10,A1-M03-A,ALL,PASS,0.4225,≥ 0.3,低分 Recall 未過低,20261220_211228
+QC97,output,6.9,A1-M03-B,ALL,PASS,"hits min=1, max=1",每筆恰 1 次,OOF 每筆恰由一個未見其房東的折產生,20261220_211228
+QC97,output,6.7,A1-M03-B,fold0,PASS,9526.0,9526,balanced 權重依該折 fit y 計算（加權總和 = N_fit）,20261220_211228
+QC97,output,6.7,A1-M03-B,fold1,PASS,9527.0,9527,balanced 權重依該折 fit y 計算（加權總和 = N_fit）,20261220_211228
+QC97,output,6.7,A1-M03-B,fold2,PASS,9526.0,9526,balanced 權重依該折 fit y 計算（加權總和 = N_fit）,20261220_211228
+QC97,output,6.7,A1-M03-B,fold3,PASS,9526.0,9526,balanced 權重依該折 fit y 計算（加權總和 = N_fit）,20261220_211228
+QC97,output,6.7,A1-M03-B,fold4,PASS,9527.0,9527,balanced 權重依該折 fit y 計算（加權總和 = N_fit）,20261220_211228
+QC97,output,6.8,A1-M03-B,ALL,PASS,True,True,最佳參數重跑 CV 與調參結果一致（重現性）,20261220_211228
+QC98,output,6.9,A1-M03-B,Train_OOF,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC98,output,6.9,A1-M03-B,Validation_raw,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC98,output,6.9,A1-M03-B,Validation_chosen,PASS,True,True,機率有限、介於 0–1，p_low + p_high = 1,20261220_211228
+QC99,output,6.6,A1-M03-B,ALL,PASS,"[0, 1]","[0, 1]",classes_ 正確且 p_low 依 classes_ 取值,20261220_211228
+QC100,output,6.9,A1-M03-B,ALL,PASS,0.28,"[0.05, 0.95] 步長 0.01",threshold_low 於 Validation 格點選出,20261220_211228
+QC100,output,6.9,A1-M03-B,ALL,PASS,train_oof/11908,train_oof/11908,校準器擬合來源為 Train OOF（未使用 Validation / Test）,20261220_211228
+QC100,output,6.10,A1-M03-B,ALL,PASS,"F1=0.6132, Brier=0.1109","F1>0.4938, Brier<0.1199",模型同時優於 Dummy 基準（Macro F1 與 Brier）,20261220_211228
+QC100,output,6.10,A1-M03-B,ALL,WARN,0.2225,≥ 0.3,低分 Recall 未過低,20261220_211228
+QC102,bundle,6.10,A1-M03-A,ALL,PASS,"event=0, mapping={'0': 'low', '1': 'high'}","event=0, 0=low, 1=high",指標使用相同標籤方向（事件=低分 0）,20261220_211228
+QC104,bundle,6.10,A1-M03-A,Validation,PASS,allclose,True,凍結組合（原始 X → Step 5 → 模型 → 校準）與訓練時 Validation 機率一致,20261220_211228
+QC104,bundle,6.10,A1-M03-A,Validation,PASS,array_equal,True,重新載入 model_bundle 後預測完全一致,20261220_211228
+QC104,bundle,6.10,A1-M03-A,Validation,PASS,allclose,True,單筆樣本與批次預測一致,20261220_211228
+QC104,bundle,6.10,A1-M03-A,Validation,PASS,Macro F1=0.6337,與 model_comparison 一致,重新載入後 Validation 指標,20261220_211228
+QC106,integrity_train,6.QC,ALL,ALL,PASS,不一致 0 個,0,train 階段寫入 QC 後重新計算全部產物大小與 SHA256，manifest 與實際檔案一致,20261220_211228
+QC101,test,6.11,ALL,ALL,PASS,2026-12-20 21:14:07,非空,selection.json 已鎖定,20261220_211228
+QC101,test,6.11,ALL,ALL,PASS,f709c57c27889945,f709c57c27889945,model_bundle.joblib 指紋與 selection.json 一致（版本相符）,20261220_211228
+QC101,test,6.11,ALL,ALL,PASS,False,False,train 階段未讀取 Test，鎖定後才評估,20261220_211228
+QC89,test_input,6.0,ALL,ALL,PASS,PASS_WITH_WARNINGS,PASS / PASS_WITH_WARNINGS,Step 5 feature_manifest 整體狀態通過,20261220_211228
+QC90,test_input,6.0,ALL,Train,PASS,"id=True, host=True, y=True, order=True, rows=True",全部 True,X / y / Rows 對齊（id、host_id、rating_label、列序、筆數）,20261220_211228
+QC90,test_input,6.0,ALL,Train,PASS,11908,11908,筆數與參考值一致,20261220_211228
+QC90,test_input,6.0,ALL,Train,PASS,"[1669, 10239]","[1669, 10239]",低 / 高標籤數與參考值一致,20261220_211228
+QC90,test_input,6.0,ALL,Test,PASS,"id=True, host=True, y=True, order=True, rows=True",全部 True,X / y / Rows 對齊（id、host_id、rating_label、列序、筆數）,20261220_211228
+QC90,test_input,6.0,ALL,Test,PASS,2549,2549,筆數與參考值一致,20261220_211228
+QC90,test_input,6.0,ALL,Test,PASS,"[356, 2193]","[356, 2193]",低 / 高標籤數與參考值一致,20261220_211228
+QC91,test_input,6.0,ALL,ALL,PASS,"{'Train∩Validation': 0, 'Train∩Test': 0, 'Validation∩Test': 0}",全部 0,Train / Validation / Test 房東完全互斥,20261220_211228
+QC91,test_input,6.0,ALL,Train,PASS,"[0, 1]","[0, 1] 且無空值",標籤只含 0/1 且無缺失,20261220_211228
+QC91,test_input,6.0,ALL,Test,PASS,"[0, 1]","[0, 1] 且無空值",標籤只含 0/1 且無缺失,20261220_211228
+QC92,test_input,6.0,A1,Train,PASS,124,124,特徵欄名、順序與 Step 5 schema 一致且為 124 欄,20261220_211228
+QC92,test_input,6.0,A1,Test,PASS,124,124,特徵欄名、順序與 Step 5 schema 一致且為 124 欄,20261220_211228
+QC92,test_input,6.0,A1,Train,PASS,True,True,Step 5 artifact transform(原始 X) 與 Feature CSV 一致,20261220_211228
+QC92,test_input,6.0,A1,Test,PASS,True,True,Step 5 artifact transform(原始 X) 與 Feature CSV 一致,20261220_211228
+QC93,test_input,6.0,A1,ALL,PASS,[],[],X 不含 id、host_id、rating、rating_label、dataset_split 等欄位,20261220_211228
+QC94,test_input,6.0,A1,Train,PASS,True,True,特徵矩陣無 NaN / Inf,20261220_211228
+QC94,test_input,6.0,A1,Test,PASS,True,True,特徵矩陣無 NaN / Inf,20261220_211228
+QC102,test,6.11,A1-M03-A,Test,PASS,0.7013,> 0.5,Test 以低分為事件（y_low=(y==0)、p_low）計算，方向與 Validation 一致,20261220_211228
+QC102,test,6.11,A1-M03-A,Test,PASS,0.22,0.22,Test 使用凍結的 threshold_low（不重新調整）,20261220_211228
+QC106,integrity_test,6.QC,ALL,ALL,PASS,不一致 0 個,0,test 階段寫入 QC 後重新計算全部產物大小與 SHA256，manifest 與實際檔案一致,20261220_211228
+QC89,predict_input,6.0,ALL,ALL,PASS,PASS_WITH_WARNINGS,PASS / PASS_WITH_WARNINGS,Step 5 feature_manifest 整體狀態通過,20261220_211228
+QC90,predict_input,6.0,ALL,Predict,PASS,"id=True, host=True, y=True, order=True, rows=True",全部 True,X / y / Rows 對齊（id、host_id、rating_label、列序、筆數）,20261220_211228
+QC90,predict_input,6.0,ALL,Predict,PASS,3752,3752,筆數與參考值一致,20261220_211228
+QC91,predict_input,6.0,ALL,ALL,PASS,"{'Train∩Validation': 0, 'Train∩Test': 0, 'Validation∩Test': 0}",全部 0,Train / Validation / Test 房東完全互斥,20261220_211228
+QC91,predict_input,6.0,ALL,Predict,PASS,0,0,Predict 的 rating_label 全部為空,20261220_211228
+QC92,predict_input,6.0,A1,Predict,PASS,124,124,特徵欄名、順序與 Step 5 schema 一致且為 124 欄,20261220_211228
+QC92,predict_input,6.0,A1,Predict,PASS,True,True,Step 5 artifact transform(原始 X) 與 Feature CSV 一致,20261220_211228
+QC93,predict_input,6.0,A1,ALL,PASS,[],[],X 不含 id、host_id、rating、rating_label、dataset_split 等欄位,20261220_211228
+QC94,predict_input,6.0,A1,Predict,PASS,True,True,特徵矩陣無 NaN / Inf,20261220_211228
+QC104,predict,6.12,ALL,Predict,PASS,True,True,原始 14 欄 → 凍結轉換器 與 Step 5 Predict 特徵矩陣 的預測一致,20261220_211228
+QC98,predict,6.12,ALL,Predict,PASS,True,True,Predict 機率有限、0–1 且和為 1,20261220_211228
+QC103,predict,6.12,ALL,Predict,PASS,3752,3752,Predict 筆數與參考值一致,20261220_211228
+QC103,predict,6.12,ALL,Predict,PASS,3752,3752,Predict id 唯一,20261220_211228
+QC103,predict,6.12,ALL,Predict,PASS,True,True,保留 id / host_id 與原始列序,20261220_211228
+QC103,predict,6.12,ALL,Predict,PASS,"['row_number', 'id', 'host_id']",無 rating_label 欄,未把預測寫成真實標籤,20261220_211228
+QC103,predict,6.12,ALL,Predict,WARN,房東 716（房源 1919）,0（參考 716）,Predict 房東與既有 split 重疊（非一律未見房東）,20261220_211228
+QC103,predict,6.12,ALL,Predict,WARN,0.0556,≤ 0.05,Predict 與 Validation 平均 p_low 差距（分布偏移）,20261220_211228
+QC106,integrity_predict,6.QC,ALL,ALL,PASS,不一致 0 個,0,predict 階段寫入 QC 後重新計算全部產物大小與 SHA256，manifest 與實際檔案一致,20261220_211228

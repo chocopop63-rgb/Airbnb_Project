@@ -1,0 +1,407 @@
+﻿check_id,stage,step,experiment,dataset,status,actual,expected,message,run_id
+IN01,input,input,ALL,ALL,PASS,34/34 PASS; failed=[],all PASS,Step 3 QC 已驗證,20261220_211216
+IN02,input,input,ALL,Train,PASS,missing=[],[],必要欄位齊全,20261220_211216
+IN03,input,input,ALL,Train,PASS,"{'id': 'int64', 'host_id': 'int64'}",int64,id、host_id 保留整數精度,20261220_211216
+IN04,input,input,ALL,Train,PASS,Int64,Int64,rating_label 為 nullable Int64,20261220_211216
+IN05,input,input,ALL,Train,PASS,['Train'],['Train'],dataset_split 與檔案集合一致,20261220_211216
+IN06,input,input,ALL,Train,PASS,0,0,split 內 id 唯一,20261220_211216
+IN07,input,input,ALL,Train,PASS,11908,11908,筆數與回歸參考值一致,20261220_211216
+IN02,input,input,ALL,Validation,PASS,missing=[],[],必要欄位齊全,20261220_211216
+IN03,input,input,ALL,Validation,PASS,"{'id': 'int64', 'host_id': 'int64'}",int64,id、host_id 保留整數精度,20261220_211216
+IN04,input,input,ALL,Validation,PASS,Int64,Int64,rating_label 為 nullable Int64,20261220_211216
+IN05,input,input,ALL,Validation,PASS,['Validation'],['Validation'],dataset_split 與檔案集合一致,20261220_211216
+IN06,input,input,ALL,Validation,PASS,0,0,split 內 id 唯一,20261220_211216
+IN07,input,input,ALL,Validation,PASS,2549,2549,筆數與回歸參考值一致,20261220_211216
+IN02,input,input,ALL,Test,PASS,missing=[],[],必要欄位齊全,20261220_211216
+IN03,input,input,ALL,Test,PASS,"{'id': 'int64', 'host_id': 'int64'}",int64,id、host_id 保留整數精度,20261220_211216
+IN04,input,input,ALL,Test,PASS,Int64,Int64,rating_label 為 nullable Int64,20261220_211216
+IN05,input,input,ALL,Test,PASS,['Test'],['Test'],dataset_split 與檔案集合一致,20261220_211216
+IN06,input,input,ALL,Test,PASS,0,0,split 內 id 唯一,20261220_211216
+IN07,input,input,ALL,Test,PASS,2549,2549,筆數與回歸參考值一致,20261220_211216
+IN02,input,input,ALL,Predict,PASS,missing=[],[],必要欄位齊全,20261220_211216
+IN03,input,input,ALL,Predict,PASS,"{'id': 'int64', 'host_id': 'int64'}",int64,id、host_id 保留整數精度,20261220_211216
+IN04,input,input,ALL,Predict,PASS,Int64,Int64,rating_label 為 nullable Int64,20261220_211216
+IN05,input,input,ALL,Predict,PASS,['Predict'],['Predict'],dataset_split 與檔案集合一致,20261220_211216
+IN06,input,input,ALL,Predict,PASS,0,0,split 內 id 唯一,20261220_211216
+IN07,input,input,ALL,Predict,PASS,3752,3752,筆數與回歸參考值一致,20261220_211216
+IN08,input,input,ALL,ALL,PASS,"unmatched=0, mismatched=0","0, 0",split 與 split_manifest 的 id / host_id / 集合一致,20261220_211216
+IN09,input,input,ALL,ALL,PASS,"rows=20758, unique_id=20758",rows == unique_id,四個 split 的房源互不重複,20261220_211216
+IN10,input,input,ALL,ALL,PASS,"{'Train-Validation': 0, 'Train-Test': 0, 'Validation-Test': 0}",all 0,有標籤集合房東群組互斥,20261220_211216
+IN11,input,input,ALL,ALL,WARN,"{'Train': 491, 'Validation': 108, 'Test': 117, 'total': 716}","reference {'Train': 491, 'Validation': 108, 'Test': 117, 'total': 716}",Predict 與 Train/Validation/Test 有房東群組重疊（非房源重複；部署限定未見房東時需額外限制）,20261220_211216
+IN12,input,input,ALL,Train,PASS,0,0,rating_label 與規則（> 4.49 → 1）一致,20261220_211216
+IN12,input,input,ALL,Validation,PASS,0,0,rating_label 與規則（> 4.49 → 1）一致,20261220_211216
+IN12,input,input,ALL,Test,PASS,0,0,rating_label 與規則（> 4.49 → 1）一致,20261220_211216
+QC01,output,5.1,ALL,Train,PASS,14,14,X 僅含 14 個 allowlist 特徵,20261220_211216
+QC02,output,5.1,ALL,Train,PASS,[],[],識別、目標與 dataset_split 不進 X,20261220_211216
+QC04,output,5.1,ALL,Train,PASS,11908,11908,X 筆數與 split 一致（不刪除房源）,20261220_211216
+QC05,output,5.1,ALL,Train,PASS,aligned,aligned,X 與 Rows 列順序一致,20261220_211216
+QC01,output,5.1,ALL,Validation,PASS,14,14,X 僅含 14 個 allowlist 特徵,20261220_211216
+QC02,output,5.1,ALL,Validation,PASS,[],[],識別、目標與 dataset_split 不進 X,20261220_211216
+QC04,output,5.1,ALL,Validation,PASS,2549,2549,X 筆數與 split 一致（不刪除房源）,20261220_211216
+QC05,output,5.1,ALL,Validation,PASS,aligned,aligned,X 與 Rows 列順序一致,20261220_211216
+QC01,output,5.1,ALL,Test,PASS,14,14,X 僅含 14 個 allowlist 特徵,20261220_211216
+QC02,output,5.1,ALL,Test,PASS,[],[],識別、目標與 dataset_split 不進 X,20261220_211216
+QC04,output,5.1,ALL,Test,PASS,2549,2549,X 筆數與 split 一致（不刪除房源）,20261220_211216
+QC05,output,5.1,ALL,Test,PASS,aligned,aligned,X 與 Rows 列順序一致,20261220_211216
+QC01,output,5.1,ALL,Predict,PASS,14,14,X 僅含 14 個 allowlist 特徵,20261220_211216
+QC02,output,5.1,ALL,Predict,PASS,[],[],識別、目標與 dataset_split 不進 X,20261220_211216
+QC04,output,5.1,ALL,Predict,PASS,3752,3752,X 筆數與 split 一致（不刪除房源）,20261220_211216
+QC05,output,5.1,ALL,Predict,PASS,aligned,aligned,X 與 Rows 列順序一致,20261220_211216
+QC03,output,5.1,ALL,Train,PASS,"values=[0, 1], missing=0","[0, 1], 0",y = rating_label 僅 0/1,20261220_211216
+QC03,output,5.1,ALL,Validation,PASS,"values=[0, 1], missing=0","[0, 1], 0",y = rating_label 僅 0/1,20261220_211216
+QC03,output,5.1,ALL,Test,PASS,"values=[0, 1], missing=0","[0, 1], 0",y = rating_label 僅 0/1,20261220_211216
+QC06,output,5.1,ALL,Predict,PASS,0,0,Predict 無已知 y,20261220_211216
+QC07,output,5.2,ALL,Train,PASS,[],[],9 個數值特徵轉為 float64,20261220_211216
+QC08,output,5.2,ALL,Train,PASS,0,0,數值特徵皆為有限值,20261220_211216
+QC09,output,5.2,ALL,Train,PASS,[],[],4 個類別特徵為字串（缺失交由填補器）,20261220_211216
+QC10,output,5.2,ALL,Train,PASS,"[0, 1]","{0, 1}",is_Studio 僅 0/1 且無缺失,20261220_211216
+QC12,output,5.2,ALL,Train,PASS,"{'id': 'int64', 'host_id': 'int64'}",int64,識別欄位保留整數精度,20261220_211216
+QC07,output,5.2,ALL,Validation,PASS,[],[],9 個數值特徵轉為 float64,20261220_211216
+QC08,output,5.2,ALL,Validation,PASS,0,0,數值特徵皆為有限值,20261220_211216
+QC09,output,5.2,ALL,Validation,PASS,[],[],4 個類別特徵為字串（缺失交由填補器）,20261220_211216
+QC10,output,5.2,ALL,Validation,PASS,"[0, 1]","{0, 1}",is_Studio 僅 0/1 且無缺失,20261220_211216
+QC12,output,5.2,ALL,Validation,PASS,"{'id': 'int64', 'host_id': 'int64'}",int64,識別欄位保留整數精度,20261220_211216
+QC07,output,5.2,ALL,Test,PASS,[],[],9 個數值特徵轉為 float64,20261220_211216
+QC08,output,5.2,ALL,Test,PASS,0,0,數值特徵皆為有限值,20261220_211216
+QC09,output,5.2,ALL,Test,PASS,[],[],4 個類別特徵為字串（缺失交由填補器）,20261220_211216
+QC10,output,5.2,ALL,Test,PASS,"[0, 1]","{0, 1}",is_Studio 僅 0/1 且無缺失,20261220_211216
+QC12,output,5.2,ALL,Test,PASS,"{'id': 'int64', 'host_id': 'int64'}",int64,識別欄位保留整數精度,20261220_211216
+QC07,output,5.2,ALL,Predict,PASS,[],[],9 個數值特徵轉為 float64,20261220_211216
+QC08,output,5.2,ALL,Predict,PASS,0,0,數值特徵皆為有限值,20261220_211216
+QC09,output,5.2,ALL,Predict,PASS,[],[],4 個類別特徵為字串（缺失交由填補器）,20261220_211216
+QC10,output,5.2,ALL,Predict,PASS,"[0, 1]","{0, 1}",is_Studio 僅 0/1 且無缺失,20261220_211216
+QC12,output,5.2,ALL,Predict,PASS,"{'id': 'int64', 'host_id': 'int64'}",int64,識別欄位保留整數精度,20261220_211216
+QC11,output,5.2,ALL,ALL,PASS,"(9, 4, 1)","(9, 4, 1)",數值 9、名目 4、二元 1,20261220_211216
+QC13,output,5.3,ALL,Train,PASS,0,0,填補後 14 欄無缺失,20261220_211216
+QC14,output,5.3,ALL,Train,PASS,1070,all filled with 0,Studio 缺失臥室填 0,20261220_211216
+QC15,output,5.3,ALL,Train,PASS,0,1.0,非 Studio 缺失臥室填 Train 非 Studio 中位數,20261220_211216
+QC17,output,5.3,ALL,Train,PASS,"raw_missing=0, __MISSING__=0",remaining NaN = 0,類別缺失固定填 __MISSING__,20261220_211216
+QC19,output,5.3,ALL,Train,PASS,unchanged,unchanged,填補只改缺失值，房源全數保留,20261220_211216
+QC13,output,5.3,ALL,Validation,PASS,0,0,填補後 14 欄無缺失,20261220_211216
+QC14,output,5.3,ALL,Validation,PASS,233,all filled with 0,Studio 缺失臥室填 0,20261220_211216
+QC15,output,5.3,ALL,Validation,PASS,0,1.0,非 Studio 缺失臥室填 Train 非 Studio 中位數,20261220_211216
+QC17,output,5.3,ALL,Validation,PASS,"raw_missing=0, __MISSING__=0",remaining NaN = 0,類別缺失固定填 __MISSING__,20261220_211216
+QC19,output,5.3,ALL,Validation,PASS,unchanged,unchanged,填補只改缺失值，房源全數保留,20261220_211216
+QC13,output,5.3,ALL,Test,PASS,0,0,填補後 14 欄無缺失,20261220_211216
+QC14,output,5.3,ALL,Test,PASS,172,all filled with 0,Studio 缺失臥室填 0,20261220_211216
+QC15,output,5.3,ALL,Test,PASS,0,1.0,非 Studio 缺失臥室填 Train 非 Studio 中位數,20261220_211216
+QC17,output,5.3,ALL,Test,PASS,"raw_missing=0, __MISSING__=0",remaining NaN = 0,類別缺失固定填 __MISSING__,20261220_211216
+QC19,output,5.3,ALL,Test,PASS,unchanged,unchanged,填補只改缺失值，房源全數保留,20261220_211216
+QC13,output,5.3,ALL,Predict,PASS,0,0,填補後 14 欄無缺失,20261220_211216
+QC14,output,5.3,ALL,Predict,PASS,340,all filled with 0,Studio 缺失臥室填 0,20261220_211216
+QC15,output,5.3,ALL,Predict,PASS,0,1.0,非 Studio 缺失臥室填 Train 非 Studio 中位數,20261220_211216
+QC17,output,5.3,ALL,Predict,PASS,"raw_missing=0, __MISSING__=0",remaining NaN = 0,類別缺失固定填 __MISSING__,20261220_211216
+QC19,output,5.3,ALL,Predict,PASS,unchanged,unchanged,填補只改缺失值，房源全數保留,20261220_211216
+QC15,output,5.3,ALL,ALL,PASS,1.0,1.0,非 Studio 臥室中位數 = Train 重算,20261220_211216
+QC15,output,5.3,ALL,ALL,PASS,1.0,1.0,非 Studio 臥室中位數與參考值一致,20261220_211216
+QC16,output,5.3,ALL,ALL,PASS,"{'baths': 1.0, 'beds': 1.0, 'price': 125.0}",Train recomputed,數值中位數 = Train 重算,20261220_211216
+QC16,output,5.3,ALL,ALL,PASS,1.0,1.0,baths 中位數與參考值一致,20261220_211216
+QC18,output,5.3,ALL,ALL,PASS,1828,1828,總填補數（bedrooms 1815、baths 13）與參考值一致,20261220_211216
+QC18,output,5.3,ALL,ALL,PASS,identical,identical,四方案填補參數一致,20261220_211216
+QC20,output,5.4,ALL,ALL,PASS,12,12,一般 OHE 欄數 = Train 類別數（drop=None）,20261220_211216
+QC20,output,5.4,ALL,ALL,PASS,12,12,一般 OHE 欄數與參考值一致,20261220_211216
+QC21,output,5.4,ALL,ALL,PASS,214,214,neighbourhood Train 類別數與參考值一致,20261220_211216
+QC22,output,5.4,ALL,ALL,PASS,99,98 + 1,neighbourhood 高頻獨立 + 稀有合併 1 欄,20261220_211216
+QC22,output,5.4,ALL,ALL,PASS,98,98,neighbourhood 高頻類別數與參考值一致,20261220_211216
+QC23,output,5.4,ALL,ALL,PASS,111,111,OHE 總欄數與參考值一致,20261220_211216
+QC23,output,5.4,ALL,ALL,PASS,111,111,OHE 輸出寬度一致,20261220_211216
+QC24,output,5.4,ALL,Train,PASS,"[0, 1]","[0, 1] int8",OHE 值僅 0/1、dtype=int8,20261220_211216
+QC25,output,5.4,ALL,Train,PASS,"{'neighbourhood_group': 0, 'room_type': 0, 'license': 0}",all 0,一般 OHE 每列 one-hot（未知類別全 0）,20261220_211216
+QC26,output,5.4,ALL,Train,PASS,0,0,neighbourhood 每列恰一個 1（infrequent_if_exist）,20261220_211216
+QC24,output,5.4,ALL,Validation,PASS,"[0, 1]","[0, 1] int8",OHE 值僅 0/1、dtype=int8,20261220_211216
+QC25,output,5.4,ALL,Validation,PASS,"{'neighbourhood_group': 0, 'room_type': 0, 'license': 0}",all 0,一般 OHE 每列 one-hot（未知類別全 0）,20261220_211216
+QC26,output,5.4,ALL,Validation,PASS,0,0,neighbourhood 每列恰一個 1（infrequent_if_exist）,20261220_211216
+QC24,output,5.4,ALL,Test,PASS,"[0, 1]","[0, 1] int8",OHE 值僅 0/1、dtype=int8,20261220_211216
+QC25,output,5.4,ALL,Test,PASS,"{'neighbourhood_group': 0, 'room_type': 0, 'license': 0}",all 0,一般 OHE 每列 one-hot（未知類別全 0）,20261220_211216
+QC26,output,5.4,ALL,Test,PASS,0,0,neighbourhood 每列恰一個 1（infrequent_if_exist）,20261220_211216
+QC24,output,5.4,ALL,Predict,PASS,"[0, 1]","[0, 1] int8",OHE 值僅 0/1、dtype=int8,20261220_211216
+QC25,output,5.4,ALL,Predict,PASS,"{'neighbourhood_group': 0, 'room_type': 0, 'license': 0}",all 0,一般 OHE 每列 one-hot（未知類別全 0）,20261220_211216
+QC26,output,5.4,ALL,Predict,PASS,0,0,neighbourhood 每列恰一個 1（infrequent_if_exist）,20261220_211216
+QC27,output,5.4,ALL,Train,PASS,0 (0.0%),0,neighbourhood_group 未知類別（ignore）,20261220_211216
+QC27,output,5.4,ALL,Train,PASS,0 (0.0%),0,neighbourhood 未知類別（infrequent_if_exist）,20261220_211216
+QC27,output,5.4,ALL,Train,PASS,0 (0.0%),0,room_type 未知類別（ignore）,20261220_211216
+QC27,output,5.4,ALL,Train,PASS,0 (0.0%),0,license 未知類別（ignore）,20261220_211216
+QC27,output,5.4,ALL,Validation,PASS,0 (0.0%),0,neighbourhood_group 未知類別（ignore）,20261220_211216
+QC27,output,5.4,ALL,Validation,PASS,3 (0.1177%),0,neighbourhood 未知類別（infrequent_if_exist）,20261220_211216
+QC27,output,5.4,ALL,Validation,PASS,0 (0.0%),0,room_type 未知類別（ignore）,20261220_211216
+QC27,output,5.4,ALL,Validation,PASS,0 (0.0%),0,license 未知類別（ignore）,20261220_211216
+QC27,output,5.4,ALL,Test,PASS,0 (0.0%),0,neighbourhood_group 未知類別（ignore）,20261220_211216
+QC27,output,5.4,ALL,Test,PASS,11 (0.4315%),0,neighbourhood 未知類別（infrequent_if_exist）,20261220_211216
+QC27,output,5.4,ALL,Test,PASS,0 (0.0%),0,room_type 未知類別（ignore）,20261220_211216
+QC27,output,5.4,ALL,Test,PASS,0 (0.0%),0,license 未知類別（ignore）,20261220_211216
+QC27,output,5.4,ALL,Predict,PASS,0 (0.0%),0,neighbourhood_group 未知類別（ignore）,20261220_211216
+QC27,output,5.4,ALL,Predict,PASS,5 (0.1333%),0,neighbourhood 未知類別（infrequent_if_exist）,20261220_211216
+QC27,output,5.4,ALL,Predict,PASS,0 (0.0%),0,room_type 未知類別（ignore）,20261220_211216
+QC27,output,5.4,ALL,Predict,PASS,0 (0.0%),0,license 未知類別（ignore）,20261220_211216
+QC28,output,5.4,ALL,ALL,PASS,121,121,編碼後基礎欄數與參考值一致,20261220_211216
+QC29,output,5.5,ALL,ALL,PASS,"{'price': 966.0, 'minimum_nights': 90.0, 'calculated_host_listings_count': 236.0, 'beds': 6.0, 'baths': 3.0}","{'price': 966.0, 'minimum_nights': 90.0, 'calculated_host_listings_count': 236.0, 'beds': 6.0, 'baths': 3.0}",截尾上界 = Train P99（higher）重算,20261220_211216
+QC30,output,5.5,ALL,ALL,PASS,966.0,966.0,price 截尾上界與參考值一致,20261220_211216
+QC30,output,5.5,ALL,ALL,PASS,90.0,90.0,minimum_nights 截尾上界與參考值一致,20261220_211216
+QC30,output,5.5,ALL,ALL,PASS,236.0,236.0,calculated_host_listings_count 截尾上界與參考值一致,20261220_211216
+QC30,output,5.5,ALL,ALL,PASS,6.0,6.0,beds 截尾上界與參考值一致,20261220_211216
+QC30,output,5.5,ALL,ALL,PASS,3.0,3.0,baths 截尾上界與參考值一致,20261220_211216
+QC31,output,5.5,ALL,Train,PASS,"{'price': 0, 'minimum_nights': 0, 'calculated_host_listings_count': 0, 'beds': 0, 'baths': 0}",all 0,截尾後最大值 ≤ 上界,20261220_211216
+QC32,output,5.5,ALL,Train,PASS,11908,11908,截尾不刪除房源,20261220_211216
+QC33,output,5.5,ALL,Train,PASS,"{'price': 0, 'minimum_nights': 0, 'calculated_host_listings_count': 0, 'beds': 0, 'baths': 0}",all 0,上界以下數值未改變,20261220_211216
+QC35,output,5.5,ALL,Train,PASS,"['latitude', 'longitude', 'availability_365', 'bedrooms']",unchanged,非截尾特徵（緯度、經度、可訂天數、臥室）未改變,20261220_211216
+QC36,output,5.5,ALL,Train,PASS,same,same,截尾後索引不變,20261220_211216
+QC31,output,5.5,ALL,Validation,PASS,"{'price': 0, 'minimum_nights': 0, 'calculated_host_listings_count': 0, 'beds': 0, 'baths': 0}",all 0,截尾後最大值 ≤ 上界,20261220_211216
+QC32,output,5.5,ALL,Validation,PASS,2549,2549,截尾不刪除房源,20261220_211216
+QC33,output,5.5,ALL,Validation,PASS,"{'price': 0, 'minimum_nights': 0, 'calculated_host_listings_count': 0, 'beds': 0, 'baths': 0}",all 0,上界以下數值未改變,20261220_211216
+QC35,output,5.5,ALL,Validation,PASS,"['latitude', 'longitude', 'availability_365', 'bedrooms']",unchanged,非截尾特徵（緯度、經度、可訂天數、臥室）未改變,20261220_211216
+QC36,output,5.5,ALL,Validation,PASS,same,same,截尾後索引不變,20261220_211216
+QC31,output,5.5,ALL,Test,PASS,"{'price': 0, 'minimum_nights': 0, 'calculated_host_listings_count': 0, 'beds': 0, 'baths': 0}",all 0,截尾後最大值 ≤ 上界,20261220_211216
+QC32,output,5.5,ALL,Test,PASS,2549,2549,截尾不刪除房源,20261220_211216
+QC33,output,5.5,ALL,Test,PASS,"{'price': 0, 'minimum_nights': 0, 'calculated_host_listings_count': 0, 'beds': 0, 'baths': 0}",all 0,上界以下數值未改變,20261220_211216
+QC35,output,5.5,ALL,Test,PASS,"['latitude', 'longitude', 'availability_365', 'bedrooms']",unchanged,非截尾特徵（緯度、經度、可訂天數、臥室）未改變,20261220_211216
+QC36,output,5.5,ALL,Test,PASS,same,same,截尾後索引不變,20261220_211216
+QC31,output,5.5,ALL,Predict,PASS,"{'price': 0, 'minimum_nights': 0, 'calculated_host_listings_count': 0, 'beds': 0, 'baths': 0}",all 0,截尾後最大值 ≤ 上界,20261220_211216
+QC32,output,5.5,ALL,Predict,PASS,3752,3752,截尾不刪除房源,20261220_211216
+QC33,output,5.5,ALL,Predict,PASS,"{'price': 0, 'minimum_nights': 0, 'calculated_host_listings_count': 0, 'beds': 0, 'baths': 0}",all 0,上界以下數值未改變,20261220_211216
+QC35,output,5.5,ALL,Predict,PASS,"['latitude', 'longitude', 'availability_365', 'bedrooms']",unchanged,非截尾特徵（緯度、經度、可訂天數、臥室）未改變,20261220_211216
+QC36,output,5.5,ALL,Predict,PASS,same,same,截尾後索引不變,20261220_211216
+QC34,output,5.5,ALL,ALL,WARN,"['baths', 'minimum_nights']",[],IQR=0 的特徵不做 IQR 截尾（以 P99 截尾）,20261220_211216
+QC37,output,5.6,A1,ALL,PASS,"['log_price', 'log_calculated_host_listings_count', 'log_beds', 'log_baths']","log_* present, raw absent",log1p 欄位改名為 log_*,20261220_211216
+QC37,output,5.6,A2,ALL,PASS,"['log_price', 'log_calculated_host_listings_count', 'log_beds', 'log_baths']","log_* present, raw absent",log1p 欄位改名為 log_*,20261220_211216
+QC37,output,5.6,B1,ALL,PASS,"['log_price', 'log_calculated_host_listings_count', 'log_beds', 'log_baths']","log_* present, raw absent",log1p 欄位改名為 log_*,20261220_211216
+QC37,output,5.6,B2,ALL,PASS,"['log_price', 'log_calculated_host_listings_count', 'log_beds', 'log_baths']","log_* present, raw absent",log1p 欄位改名為 log_*,20261220_211216
+QC38,output,5.6,A1,Train,PASS,reversible,expm1(log) == capped,A：log1p 可還原為截尾後數值,20261220_211216
+QC39,output,5.6,B1,Train,PASS,reversible,expm1(log_host) == uncapped,B：房東數使用未截尾值,20261220_211216
+QC40,output,5.6,A1/B1,Train,PASS,['log_calculated_host_listings_count'],['log_calculated_host_listings_count'],A1/B1 除 log_host 外其餘一致,20261220_211216
+QC41,output,5.6,ALL,Train,PASS,0.0,">= 0, finite",log 值有限且非負,20261220_211216
+QC42,output,5.6,ALL,Train,PASS,kept,kept as capped value,minimum_nights 等其他特徵保留原尺度,20261220_211216
+QC38,output,5.6,A1,Validation,PASS,reversible,expm1(log) == capped,A：log1p 可還原為截尾後數值,20261220_211216
+QC39,output,5.6,B1,Validation,PASS,reversible,expm1(log_host) == uncapped,B：房東數使用未截尾值,20261220_211216
+QC40,output,5.6,A1/B1,Validation,PASS,[],['log_calculated_host_listings_count'],A1/B1 除 log_host 外其餘一致,20261220_211216
+QC41,output,5.6,ALL,Validation,PASS,0.0,">= 0, finite",log 值有限且非負,20261220_211216
+QC42,output,5.6,ALL,Validation,PASS,kept,kept as capped value,minimum_nights 等其他特徵保留原尺度,20261220_211216
+QC38,output,5.6,A1,Test,PASS,reversible,expm1(log) == capped,A：log1p 可還原為截尾後數值,20261220_211216
+QC39,output,5.6,B1,Test,PASS,reversible,expm1(log_host) == uncapped,B：房東數使用未截尾值,20261220_211216
+QC40,output,5.6,A1/B1,Test,PASS,['log_calculated_host_listings_count'],['log_calculated_host_listings_count'],A1/B1 除 log_host 外其餘一致,20261220_211216
+QC41,output,5.6,ALL,Test,PASS,0.0,">= 0, finite",log 值有限且非負,20261220_211216
+QC42,output,5.6,ALL,Test,PASS,kept,kept as capped value,minimum_nights 等其他特徵保留原尺度,20261220_211216
+QC38,output,5.6,A1,Predict,PASS,reversible,expm1(log) == capped,A：log1p 可還原為截尾後數值,20261220_211216
+QC39,output,5.6,B1,Predict,PASS,reversible,expm1(log_host) == uncapped,B：房東數使用未截尾值,20261220_211216
+QC40,output,5.6,A1/B1,Predict,PASS,['log_calculated_host_listings_count'],['log_calculated_host_listings_count'],A1/B1 除 log_host 外其餘一致,20261220_211216
+QC41,output,5.6,ALL,Predict,PASS,0.0,">= 0, finite",log 值有限且非負,20261220_211216
+QC42,output,5.6,ALL,Predict,PASS,kept,kept as capped value,minimum_nights 等其他特徵保留原尺度,20261220_211216
+QC43,output,5.6,A1,Train,PASS,3.0526 → 0.4287,|skew| 下降,price log1p 後偏態下降,20261220_211216
+QC44,output,5.6,ALL,Predict,WARN,"rows=380, hosts=7","reference rows=380, hosts=7",Predict 房東數超過 Train 上界（分布差異；不得以 Predict 重算上界）,20261220_211216
+QC45,output,5.7,A1,ALL,PASS,no scaler,no scaler; numeric unscaled,A1/B1 不縮放,20261220_211216
+QC46,output,5.7,A2,ALL,PASS,9,9,scaler 擬合 9 個數值欄,20261220_211216
+QC47,output,5.7,A2,ALL,PASS,matched,Train mean,scaler mean = Train 重算,20261220_211216
+QC48,output,5.7,A2,ALL,PASS,matched,Train std (ddof=0),scaler scale = Train 重算,20261220_211216
+QC49,output,5.7,A2,Train,PASS,max|mean|=1.91e-14,"mean≈0, std≈1",Train 縮放後標準化,20261220_211216
+QC50,output,5.7,A1/A2,Train,PASS,112,112 unchanged,OHE 與 is_Studio（112 欄）不縮放,20261220_211216
+QC52,output,5.7,A2,Train,PASS,finite,finite,縮放後皆為有限值,20261220_211216
+QC53,output,5.7,A2,Train,PASS,reversible,inverse == unscaled,inverse_transform 可還原,20261220_211216
+QC50,output,5.7,A1/A2,Validation,PASS,112,112 unchanged,OHE 與 is_Studio（112 欄）不縮放,20261220_211216
+QC52,output,5.7,A2,Validation,PASS,finite,finite,縮放後皆為有限值,20261220_211216
+QC53,output,5.7,A2,Validation,PASS,reversible,inverse == unscaled,inverse_transform 可還原,20261220_211216
+QC50,output,5.7,A1/A2,Test,PASS,112,112 unchanged,OHE 與 is_Studio（112 欄）不縮放,20261220_211216
+QC52,output,5.7,A2,Test,PASS,finite,finite,縮放後皆為有限值,20261220_211216
+QC53,output,5.7,A2,Test,PASS,reversible,inverse == unscaled,inverse_transform 可還原,20261220_211216
+QC50,output,5.7,A1/A2,Predict,PASS,112,112 unchanged,OHE 與 is_Studio（112 欄）不縮放,20261220_211216
+QC52,output,5.7,A2,Predict,PASS,finite,finite,縮放後皆為有限值,20261220_211216
+QC53,output,5.7,A2,Predict,PASS,reversible,inverse == unscaled,inverse_transform 可還原,20261220_211216
+QC45,output,5.7,B1,ALL,PASS,no scaler,no scaler; numeric unscaled,A1/B1 不縮放,20261220_211216
+QC46,output,5.7,B2,ALL,PASS,9,9,scaler 擬合 9 個數值欄,20261220_211216
+QC47,output,5.7,B2,ALL,PASS,matched,Train mean,scaler mean = Train 重算,20261220_211216
+QC48,output,5.7,B2,ALL,PASS,matched,Train std (ddof=0),scaler scale = Train 重算,20261220_211216
+QC49,output,5.7,B2,Train,PASS,max|mean|=1.91e-14,"mean≈0, std≈1",Train 縮放後標準化,20261220_211216
+QC50,output,5.7,B1/B2,Train,PASS,112,112 unchanged,OHE 與 is_Studio（112 欄）不縮放,20261220_211216
+QC52,output,5.7,B2,Train,PASS,finite,finite,縮放後皆為有限值,20261220_211216
+QC53,output,5.7,B2,Train,PASS,reversible,inverse == unscaled,inverse_transform 可還原,20261220_211216
+QC50,output,5.7,B1/B2,Validation,PASS,112,112 unchanged,OHE 與 is_Studio（112 欄）不縮放,20261220_211216
+QC52,output,5.7,B2,Validation,PASS,finite,finite,縮放後皆為有限值,20261220_211216
+QC53,output,5.7,B2,Validation,PASS,reversible,inverse == unscaled,inverse_transform 可還原,20261220_211216
+QC50,output,5.7,B1/B2,Test,PASS,112,112 unchanged,OHE 與 is_Studio（112 欄）不縮放,20261220_211216
+QC52,output,5.7,B2,Test,PASS,finite,finite,縮放後皆為有限值,20261220_211216
+QC53,output,5.7,B2,Test,PASS,reversible,inverse == unscaled,inverse_transform 可還原,20261220_211216
+QC50,output,5.7,B1/B2,Predict,PASS,112,112 unchanged,OHE 與 is_Studio（112 欄）不縮放,20261220_211216
+QC52,output,5.7,B2,Predict,PASS,finite,finite,縮放後皆為有限值,20261220_211216
+QC53,output,5.7,B2,Predict,PASS,reversible,inverse == unscaled,inverse_transform 可還原,20261220_211216
+QC51,output,5.7,A2/B2,Train,PASS,['log_calculated_host_listings_count'],['log_calculated_host_listings_count'],A2/B2 除 log_host 外其餘一致,20261220_211216
+QC51,output,5.7,A2/B2,Validation,PASS,['log_calculated_host_listings_count'],['log_calculated_host_listings_count'],A2/B2 除 log_host 外其餘一致,20261220_211216
+QC51,output,5.7,A2/B2,Test,PASS,['log_calculated_host_listings_count'],['log_calculated_host_listings_count'],A2/B2 除 log_host 外其餘一致,20261220_211216
+QC51,output,5.7,A2/B2,Predict,PASS,['log_calculated_host_listings_count'],['log_calculated_host_listings_count'],A2/B2 除 log_host 外其餘一致,20261220_211216
+QC54,output,5.7,ALL,ALL,PASS,"['MinMaxScaler', 'RobustScaler', 'StandardScaler']","3 scalers, formal=StandardScaler",保留 MinMax、Robust 的 Train 比較報表,20261220_211216
+QC55,output,5.8,ALL,Train,PASS,matched,"price/beds, price/max(bedrooms,1)",衍生比率由填補後原始尺度計算,20261220_211216
+QC56,output,5.8,ALL,Train,PASS,6472,host > 1,is_multi_listing_host 規則正確,20261220_211216
+QC57,output,5.8,ALL,Train,PASS,0,0,beds 必須 > 0,20261220_211216
+QC60,output,5.8,ALL,Train,PASS,reversible,expm1(log) == capped ratio,衍生比率 P99 截尾後 log1p,20261220_211216
+QC62,output,5.8,ALL,Train,PASS,matched,availability_365 / 365,availability_ratio 已建立（後續排除）,20261220_211216
+QC55,output,5.8,ALL,Validation,PASS,matched,"price/beds, price/max(bedrooms,1)",衍生比率由填補後原始尺度計算,20261220_211216
+QC56,output,5.8,ALL,Validation,PASS,1385,host > 1,is_multi_listing_host 規則正確,20261220_211216
+QC57,output,5.8,ALL,Validation,PASS,0,0,beds 必須 > 0,20261220_211216
+QC60,output,5.8,ALL,Validation,PASS,reversible,expm1(log) == capped ratio,衍生比率 P99 截尾後 log1p,20261220_211216
+QC62,output,5.8,ALL,Validation,PASS,matched,availability_365 / 365,availability_ratio 已建立（後續排除）,20261220_211216
+QC55,output,5.8,ALL,Test,PASS,matched,"price/beds, price/max(bedrooms,1)",衍生比率由填補後原始尺度計算,20261220_211216
+QC56,output,5.8,ALL,Test,PASS,1404,host > 1,is_multi_listing_host 規則正確,20261220_211216
+QC57,output,5.8,ALL,Test,PASS,0,0,beds 必須 > 0,20261220_211216
+QC60,output,5.8,ALL,Test,PASS,reversible,expm1(log) == capped ratio,衍生比率 P99 截尾後 log1p,20261220_211216
+QC62,output,5.8,ALL,Test,PASS,matched,availability_365 / 365,availability_ratio 已建立（後續排除）,20261220_211216
+QC55,output,5.8,ALL,Predict,PASS,matched,"price/beds, price/max(bedrooms,1)",衍生比率由填補後原始尺度計算,20261220_211216
+QC56,output,5.8,ALL,Predict,PASS,2443,host > 1,is_multi_listing_host 規則正確,20261220_211216
+QC57,output,5.8,ALL,Predict,PASS,0,0,beds 必須 > 0,20261220_211216
+QC60,output,5.8,ALL,Predict,PASS,reversible,expm1(log) == capped ratio,衍生比率 P99 截尾後 log1p,20261220_211216
+QC62,output,5.8,ALL,Predict,PASS,matched,availability_365 / 365,availability_ratio 已建立（後續排除）,20261220_211216
+QC58,output,5.8,ALL,ALL,PASS,475.0,475.0,price_per_bed 上界 = Train P99 重算,20261220_211216
+QC58,output,5.8,ALL,ALL,PASS,475.0,475,price_per_bed 上界與參考值一致,20261220_211216
+QC59,output,5.8,ALL,ALL,PASS,500.0,500.0,price_per_effective_bedroom 上界 = Train P99 重算,20261220_211216
+QC59,output,5.8,ALL,ALL,PASS,500.0,500,price_per_effective_bedroom 上界與參考值一致,20261220_211216
+QC61,output,5.8,A2,ALL,PASS,"['log_price_per_bed', 'log_price_per_effective_bedroom', 'availability_ratio']",Train recomputed,derived_scaler 擬合 3 個衍生數值欄,20261220_211216
+QC61,output,5.8,B2,ALL,PASS,"['log_price_per_bed', 'log_price_per_effective_bedroom', 'availability_ratio']",Train recomputed,derived_scaler 擬合 3 個衍生數值欄,20261220_211216
+QC63,output,5.8,A1,ALL,PASS,125,125,衍生後中間欄數與參考值一致,20261220_211216
+QC63,output,5.8,A2,ALL,PASS,125,125,衍生後中間欄數與參考值一致,20261220_211216
+QC63,output,5.8,B1,ALL,PASS,125,125,衍生後中間欄數與參考值一致,20261220_211216
+QC63,output,5.8,B2,ALL,PASS,125,125,衍生後中間欄數與參考值一致,20261220_211216
+QC64,output,5.9,A1,ALL,PASS,['availability_ratio'],['availability_ratio'],正式排除 availability_ratio,20261220_211216
+QC65,output,5.9,A1,ALL,PASS,[],[],VarianceThreshold=0 無定值欄,20261220_211216
+QC66,output,5.9,A1,ALL,PASS,124,124,最終特徵數（回歸基準）,20261220_211216
+QC72,output,5.9,A1,ALL,PASS,"(11, 113)","(11, 113)",數值 11 欄、二元 113 欄,20261220_211216
+QC64,output,5.9,A2,ALL,PASS,['availability_ratio'],['availability_ratio'],正式排除 availability_ratio,20261220_211216
+QC65,output,5.9,A2,ALL,PASS,[],[],VarianceThreshold=0 無定值欄,20261220_211216
+QC66,output,5.9,A2,ALL,PASS,124,124,最終特徵數（回歸基準）,20261220_211216
+QC72,output,5.9,A2,ALL,PASS,"(11, 113)","(11, 113)",數值 11 欄、二元 113 欄,20261220_211216
+QC64,output,5.9,B1,ALL,PASS,['availability_ratio'],['availability_ratio'],正式排除 availability_ratio,20261220_211216
+QC65,output,5.9,B1,ALL,PASS,[],[],VarianceThreshold=0 無定值欄,20261220_211216
+QC66,output,5.9,B1,ALL,PASS,124,124,最終特徵數（回歸基準）,20261220_211216
+QC72,output,5.9,B1,ALL,PASS,"(11, 113)","(11, 113)",數值 11 欄、二元 113 欄,20261220_211216
+QC64,output,5.9,B2,ALL,PASS,['availability_ratio'],['availability_ratio'],正式排除 availability_ratio,20261220_211216
+QC65,output,5.9,B2,ALL,PASS,[],[],VarianceThreshold=0 無定值欄,20261220_211216
+QC66,output,5.9,B2,ALL,PASS,124,124,最終特徵數（回歸基準）,20261220_211216
+QC72,output,5.9,B2,ALL,PASS,"(11, 113)","(11, 113)",數值 11 欄、二元 113 欄,20261220_211216
+QC67,output,5.9,A1,Train,PASS,75,recorded,低頻（<1%）二元候選已記錄，不自動剔除,20261220_211216
+QC68,output,5.9,A1,Train,PASS,4,recorded,Pearson |r|≥0.8 配對已記錄，不自動剔除,20261220_211216
+QC69,output,5.9,A1,Train,WARN,"rows=124, MI=0: ['bedrooms']",MI>0 for all,MI（random_state=42、n_neighbors=3）,20261220_211216
+QC70,output,5.9,ALL,Train,PASS,11908,11908,y 與 X 列對齊,20261220_211216
+QC70,output,5.9,ALL,Validation,PASS,2549,2549,y 與 X 列對齊,20261220_211216
+QC70,output,5.9,ALL,Test,PASS,2549,2549,y 與 X 列對齊,20261220_211216
+QC70,output,5.9,ALL,Predict,PASS,3752,3752,y 與 X 列對齊,20261220_211216
+QC71,output,5.9,ALL,ALL,PASS,identical,identical,四方案 selected_features 一致,20261220_211216
+QC73,output,5.10,A1,Train,PASS,"(11908, 124)","(11908, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A1,Train,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A1,Train,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A1,Train,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A1,Train,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A1,Train,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A1,Validation,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A1,Validation,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A1,Validation,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A1,Validation,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A1,Validation,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A1,Validation,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A1,Test,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A1,Test,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A1,Test,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A1,Test,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A1,Test,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A1,Test,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A1,Predict,PASS,"(3752, 124)","(3752, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A1,Predict,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A1,Predict,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A1,Predict,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A1,Predict,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A1,Predict,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A2,Train,PASS,"(11908, 124)","(11908, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A2,Train,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A2,Train,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A2,Train,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A2,Train,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A2,Train,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A2,Validation,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A2,Validation,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A2,Validation,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A2,Validation,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A2,Validation,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A2,Validation,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A2,Test,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A2,Test,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A2,Test,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A2,Test,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A2,Test,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A2,Test,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A2,Predict,PASS,"(3752, 124)","(3752, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A2,Predict,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A2,Predict,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A2,Predict,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A2,Predict,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A2,Predict,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B1,Train,PASS,"(11908, 124)","(11908, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B1,Train,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B1,Train,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B1,Train,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B1,Train,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B1,Train,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B1,Validation,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B1,Validation,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B1,Validation,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B1,Validation,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B1,Validation,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B1,Validation,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B1,Test,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B1,Test,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B1,Test,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B1,Test,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B1,Test,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B1,Test,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B1,Predict,PASS,"(3752, 124)","(3752, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B1,Predict,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B1,Predict,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B1,Predict,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B1,Predict,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B1,Predict,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B2,Train,PASS,"(11908, 124)","(11908, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B2,Train,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B2,Train,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B2,Train,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B2,Train,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B2,Train,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B2,Validation,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B2,Validation,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B2,Validation,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B2,Validation,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B2,Validation,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B2,Validation,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B2,Test,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B2,Test,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B2,Test,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B2,Test,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B2,Test,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B2,Test,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B2,Predict,PASS,"(3752, 124)","(3752, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B2,Predict,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B2,Predict,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B2,Predict,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B2,Predict,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B2,Predict,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC77,output,5.10,ALL,ALL,PASS,"{'Train': {np.int64(0): 1669, np.int64(1): 10239}, 'Validation': {np.int64(0): 355, np.int64(1): 2194}, 'Test': {np.int64(0): 356, np.int64(1): 2193}}","{0,1}",y 為二元,20261220_211216
+QC77,output,5.10,ALL,Train,PASS,"[1669, 10239]","[1669, 10239]",標籤分布與參考值一致,20261220_211216
+QC77,output,5.10,ALL,Validation,PASS,"[355, 2194]","[355, 2194]",標籤分布與參考值一致,20261220_211216
+QC77,output,5.10,ALL,Test,PASS,"[356, 2193]","[356, 2193]",標籤分布與參考值一致,20261220_211216
+QC78,output,5.10,ALL,ALL,PASS,0,0,rating > 4.49 ⇔ y = 1,20261220_211216
+QC79,output,5.10,ALL,ALL,PASS,"rows=20758, unique=True",20758 unique,房源 id 唯一且完整,20261220_211216
+QC80,output,5.10,ALL,ALL,PASS,"{'Train-Validation': 0, 'Train-Test': 0, 'Validation-Test': 0}",all 0,Train/Validation/Test host_id 互斥,20261220_211216
+QC81,output,5.10,ALL,Predict,PASS,0,0,Predict rating_label 均未知,20261220_211216
+QC84,output,5.10,ALL,ALL,PASS,matched,Train recomputed,填補參數與 Train 重算一致,20261220_211216
+QC85,output,5.10,ALL,ALL,PASS,matched,Train categories,OHE 類別與 Train 一致,20261220_211216
+QC86,output,5.10,ALL,ALL,PASS,matched,Train recomputed,P99 與 scaler 參數與 Train 重算一致,20261220_211216
+QC88,output,5.10,A1/B1,ALL,PASS,['log_calculated_host_listings_count'],['log_calculated_host_listings_count'],同縮放類型 A/B 除 log_host 外其餘一致,20261220_211216
+QC88,output,5.10,A2/B2,ALL,PASS,['log_calculated_host_listings_count'],['log_calculated_host_listings_count'],同縮放類型 A/B 除 log_host 外其餘一致,20261220_211216
+QC87,replay,5.10,A1,Train,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A1,Validation,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A1,Test,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A1,Predict,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A2,Train,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A2,Validation,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A2,Test,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A2,Predict,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B1,Train,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B1,Validation,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B1,Test,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B1,Predict,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B2,Train,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B2,Validation,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B2,Test,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B2,Predict,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216

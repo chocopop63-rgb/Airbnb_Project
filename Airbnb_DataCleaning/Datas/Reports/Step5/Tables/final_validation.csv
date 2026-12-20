@@ -1,0 +1,126 @@
+﻿check_id,stage,step,experiment,dataset,status,actual,expected,message,run_id
+QC73,output,5.10,A1,Train,PASS,"(11908, 124)","(11908, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A1,Train,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A1,Train,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A1,Train,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A1,Train,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A1,Train,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A1,Validation,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A1,Validation,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A1,Validation,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A1,Validation,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A1,Validation,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A1,Validation,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A1,Test,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A1,Test,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A1,Test,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A1,Test,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A1,Test,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A1,Test,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A1,Predict,PASS,"(3752, 124)","(3752, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A1,Predict,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A1,Predict,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A1,Predict,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A1,Predict,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A1,Predict,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A2,Train,PASS,"(11908, 124)","(11908, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A2,Train,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A2,Train,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A2,Train,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A2,Train,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A2,Train,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A2,Validation,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A2,Validation,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A2,Validation,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A2,Validation,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A2,Validation,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A2,Validation,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A2,Test,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A2,Test,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A2,Test,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A2,Test,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A2,Test,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A2,Test,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,A2,Predict,PASS,"(3752, 124)","(3752, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,A2,Predict,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,A2,Predict,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,A2,Predict,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,A2,Predict,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,A2,Predict,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B1,Train,PASS,"(11908, 124)","(11908, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B1,Train,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B1,Train,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B1,Train,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B1,Train,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B1,Train,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B1,Validation,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B1,Validation,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B1,Validation,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B1,Validation,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B1,Validation,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B1,Validation,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B1,Test,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B1,Test,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B1,Test,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B1,Test,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B1,Test,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B1,Test,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B1,Predict,PASS,"(3752, 124)","(3752, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B1,Predict,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B1,Predict,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B1,Predict,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B1,Predict,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B1,Predict,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B2,Train,PASS,"(11908, 124)","(11908, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B2,Train,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B2,Train,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B2,Train,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B2,Train,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B2,Train,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B2,Validation,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B2,Validation,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B2,Validation,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B2,Validation,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B2,Validation,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B2,Validation,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B2,Test,PASS,"(2549, 124)","(2549, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B2,Test,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B2,Test,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B2,Test,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B2,Test,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B2,Test,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC73,output,5.10,B2,Predict,PASS,"(3752, 124)","(3752, 124)",矩陣形狀,20261220_211216
+QC74,output,5.10,B2,Predict,PASS,same,same as schema,16 組矩陣同一 schema,20261220_211216
+QC75,output,5.10,B2,Predict,PASS,"NaN=0, Inf=0, dup=0","0, 0, 0",有限值且無重名,20261220_211216
+QC76,output,5.10,B2,Predict,PASS,same,same,row index 未改變,20261220_211216
+QC82,output,5.10,B2,Predict,PASS,[],[],X 無識別、目標、availability_ratio,20261220_211216
+QC83,output,5.10,B2,Predict,PASS,113,"113 columns, values {0,1}",二元欄僅 0/1,20261220_211216
+QC77,output,5.10,ALL,ALL,PASS,"{'Train': {np.int64(0): 1669, np.int64(1): 10239}, 'Validation': {np.int64(0): 355, np.int64(1): 2194}, 'Test': {np.int64(0): 356, np.int64(1): 2193}}","{0,1}",y 為二元,20261220_211216
+QC77,output,5.10,ALL,Train,PASS,"[1669, 10239]","[1669, 10239]",標籤分布與參考值一致,20261220_211216
+QC77,output,5.10,ALL,Validation,PASS,"[355, 2194]","[355, 2194]",標籤分布與參考值一致,20261220_211216
+QC77,output,5.10,ALL,Test,PASS,"[356, 2193]","[356, 2193]",標籤分布與參考值一致,20261220_211216
+QC78,output,5.10,ALL,ALL,PASS,0,0,rating > 4.49 ⇔ y = 1,20261220_211216
+QC79,output,5.10,ALL,ALL,PASS,"rows=20758, unique=True",20758 unique,房源 id 唯一且完整,20261220_211216
+QC80,output,5.10,ALL,ALL,PASS,"{'Train-Validation': 0, 'Train-Test': 0, 'Validation-Test': 0}",all 0,Train/Validation/Test host_id 互斥,20261220_211216
+QC81,output,5.10,ALL,Predict,PASS,0,0,Predict rating_label 均未知,20261220_211216
+QC84,output,5.10,ALL,ALL,PASS,matched,Train recomputed,填補參數與 Train 重算一致,20261220_211216
+QC85,output,5.10,ALL,ALL,PASS,matched,Train categories,OHE 類別與 Train 一致,20261220_211216
+QC86,output,5.10,ALL,ALL,PASS,matched,Train recomputed,P99 與 scaler 參數與 Train 重算一致,20261220_211216
+QC88,output,5.10,A1/B1,ALL,PASS,['log_calculated_host_listings_count'],['log_calculated_host_listings_count'],同縮放類型 A/B 除 log_host 外其餘一致,20261220_211216
+QC88,output,5.10,A2/B2,ALL,PASS,['log_calculated_host_listings_count'],['log_calculated_host_listings_count'],同縮放類型 A/B 除 log_host 外其餘一致,20261220_211216
+QC87,replay,5.10,A1,Train,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A1,Validation,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A1,Test,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A1,Predict,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A2,Train,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A2,Validation,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A2,Test,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,A2,Predict,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B1,Train,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B1,Validation,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B1,Test,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B1,Predict,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B2,Train,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B2,Validation,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B2,Test,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216
+QC87,replay,5.10,B2,Predict,PASS,max_abs_diff=0.0,identical,重新載入 artifact 只 transform，結果一致,20261220_211216

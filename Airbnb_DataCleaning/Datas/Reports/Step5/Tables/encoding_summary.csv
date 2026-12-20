@@ -1,0 +1,5 @@
+﻿feature,train_categories,output_columns,frequent_categories,infrequent_merged,handle_unknown,min_frequency,drop,dtype
+neighbourhood_group,5,5,5,0,ignore,,None,int8
+neighbourhood,214,99,98,116,infrequent_if_exist,20.0,None,int8
+room_type,4,4,4,0,ignore,,None,int8
+license,3,3,3,0,ignore,,None,int8

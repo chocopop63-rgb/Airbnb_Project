@@ -1,0 +1,60 @@
+@* ============================================================================
+   History/Details.cshtml：單筆歷史明細：輸入快照、結果、模型版本、同房源紀錄，可建立修訂版本
+   依據：08 文件 7.7 歷史、7.9 編輯規則
+   ============================================================================ *@
+@model HistoryDetailsViewModel
+@{
+    ViewData["Title"] = "歷史明細"; // 頁面標題
+    var h = Model.History; // 歷史
+    var s = Model.Snapshot; // 快照
+    var fields = new (string Label, object? Value)[] // 14 欄顯示
+    {
+        ("行政區", s.NeighbourhoodGroup), ("社區", s.Neighbourhood), ("緯度", s.Latitude), ("經度", s.Longitude), // 位置
+        ("房型", s.RoomType), ("價格", s.Price), ("最低晚數", s.MinimumNights), ("可出租天數", s.Availability365), // 房型與價格
+        ("Studio", s.IsStudio == 1 ? "是" : "否"), ("臥室", s.Bedrooms), ("床", s.Beds), ("浴室", s.Baths), // 設備
+        ("房東房源數", s.CalculatedHostListingsCount), ("營業許可", s.License), // 房東與許可
+    }; // 結束陣列
+}
+<h1 class="h3 mb-3">歷史明細</h1> @* 標題 *@
+<div class="row g-3">
+    <div class="col-lg-6"><div class="card h-100"><div class="card-body small"> @* 結果與版本 *@
+        <h2 class="h6">推論結果</h2> @* 標題 *@
+        <dl class="row mb-0"> @* 定義清單 *@
+            <dt class="col-5">prediction_id</dt><dd class="col-7"><code>@h.PredictionId</code></dd> @* ID *@
+            <dt class="col-5">時間</dt><dd class="col-7">@h.CreatedAt</dd> @* 時間 *@
+            <dt class="col-5">來源</dt><dd class="col-7">@h.Source @(string.IsNullOrEmpty(h.JobId) ? "" : $"（{h.JobId} 第 {h.RowNumber} 列）")</dd> @* 來源 *@
+            <dt class="col-5">低分機率</dt><dd class="col-7 fs-5">@h.ProbLow.ToString("P2")</dd> @* 機率 *@
+            <dt class="col-5">預測類別</dt><dd class="col-7 @(h.PredictedRatingLabel == 0 ? "text-danger" : "text-success")">@(h.PredictedRatingLabel == 0 ? "低分" : "高分")（閾值 @h.ThresholdLow.ToString("0.00")）</dd> @* 類別 *@
+            <dt class="col-5">模型 / 校準</dt><dd class="col-7">@h.ExperimentId / @h.Calibration</dd> @* 模型 *@
+            <dt class="col-5">run_id</dt><dd class="col-7">@h.RunId</dd> @* 版本 *@
+            <dt class="col-5">schema_hash</dt><dd class="col-7"><code class="small">@h.SchemaHash</code></dd> @* schema *@
+            <dt class="col-5">警示</dt><dd class="col-7"><code>@h.WarningCodes</code></dd> @* 警示 *@
+        </dl>
+        <a class="btn btn-primary btn-sm mt-2" asp-controller="Explain" asp-action="Details" asp-route-id="@h.PredictionId">SHAP 解釋</a> @* XAI *@
+        <a class="btn btn-outline-primary btn-sm mt-2" asp-action="Revise" asp-route-id="@h.PredictionId">建立修訂版本</a> @* 修訂 *@
+    </div></div></div>
+    <div class="col-lg-6"><div class="card h-100"><div class="card-body small"> @* 輸入快照 *@
+        <h2 class="h6">輸入快照（snapshot <code>@s.SnapshotId[..8]</code>）</h2> @* 標題 *@
+        <p class="text-muted">房源鍵 @(string.IsNullOrEmpty(s.ListingKey) ? "（新房源）" : s.ListingKey)｜revision @s.Revision｜來源 @s.SourceVersion</p> @* 版本 *@
+        <table class="table table-sm mb-0"><tbody> @* 14 欄 *@
+            @foreach (var (label, value) in fields) // 逐一欄位
+            {
+                <tr><th class="fw-normal text-muted">@label</th><td>@(value is IFormattable fm ? fm.ToString(null, CultureInfo.InvariantCulture) : value)</td></tr> @* 欄位列 *@
+            }
+        </tbody></table>
+        @if (Model.Listing is { } l && l.Revision != s.Revision) // 房源已有更新版本
+        {
+            <div class="alert alert-info mt-2 mb-0">此房源目前為 revision @l.Revision，與本筆快照不同。</div> @* 提示 *@
+        }
+    </div></div></div>
+</div>
+@if (Model.Related.Count > 0) // 同房源其他紀錄
+{
+    <h2 class="h6 mt-4">同房源其他紀錄</h2> @* 標題 *@
+    <table class="table table-sm small"><thead><tr><th>時間</th><th>來源</th><th>模型</th><th>低分機率</th><th></th></tr></thead><tbody> @* 表格 *@
+        @foreach (var r in Model.Related) // 逐一紀錄
+        {
+            <tr><td>@r.CreatedAt[..19].Replace('T', ' ')</td><td>@r.Source</td><td>@r.ExperimentId</td><td>@r.ProbLow.ToString("P2")</td><td><a asp-action="Details" asp-route-id="@r.PredictionId">明細</a></td></tr> @* 資料列 *@
+        }
+    </tbody></table>
+}

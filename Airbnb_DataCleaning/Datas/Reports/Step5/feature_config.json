@@ -1,0 +1,181 @@
+{
+  "_description": "Step 5 特徵工程設定（依 06_Airbnb_Step5_特徵工程Pipeline流程框架 第 7 節）；動態參數（中位數、P99、scaler）於 fit 時由 Train 計算並保存，不寫死於此檔",
+  "split_dir": "Datas/Processed/Split",
+  "manifest_file": "split_manifest.csv",
+  "step3_qc_path": "Datas/Reports/Step3/qc_report.csv",
+  "eda_candidates": "Datas/Reports/Step4/feature_candidates.csv",
+  "feature_dir": "Datas/Processed/Features",
+  "artifact_dir": "Datas/Artifacts/Step5",
+  "report_dir": "Datas/Reports/Step5",
+  "split_files": {
+    "Train": "train.csv",
+    "Validation": "validation.csv",
+    "Test": "test.csv",
+    "Predict": "predict.csv"
+  },
+  "target": "rating_label",
+  "rating_column": "rating",
+  "rating_threshold": 4.49,
+  "id_column": "id",
+  "group_column": "host_id",
+  "split_column": "dataset_split",
+  "numeric_features": [
+    "latitude",
+    "longitude",
+    "price",
+    "baths",
+    "minimum_nights",
+    "calculated_host_listings_count",
+    "availability_365",
+    "bedrooms",
+    "beds"
+  ],
+  "categorical_features": [
+    "neighbourhood_group",
+    "neighbourhood",
+    "room_type",
+    "license"
+  ],
+  "binary_features": [
+    "is_Studio"
+  ],
+  "exclude_input": [
+    "id",
+    "host_id",
+    "rating",
+    "rating_status",
+    "rating_label",
+    "dataset_split"
+  ],
+  "studio_column": "is_Studio",
+  "bedrooms_column": "bedrooms",
+  "beds_column": "beds",
+  "price_column": "price",
+  "host_column": "calculated_host_listings_count",
+  "availability_column": "availability_365",
+  "neighbourhood_column": "neighbourhood",
+  "imputation": {
+    "numeric": "median",
+    "studio_bedrooms": 0,
+    "category_missing": "__MISSING__"
+  },
+  "encoding": {
+    "min_frequency": 20,
+    "regular_unknown": "ignore",
+    "neighbourhood_unknown": "infrequent_if_exist",
+    "drop": null
+  },
+  "capping": {
+    "percentile": 0.99,
+    "interpolation": "higher",
+    "features": [
+      "price",
+      "minimum_nights",
+      "calculated_host_listings_count",
+      "beds",
+      "baths"
+    ]
+  },
+  "iqr_multiplier": 1.5,
+  "log_features": [
+    "price",
+    "calculated_host_listings_count",
+    "beds",
+    "baths"
+  ],
+  "derived": {
+    "enabled": true,
+    "percentile": 0.99,
+    "interpolation": "higher"
+  },
+  "selection": {
+    "exclude": [
+      "availability_ratio"
+    ],
+    "variance_threshold": 0.0,
+    "rare_binary_ratio": 0.01,
+    "correlation_threshold": 0.8,
+    "mi_neighbors": 3,
+    "mi_random_state": 42
+  },
+  "experiments": {
+    "A1": {
+      "host_cap": true,
+      "scale": false
+    },
+    "A2": {
+      "host_cap": true,
+      "scale": true
+    },
+    "B1": {
+      "host_cap": false,
+      "scale": false
+    },
+    "B2": {
+      "host_cap": false,
+      "scale": true
+    }
+  },
+  "qc": {
+    "regression_expected_features": 124,
+    "strict_regression": true,
+    "check_replay": true,
+    "tolerance": 1e-09
+  },
+  "figure_dpi": 150,
+  "mi_top_n": 20,
+  "reference_values": {
+    "_description": "本次資料版本的回歸參考值（06 文件第 1、5、6、9 節）；不符時記錄 WARN（特徵數受 strict_regression 控制）",
+    "rows": {
+      "Train": 11908,
+      "Validation": 2549,
+      "Test": 2549,
+      "Predict": 3752
+    },
+    "labels": {
+      "Train": [
+        1669,
+        10239
+      ],
+      "Validation": [
+        355,
+        2194
+      ],
+      "Test": [
+        356,
+        2193
+      ]
+    },
+    "total_rows": 20758,
+    "imputed_total": 1828,
+    "imputed_bedrooms": 1815,
+    "imputed_baths": 13,
+    "bedrooms_non_studio_median": 1.0,
+    "baths_median": 1.0,
+    "regular_ohe_columns": 12,
+    "neighbourhood_train_categories": 214,
+    "neighbourhood_frequent_categories": 98,
+    "ohe_columns": 111,
+    "base_columns": 121,
+    "intermediate_columns": 125,
+    "cap_upper": {
+      "price": 966,
+      "minimum_nights": 90,
+      "calculated_host_listings_count": 236,
+      "beds": 6,
+      "baths": 3
+    },
+    "derived_upper": {
+      "price_per_bed": 475,
+      "price_per_effective_bedroom": 500
+    },
+    "predict_host_over_cap_rows": 380,
+    "predict_host_over_cap_hosts": 7,
+    "predict_host_overlap": {
+      "Train": 491,
+      "Validation": 108,
+      "Test": 117,
+      "total": 716
+    }
+  }
+}

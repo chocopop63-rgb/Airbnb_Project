@@ -1,0 +1,103 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <!-- Airbnb Step 7 Python 模型推論服務（FastAPI）；依 08_Airbnb_Step7_網頁應用Pipeline流程框架 7.4 -->
+  <PropertyGroup>
+    <!-- 預設建置組態 -->
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <!-- 專案結構描述版本 -->
+    <SchemaVersion>2.0</SchemaVersion>
+    <!-- 專案 GUID（Solution 引用） -->
+    <ProjectGuid>5e1a7c3d-2b84-4f0e-9c61-7d3a8e2f4b19</ProjectGuid>
+    <!-- 專案根目錄（本檔所在資料夾） -->
+    <ProjectHome>.</ProjectHome>
+    <!-- F5 啟動檔：main.py 以 Uvicorn 啟動 127.0.0.1:8001 -->
+    <StartupFile>main.py</StartupFile>
+    <!-- 額外模組搜尋路徑：Airbnb_DataCleaning（joblib 反序列化自訂類別需要） -->
+    <SearchPath>..\Airbnb_DataCleaning</SearchPath>
+    <!-- 工作目錄 -->
+    <WorkingDirectory>.</WorkingDirectory>
+    <!-- 輸出路徑 -->
+    <OutputPath>.</OutputPath>
+    <!-- 專案名稱 -->
+    <Name>Airbnb_ModelPrediction</Name>
+    <!-- 根命名空間 -->
+    <RootNamespace>Airbnb_ModelPrediction</RootNamespace>
+    <!-- 使用專案內 env 虛擬環境 -->
+    <InterpreterId>MSBuild|env|$(MSBuildProjectFullPath)</InterpreterId>
+    <!-- 測試框架：pytest（測試總管） -->
+    <TestFramework>pytest</TestFramework>
+    <!-- pytest 測試資料夾 -->
+    <UnitTestRootDirectory>tests</UnitTestRootDirectory>
+  </PropertyGroup>
+  <!-- Debug 組態 -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <!-- 產生偵錯符號 -->
+    <DebugSymbols>true</DebugSymbols>
+    <!-- 不啟用原生偵錯 -->
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <!-- Release 組態 -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <!-- 產生偵錯符號 -->
+    <DebugSymbols>true</DebugSymbols>
+    <!-- 不啟用原生偵錯 -->
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <!-- Python 程式檔 -->
+  <ItemGroup>
+    <Compile Include="main.py" />
+    <Compile Include="api\__init__.py" />
+    <Compile Include="api\health.py" />
+    <Compile Include="api\models.py" />
+    <Compile Include="api\prediction.py" />
+    <Compile Include="api\explanations.py" />
+    <Compile Include="schemas\__init__.py" />
+    <Compile Include="schemas\listing.py" />
+    <Compile Include="schemas\prediction.py" />
+    <Compile Include="services\__init__.py" />
+    <Compile Include="services\Settings.py" />
+    <Compile Include="services\Errors.py" />
+    <Compile Include="services\ModelRegistry.py" />
+    <Compile Include="services\BundleLoader.py" />
+    <Compile Include="services\InferencePipeline.py" />
+    <Compile Include="services\InputValidation.py" />
+    <Compile Include="services\ExplanationService.py" />
+    <Compile Include="services\SimulationService.py" />
+    <Compile Include="tests\conftest.py" />
+    <Compile Include="tests\test_inference.py" />
+  </ItemGroup>
+  <!-- 資料夾 -->
+  <ItemGroup>
+    <Folder Include="api\" />
+    <Folder Include="config\" />
+    <Folder Include="schemas\" />
+    <Folder Include="services\" />
+    <Folder Include="tests\" />
+  </ItemGroup>
+  <!-- 設定與文件 -->
+  <ItemGroup>
+    <Content Include="requirements.txt" />
+    <Content Include="README.md" />
+    <Content Include="config\inference.json" />
+    <Content Include="config\model_registry.json" />
+  </ItemGroup>
+  <!-- 虛擬環境（uv venv env --python 3.15） -->
+  <ItemGroup>
+    <Interpreter Include="env\">
+      <Id>env</Id>
+      <Version>3.15.2</Version>
+      <Description>env (CPython 3.15.2 (64-bit))</Description>
+      <InterpreterPath>Scripts\python.exe</InterpreterPath>
+      <WindowsInterpreterPath>Scripts\pythonw.exe</WindowsInterpreterPath>
+      <PathEnvironmentVariable>PYTHONPATH</PathEnvironmentVariable>
+      <Architecture>X64</Architecture>
+    </Interpreter>
+  </ItemGroup>
+  <!-- Python Tools 建置目標 -->
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+  <!-- 建置前置作業（目前無） -->
+  <Target Name="BeforeBuild">
+  </Target>
+  <!-- 建置後置作業（目前無） -->
+  <Target Name="AfterBuild">
+  </Target>
+</Project>

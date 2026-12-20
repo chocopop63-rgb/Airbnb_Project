@@ -1,0 +1,10 @@
+﻿feature,rank_biserial,abs_rank_biserial,magnitude,direction,rank
+calculated_host_listings_count,0.2772380021617553,0.2772380021617553,small,higher in low-rating group,1
+latitude,0.13191072492650346,0.13191072492650346,small,higher in low-rating group,2
+price,-0.11221687820467696,0.11221687820467696,small,lower in low-rating group,3
+availability_365,0.09313097028941208,0.09313097028941208,negligible,higher in low-rating group,4
+minimum_nights,-0.04842596280823608,0.04842596280823608,negligible,lower in low-rating group,5
+beds,-0.042873642297794556,0.042873642297794556,negligible,lower in low-rating group,6
+longitude,-0.04229712741452907,0.04229712741452907,negligible,lower in low-rating group,7
+bedrooms,-0.02409114803602641,0.02409114803602641,negligible,lower in low-rating group,8
+baths,0.003483405008622764,0.003483405008622764,negligible,higher in low-rating group,9

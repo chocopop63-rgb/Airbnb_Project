@@ -1,0 +1,9 @@
+# 文字檔自動正規化換行
+* text=auto
+# Shell 腳本在 Linux 容器執行，必須保持 LF 換行
+*.sh text eol=lf
+# Dockerfile 統一 LF
+Dockerfile text eol=lf
+# 模型與圖片為二進位，不做換行轉換
+*.joblib binary
+*.png binary

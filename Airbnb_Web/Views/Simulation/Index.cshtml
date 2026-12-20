@@ -1,0 +1,62 @@
+@* ============================================================================
+   Simulation/Index.cshtml：條件模擬：固定基準與模型，調整價格、晚數、房型或設備，比較前後機率
+   依據：08 文件 7.7 條件模擬、7.10 房源條件模擬
+   ============================================================================ *@
+@model SimulationViewModel
+@{
+    ViewData["Title"] = "條件模擬"; // 頁面標題
+    ViewData["Prefix"] = "Baseline"; // 基準欄位前綴
+    ViewData["Options"] = Model.Options; // 下拉選項
+    var scenarios = new[] { ("ScenarioA", Model.ScenarioA), ("ScenarioB", Model.ScenarioB) }; // 兩個情境
+}
+<h1 class="h3 mb-3">條件模擬</h1> @* 標題 *@
+<p class="small text-muted">同一模型、同一版本下調整部分欄位，觀察低分機率的變化；這是模型反應，不代表因果。</p> @* 說明 *@
+<form method="post" asp-action="Index" class="js-once mb-4"> @* 表單 *@
+    <div asp-validation-summary="All" class="text-danger small"></div> @* 錯誤摘要 *@
+    <input type="hidden" asp-for="ListingKey" /> @* 來源房源 *@
+    <partial name="_ModelSelect" model="Model" /> @* 模型切換 *@
+    <h2 class="h6">基準房源</h2> @* 標題 *@
+    @await Html.PartialAsync("_ListingFields", Model.Baseline, ViewData) @* 基準 14 欄 *@
+    <div class="row g-3 mt-2"> @* 情境 *@
+        @foreach (var (key, s) in scenarios) // 逐一情境
+        {
+            <div class="col-md-6"><div class="card"><div class="card-body"> @* 情境卡 *@
+                <input class="form-control form-control-sm mb-2 fw-semibold" name="@(key).Name" value="@s.Name" aria-label="情境名稱" /> @* 名稱 *@
+                <div class="row g-2 small"> @* 可調整欄位（留空表示不變） *@
+                    <div class="col-4"><label class="form-label" for="@(key)_Price">價格</label><input class="form-control form-control-sm" type="number" step="any" min="0" id="@(key)_Price" name="@(key).Price" value="@s.Price?.ToString(CultureInfo.InvariantCulture)" /></div> @* 價格 *@
+                    <div class="col-4"><label class="form-label" for="@(key)_MinimumNights">最低晚數</label><input class="form-control form-control-sm" type="number" min="1" id="@(key)_MinimumNights" name="@(key).MinimumNights" value="@s.MinimumNights" /></div> @* 晚數 *@
+                    <div class="col-4"><label class="form-label" for="@(key)_RoomType">房型</label> @* 房型 *@
+                        <select class="form-select form-select-sm" id="@(key)_RoomType" name="@(key).RoomType"><option value="">（不變）</option>@foreach (var rt in Model.Options.RoomType) { <option value="@rt" selected="@(rt == s.RoomType)">@rt</option> }</select></div> @* 房型選項 *@
+                    <div class="col-4"><label class="form-label" for="@(key)_Bedrooms">臥室</label><input class="form-control form-control-sm" type="number" min="0" id="@(key)_Bedrooms" name="@(key).Bedrooms" value="@s.Bedrooms" /></div> @* 臥室 *@
+                    <div class="col-4"><label class="form-label" for="@(key)_Beds">床</label><input class="form-control form-control-sm" type="number" min="0" id="@(key)_Beds" name="@(key).Beds" value="@s.Beds" /></div> @* 床 *@
+                    <div class="col-4"><label class="form-label" for="@(key)_Baths">浴室</label><input class="form-control form-control-sm" type="number" min="0" step="0.5" id="@(key)_Baths" name="@(key).Baths" value="@s.Baths?.ToString(CultureInfo.InvariantCulture)" /></div> @* 浴室 *@
+                </div>
+            </div></div></div>
+        }
+    </div>
+    <div class="form-check mt-3"> @* 是否存入歷史 *@
+        <input class="form-check-input" type="checkbox" asp-for="SaveToHistory" /> @* 勾選框 *@
+        <label class="form-check-label" asp-for="SaveToHistory">將基準與情境結果存入推論歷史</label> @* 標籤 *@
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">執行模擬</button> @* 送出 *@
+</form>
+@if (Model.Result is { } r) // 有結果
+{
+    <h2 class="h5">模擬結果（@r.ExperimentId｜閾值 @r.ThresholdLow.ToString("0.00")）</h2> @* 標題 *@
+    <table class="table table-sm align-middle"> @* 結果表 *@
+        <thead><tr><th>情境</th><th>變更欄位</th><th>低分機率</th><th>差值（百分點）</th><th>預測類別</th><th>跨越閾值</th></tr></thead> @* 標題列 *@
+        <tbody>
+            <tr class="table-light"><td>基準</td><td>—</td><td>@r.Baseline.ProbLow.ToString("P2")</td><td>—</td><td>@(r.Baseline.PredictedRatingLabel == 0 ? "低分" : "高分")</td><td>—</td></tr> @* 基準列 *@
+            @foreach (var s in r.Scenarios) // 逐一情境
+            {
+                <tr><td>@s.Name</td><td>@string.Join("、", s.ChangedFields)</td><td>@s.ProbLow.ToString("P2")</td> @* 名稱、欄位、機率 *@
+                    <td class="@(s.DeltaProbLowPp > 0 ? "text-danger" : "text-success")">@s.DeltaProbLowPp.ToString("+0.00;-0.00;0.00")</td> @* 差值 *@
+                    <td>@(s.PredictedRatingLabel == 0 ? "低分" : "高分")</td><td>@(s.CrossesThreshold ? "是" : "否")</td></tr> @* 類別、跨越 *@
+            }
+        </tbody>
+    </table>
+    <p class="small text-muted">@r.Note</p> @* 因果限制 *@
+    <partial name="_Warnings" model="r.Baseline.Warnings" /> @* 基準警示 *@
+    @if (Model.SimulationId is not null) { <p class="small text-muted">simulation_id：<code>@Model.SimulationId</code>（已寫入 Simulation/scenarios.csv）</p> } @* 紀錄 ID *@
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /> } @* 前端驗證 *@

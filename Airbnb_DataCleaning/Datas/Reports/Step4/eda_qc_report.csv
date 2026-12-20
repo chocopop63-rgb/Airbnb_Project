@@ -1,0 +1,70 @@
+﻿check_id,stage,step,status,actual,expected,message,batch_id
+I01,input,file,PASS,E:\00.在職專班\資料探勘-房地產預測\Project\Airbnb_Project\Airbnb_DataCleaning\Datas\Processed\Split\train.csv,exists,Train CSV 存在,20261220_211210
+I02,input,step3_qc,PASS,34/34 PASS; failed=[],all PASS,Step 3 QC 無重大品質錯誤,20261220_211210
+I03,input,schema,PASS,missing=[],all required columns,必要欄位齊全,20261220_211210
+I04,input,schema,PASS,"{'id': 'int64', 'host_id': 'int64'}",int64,id、host_id 保留整數精度,20261220_211210
+I05,input,schema,PASS,duplicates=0,0,id 唯一,20261220_211210
+I06,input,schema,PASS,{'Train': 11908},{'Train': n},dataset_split 全為 Train（不讀 Test 選擇策略）,20261220_211210
+I07,input,target,PASS,"values=[0, 1], missing=0","[0, 1], missing=0",rating_label 僅 0/1 且無缺失,20261220_211210
+I08,input,schema,PASS,non_numeric=[],[],數值特徵皆為數值型態,20261220_211210
+I09,input,schema,PASS,11908,> 0,Train 非空,20261220_211210
+I10,input,manifest,PASS,"manifest_train=11908, train=11908, same_ids=True, host_mismatch=0",identical id/host_id,Train 與 split_manifest 一致,20261220_211210
+I11,input,isolation,PASS,"id_overlap=0, host_overlap=0","0, 0",Train / Validation / Test 的 id 與 host_id 不重疊,20261220_211210
+I12,input,isolation,PASS,predict_id_overlap=0,0,Predict id 不與有標籤集合重疊（依 Step 3 規則）,20261220_211210
+I13,input,target,PASS,"{np.int64(1): 10239, np.int64(0): 1669}",both classes > 0,兩個類別皆存在,20261220_211210
+O01,output,4.1-4.8,PASS,"completed=['4.1', '4.2', '4.3', '4.4', '4.5', '4.6', '4.7', '4.8']","['4.1', '4.2', '4.3', '4.4', '4.5', '4.6', '4.7', '4.8']",4.1–4.8 均已執行,20261220_211210
+O02_4.1,output,4.1,PASS,"missing=[], empty=[]",6 tables,4.1 統計表完整且非空,20261220_211210
+O02_4.2,output,4.2,PASS,"missing=[], empty=[]",2 tables,4.2 統計表完整且非空,20261220_211210
+O02_4.3,output,4.3,PASS,"missing=[], empty=[]",2 tables,4.3 統計表完整且非空,20261220_211210
+O02_4.4,output,4.4,PASS,"missing=[], empty=[]",3 tables,4.4 統計表完整且非空,20261220_211210
+O02_4.5,output,4.5,PASS,"missing=[], empty=[]",6 tables,4.5 統計表完整且非空,20261220_211210
+O02_4.6,output,4.6,PASS,"missing=[], empty=[]",4 tables,4.6 統計表完整且非空,20261220_211210
+O02_4.7,output,4.7,PASS,"missing=[], empty=[]",5 tables,4.7 統計表完整且非空,20261220_211210
+O02_4.8,output,4.8,PASS,"missing=[], empty=[]",8 tables,4.8 統計表完整且非空,20261220_211210
+O03_4.2,output,4.2,PASS,missing=[],2 figures,4.2 圖表完整,20261220_211210
+O03_4.3,output,4.3,PASS,missing=[],3 figures,4.3 圖表完整,20261220_211210
+O03_4.4,output,4.4,PASS,missing=[],2 figures,4.4 圖表完整,20261220_211210
+O03_4.5,output,4.5,PASS,missing=[],1 figures,4.5 圖表完整,20261220_211210
+O03_4.6,output,4.6,PASS,missing=[],4 figures,4.6 圖表完整,20261220_211210
+O03_4.7,output,4.7,PASS,missing=[],3 figures,4.7 圖表完整,20261220_211210
+O03_4.8,output,4.8,PASS,missing=[],2 figures,4.8 圖表完整,20261220_211210
+O03_4.8_high,output,4.8,PASS,figures=1,high pairs=1,高相關配對圖與配對數一致（無高相關允許不產圖）,20261220_211210
+O04,output,protection,PASS,2ec24872ef566c90,2ec24872ef566c90,Train DataFrame 分析前後內容雜湊一致,20261220_211210
+O05,output,protection,PASS,2ec24872ef566c90,2ec24872ef566c90,驗證時 Train 內容仍未變更,20261220_211210
+O06,output,4.9,PASS,14 features,14 features,候選決策涵蓋全部原始特徵,20261220_211210
+O07,output,4.9,PASS,leaked=[],[],id、host_id、rating、rating_status、rating_label、dataset_split 不作為模型輸入,20261220_211210
+O08,output,4.6,PASS,mismatch=[],sum(n) = train rows,區間低評分率分母涵蓋全部 Train（含 Missing）,20261220_211210
+O09,output,all,PASS,inf_tables=[],[],統計表不含無限值,20261220_211210
+W01,output,4.5,WARN,minimum_nights,-,IQR = 0，一般 IQR 規則不適用（結果僅供參考）,20261220_211210
+W02,output,4.5,WARN,minimum_nights,-,MAD = 0，Modified Z-Score 不適用,20261220_211210
+W03,output,4.5,WARN,bedrooms,-,MAD = 0，Modified Z-Score 不適用,20261220_211210
+W04,output,4.5,WARN,beds,-,MAD = 0，Modified Z-Score 不適用,20261220_211210
+W05,output,4.5,WARN,baths,-,IQR = 0，一般 IQR 規則不適用（結果僅供參考）,20261220_211210
+W06,output,4.5,WARN,baths,-,MAD = 0，Modified Z-Score 不適用,20261220_211210
+W07,output,4.7,WARN,neighbourhood[original],-,期望次數 < 5 的格數比例 46.96% > 20%，卡方近似不可靠,20261220_211210
+R01,output,reference,PASS,11908.0,11908.0,參考值回歸：train_rows,20261220_211210
+R02,output,reference,PASS,20.0,20.0,參考值回歸：train_columns,20261220_211210
+R03,output,reference,PASS,1070.0,1070.0,參考值回歸：bedrooms_missing,20261220_211210
+R04,output,reference,PASS,7.0,7.0,參考值回歸：baths_missing,20261220_211210
+R05,output,reference,PASS,1669.0,1669.0,參考值回歸：label_0_count,20261220_211210
+R06,output,reference,PASS,10239.0,10239.0,參考值回歸：label_1_count,20261220_211210
+R07,output,reference,PASS,6.134811,6.13,參考值回歸：imbalance_ratio,20261220_211210
+R08,output,reference,PASS,85.984212,85.98,參考值回歸：majority_baseline_pct,20261220_211210
+R09,output,reference,PASS,70.937705,70.9377,參考值回歸：price_skewness,20261220_211210
+R10,output,reference,PASS,0.851816,0.8518,參考值回歸：price_log1p_skewness,20261220_211210
+R11,output,reference,PASS,19.321647,19.3216,參考值回歸：minimum_nights_skewness,20261220_211210
+R12,output,reference,PASS,214.0,214.0,參考值回歸：neighbourhood_categories,20261220_211210
+R13,output,reference,PASS,99.0,99.0,參考值回歸：neighbourhood_grouped_categories,20261220_211210
+R14,output,reference,PASS,829.0,829.0,參考值回歸：neighbourhood_other_rows,20261220_211210
+R15,output,reference,PASS,779.0,779.0,參考值回歸：price_iqr_outliers,20261220_211210
+R16,output,reference,PASS,965.51,965.51,參考值回歸：price_p99,20261220_211210
+R17,output,reference,PASS,5755.475,5755.475,參考值回歸：price_p999,20261220_211210
+R18,output,reference,PASS,0.277238,0.2772,參考值回歸：host_listings_rank_biserial,20261220_211210
+R19,output,reference,PASS,0.163057,0.1631,參考值回歸：neighbourhood_cramers_v_original,20261220_211210
+R20,output,reference,PASS,0.163915,0.1639,參考值回歸：neighbourhood_cramers_v_grouped,20261220_211210
+R21,output,reference,PASS,0.141235,0.1412,參考值回歸：license_cramers_v,20261220_211210
+R22,output,reference,PASS,0.752823,0.7528,參考值回歸：bedrooms_beds_pearson,20261220_211210
+R23,output,reference,PASS,0.723665,0.7237,參考值回歸：bedrooms_beds_spearman,20261220_211210
+R24,output,reference,PASS,2.476604,2.4766,參考值回歸：vif_max_complete_case,20261220_211210
+R25,output,reference,PASS,227.0,227.0,參考值回歸：full_ohe_columns,20261220_211210
+R26,output,reference,PASS,112.0,112.0,參考值回歸：reduced_ohe_columns,20261220_211210

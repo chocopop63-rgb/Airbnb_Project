@@ -1,0 +1,31 @@
+# Airbnb_ModelPrediction 固定相容依賴（ML 套件版本必須與 Airbnb_DataCleaning/requirements.txt 相同，joblib 反序列化才一致）
+# 資料處理：與訓練環境相同版本
+pandas==3.1.2
+# 數值運算：與訓練環境相同版本
+numpy==2.5.5
+# scikit-learn：Step 5 轉換器與校準器的反序列化
+scikit-learn==1.10.0
+# scipy：FeatureEngineering 匯入時需要
+scipy==1.18.1
+# joblib：載入 model / calibrator / preprocessor
+joblib==1.6.0
+# XGBoost：A1-M02-A / A1-M02-B 模型
+xgboost==3.4.1
+# LightGBM：A1-M03-A / A1-M03-B 模型
+lightgbm==4.7.0
+# matplotlib：訓練專案模組匯入鏈（ModelTraining → ModelReporting 不會載入，但 FeatureEngineering 相依保持一致）
+matplotlib==3.11.2
+# seaborn：與訓練環境一致（避免匯入鏈缺套件）
+seaborn==0.13.2
+# FastAPI：內部 REST API 框架
+fastapi==0.168.3
+# Uvicorn：ASGI 伺服器
+uvicorn==0.58.0
+# Pydantic：請求與回應 schema 驗證
+pydantic==2.14.4
+# SHAP：TreeExplainer 特徵貢獻（XAI）
+shap==0.54.1
+# pytest：回歸與 QC7 測試
+pytest==9.2.0
+# httpx：FastAPI TestClient 相依
+httpx==0.29.0

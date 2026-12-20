@@ -1,0 +1,57 @@
+﻿@* ============================================================================
+   Home/Index.cshtml：首頁：推論服務狀態、預設模型與版本、主要功能入口、模型限制
+   依據：08 文件 7.7 首頁
+   ============================================================================ *@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "首頁"; // 頁面標題
+    var def = Model.Models?.Models.FirstOrDefault(m => m.IsDefault); // 預設模型
+}
+<h1 class="h3 mb-3">NYC Airbnb 評分高低預測</h1> @* 標題 *@
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body"> @* 服務狀態卡 *@
+            <div class="text-muted small">推論服務</div> @* 標題 *@
+            @if (Model.ApiReady) // 就緒
+            {
+                <div class="fs-5 text-success">● 就緒</div> @* 狀態 *@
+            }
+            else // 未就緒
+            {
+                <div class="fs-5 text-danger">● 無法使用</div> @* 狀態 *@
+                <div class="small text-muted">@Model.ApiMessage（請先啟動 Airbnb_ModelPrediction）</div> @* 提示 *@
+            }
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body"> @* 預設模型卡 *@
+            <div class="text-muted small">預設模型</div> @* 標題 *@
+            <div class="fs-5">@(def?.ExperimentId ?? "—")</div> @* 模型 ID *@
+            <div class="small">@def?.DisplayName / @def?.WeightStrategy｜校準 @def?.Calibration｜低分閾值 @def?.ThresholdLow.ToString("0.00")</div> @* 細節 *@
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body"> @* 版本卡 *@
+            <div class="text-muted small">模型版本</div> @* 標題 *@
+            <div class="fs-5">run_id @(Model.Models?.RunId ?? Model.Report?.RunId)</div> @* 版本 *@
+            <div class="small">特徵方案 @Model.Models?.Variant｜@Model.Models?.NFeatures 個模型特徵｜14 個輸入欄位</div> @* 細節 *@
+        </div></div>
+    </div>
+</div>
+<div class="row g-3 mb-4"> @* 功能入口 *@
+    <div class="col-6 col-md-4 col-lg-2"><a class="btn btn-outline-primary w-100 py-3" asp-controller="Prediction" asp-action="Single">單筆預測</a></div> @* 單筆 *@
+    <div class="col-6 col-md-4 col-lg-2"><a class="btn btn-outline-primary w-100 py-3" asp-controller="Prediction" asp-action="Batch">批次預測</a></div> @* 批次 *@
+    <div class="col-6 col-md-4 col-lg-2"><a class="btn btn-outline-primary w-100 py-3" asp-controller="Map" asp-action="Index">房源地圖</a></div> @* 地圖 *@
+    <div class="col-6 col-md-4 col-lg-2"><a class="btn btn-outline-primary w-100 py-3" asp-controller="Simulation" asp-action="Index">條件模擬</a></div> @* 模擬 *@
+    <div class="col-6 col-md-4 col-lg-2"><a class="btn btn-outline-primary w-100 py-3" asp-controller="History" asp-action="Index">推論歷史</a></div> @* 歷史 *@
+    <div class="col-6 col-md-4 col-lg-2"><a class="btn btn-outline-primary w-100 py-3" asp-controller="Dashboard" asp-action="Index">模型效能</a></div> @* 儀表板 *@
+</div>
+<div class="card"><div class="card-body small"> @* 模型限制 *@
+    <h2 class="h6">模型限制</h2> @* 標題 *@
+    <ul class="mb-0">
+        <li>目標為 rating &gt; 4.49（高分）或 ≤ 4.49（低分）；輸出為低分機率，超過閾值才判定低分。</li> @* 目標定義 *@
+        <li>低分類別約占 14%，選定模型 Test 低分 Recall 約 @((Model.Report?.TestMetrics.FirstOrDefault()?.D("recall_low") ?? double.NaN).ToString("P1"))，只適合作為篩選參考。</li> @* 能力限制 *@
+        <li>@(Model.Report?.TestReuseNote)</li> @* Test 重用說明 *@
+        <li>條件模擬與 SHAP 解釋只說明模型如何反應，不代表因果；不可用於歧視性決策。</li> @* 因果限制 *@
+    </ul>
+</div></div>

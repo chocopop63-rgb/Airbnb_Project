@@ -1,0 +1,51 @@
+@* ============================================================================
+   Explain/Details.cshtml：XAI：SHAP 主要影響特徵（低分方向 log-odds）、業務欄位聚合與尺度說明
+   依據：08 文件 7.7 XAI、7.10 XAI 實作方式（同時顯示模型特徵與業務欄位）
+   ============================================================================ *@
+@model ExplainViewModel
+@{
+    ViewData["Title"] = "SHAP 解釋"; // 頁面標題
+    var e = Model.Explain; // 解釋結果
+    var chart = e is null ? "[]" : System.Text.Json.JsonSerializer.Serialize(e.GroupedFeatures.Select(g => new { name = g.BusinessFeature, value = Math.Round(g.Contribution, 5) })); // 圖表資料
+}
+<h1 class="h3 mb-3">SHAP 解釋</h1> @* 標題 *@
+<p class="small text-muted">紀錄 <a asp-controller="History" asp-action="Details" asp-route-id="@Model.History.PredictionId"><code>@Model.History.PredictionId</code></a>｜模型 @Model.History.ExperimentId｜run_id @Model.History.RunId（以原模型與原版本解釋）</p> @* 來源 *@
+@if (Model.ApiMessage is not null) // API 錯誤
+{
+    <div class="alert alert-warning">@Model.ApiMessage</div> @* 錯誤 *@
+}
+@if (e is not null) // 有解釋結果
+{
+    <div class="row g-3 mb-3 small"> @* 摘要 *@
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">低分機率（網站顯示）</div><div class="fs-4">@e.ProbLow.ToString("P2")</div></div></div></div> @* 校準後機率 *@
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">未校準低分機率</div><div class="fs-4">@e.PRawLow.ToString("P2")</div></div></div></div> @* 原始機率 *@
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">base value → margin</div><div class="fs-4">@e.BaseValue.ToString("0.000") → @e.MarginLow.ToString("0.000")</div></div></div></div> @* 基準值與總和 *@
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">方法 / 加總誤差</div><div class="fs-6">@e.Method</div><div>@e.AdditivityError.ToString("0.0e+0")</div></div></div></div> @* 方法 *@
+    </div>
+    <div class="alert alert-info small">@e.ScaleNote</div> @* 尺度提醒 *@
+    <div class="row g-3">
+        <div class="col-lg-6"> @* 業務欄位聚合圖 *@
+            <h2 class="h6">業務欄位影響（正值 = 推向低分）</h2> @* 標題 *@
+            <canvas id="groupedChart" height="300" data-points="@chart" aria-label="業務欄位 SHAP 聚合長條圖" role="img"></canvas> @* 圖表 *@
+        </div>
+        <div class="col-lg-6"> @* 模型特徵表 *@
+            <h2 class="h6">前 @e.TopFeatures.Count 個模型特徵</h2> @* 標題 *@
+            <table class="table table-sm small"> @* 表格 *@
+                <thead><tr><th>模型特徵</th><th>業務欄位</th><th>原始值</th><th class="text-end">貢獻</th><th>方向</th></tr></thead> @* 標題列 *@
+                <tbody>
+                    @foreach (var t in e.TopFeatures) // 逐一特徵
+                    {
+                        <tr><td><code>@t.FeatureName</code></td><td>@t.BusinessFeature</td><td>@t.RawValue</td> @* 名稱與原始值 *@
+                            <td class="text-end @(t.Contribution > 0 ? "text-danger" : "text-success")">@t.Contribution.ToString("+0.0000;-0.0000")</td><td>@t.Direction</td></tr> @* 貢獻與方向 *@
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <partial name="_Warnings" model="e.Warnings" /> @* 輸入警示 *@
+    <p class="small text-muted">SHAP 說明模型如何使用輸入，不代表改變該欄位就會造成評分改變。@(e.Cached ? "（來自快取）" : "")</p> @* 限制 *@
+}
+@section Scripts { @* 圖表 JS *@
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin="anonymous"></script> @* Chart.js *@
+    <script src="~/js/charts.js" asp-append-version="true"></script> @* 圖表邏輯 *@
+}

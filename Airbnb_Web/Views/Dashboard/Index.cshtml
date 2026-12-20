@@ -1,0 +1,108 @@
+@* ============================================================================
+   Dashboard/Index.cshtml：模型效能儀表板：模型比較、Validation / Test、混淆矩陣、校準、閾值曲線、ROC / PR 靜態圖
+   依據：08 文件 7.7 儀表板、7.11 模型效能儀表板（Test 重用須清楚標示）
+   ============================================================================ *@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "模型效能"; // 頁面標題
+    var d = Model.Data; // 報表資料
+    var sel = Model.SelectedExperiment; // 選定候選
+    var val = d.ValidationBest.FirstOrDefault(r => r.S("experiment_id") == sel); // 選定候選的 Validation（tuned_best）
+    var test = d.TestMetrics.FirstOrDefault(r => r.S("role") == "selected (frozen threshold)"); // 選定模型 Test
+    var calSelected = d.CalibrationMetrics.FirstOrDefault(r => r.S("experiment_id") == sel && r.B("selected")); // 選定校準方式
+    var calMethod = calSelected?.S("method") ?? "raw"; // 校準方式
+    string P(double v) => double.IsNaN(v) ? "—" : v.ToString("0.000", CultureInfo.InvariantCulture); // 數值格式
+    var bins = System.Text.Json.JsonSerializer.Serialize(d.CalibrationBins.Where(r => r.S("experiment_id") == sel).Select(r => new { method = r.S("method"), x = r.D("mean_p_low"), y = r.D("observed_low_rate"), n = r.D("n") }).Where(p => !double.IsNaN(p.x) && !double.IsNaN(p.y))); // 校準點
+    var sweep = System.Text.Json.JsonSerializer.Serialize(d.ThresholdSweep.Where(r => r.S("experiment_id") == sel).Select(r => new { t = r.D("threshold_low"), f1 = r.D("macro_f1"), rl = r.D("recall_low"), pl = r.D("precision_low") })); // 閾值曲線
+    var cmp = System.Text.Json.JsonSerializer.Serialize(d.ModelComparison.Select(r => new { id = r.S("experiment_id"), f1 = r.D("macro_f1"), ap = r.D("ap_low"), auc = r.D("roc_auc_low"), brier = r.D("brier_low") })); // 模型比較
+    var metricRows = new (string Label, string Key)[] { ("Macro F1", "macro_f1"), ("Balanced Acc.", "balanced_accuracy"), ("Accuracy", "accuracy"), ("低分 Recall", "recall_low"), ("低分 Precision", "precision_low"), ("ROC AUC", "roc_auc_low"), ("AP（低分）", "ap_low"), ("Brier", "brier_low"), ("Log loss", "log_loss") }; // 指標列
+}
+<h1 class="h3 mb-1">模型效能儀表板</h1> @* 標題 *@
+<p class="small text-muted">Step 6 報告 run_id @d.RunId｜產生 @d.CreatedAt｜整體狀態 <strong>@d.OverallStatus</strong>｜QC：@string.Join("、", d.QcCounts.Select(kv => $"{kv.Key} {kv.Value}"))</p> @* 版本 *@
+@if (d.TestReused) { <div class="alert alert-warning small">@d.TestReuseNote</div> } @* Test 重用標示 *@
+<form method="get" class="mb-3 small"> @* 候選切換 *@
+    <label class="form-label me-2" for="experiment">切換候選模型（校準與閾值圖）</label> @* 標籤 *@
+    <select class="form-select form-select-sm d-inline-block w-auto" id="experiment" name="experiment" onchange="this.form.submit()">@foreach (var x in Model.Experiments) { <option selected="@(x == sel)">@x</option> }</select> @* 下拉 *@
+</form>
+<h2 class="h5">模型比較（Validation）</h2> @* 標題 *@
+<div class="table-responsive"><table class="table table-sm small align-middle"> @* 比較表 *@
+    <thead><tr><th>名次</th><th>模型</th><th>演算法 / 權重</th><th>校準</th><th>閾值</th><th>Macro F1</th><th>Brier</th><th>AP</th><th>ROC AUC</th><th>低分 Recall</th><th>CV AP（mean±std）</th><th>選定</th></tr></thead> @* 標題列 *@
+    <tbody>
+        @foreach (var r in d.ModelComparison) // 逐一候選
+        {
+            <tr class="@(r.B("selected") ? "table-success" : "")"><td>@r.S("final_rank")</td><td>@r.S("experiment_id")</td><td>@r.S("model_name") / @r.S("weight_strategy")</td><td>@r.S("calibration")</td><td>@r.S("threshold_low")</td> @* 識別 *@
+                <td>@P(r.D("macro_f1"))</td><td>@P(r.D("brier_low"))</td><td>@P(r.D("ap_low"))</td><td>@P(r.D("roc_auc_low"))</td><td>@P(r.D("recall_low"))</td> @* 指標 *@
+                <td>@P(r.D("cv_ap_low_mean")) ± @P(r.D("cv_ap_low_std"))</td><td>@(r.B("selected") ? "✔ " + r.S("reason") : "")</td></tr> @* CV 與選定 *@
+        }
+        @foreach (var b in d.BaselineValidation) // 基準模型
+        {
+            <tr class="text-muted"><td>—</td><td>@b.S("experiment_id")</td><td>@b.S("model_name") / @b.S("strategy")</td><td>—</td><td>@b.S("threshold_low")</td><td>@P(b.D("macro_f1"))</td><td>@P(b.D("brier_low"))</td><td>@P(b.D("ap_low"))</td><td>@P(b.D("roc_auc_low"))</td><td>@P(b.D("recall_low"))</td><td>—</td><td>基準</td></tr> @* 基準列 *@
+        }
+    </tbody>
+</table></div>
+<canvas id="cmpChart" height="110" data-points="@cmp" role="img" aria-label="模型比較長條圖"></canvas> @* 比較圖 *@
+<div class="row g-3 mt-2">
+    <div class="col-lg-5"> @* Validation vs Test *@
+        <h2 class="h5">@sel：Validation 與 Test</h2> @* 標題 *@
+        <table class="table table-sm small"> @* 指標表 *@
+            <thead><tr><th>指標</th><th>Validation（@sel）</th><th>Test（選定 @(test?.S("experiment_id"))）</th></tr></thead> @* 標題列 *@
+            <tbody>
+                @foreach (var (label, key) in metricRows) // 逐一指標
+                {
+                    <tr><td>@label</td><td>@P(val?.D(key) ?? double.NaN)</td><td>@P(test?.D(key) ?? double.NaN)</td></tr> @* 指標列 *@
+                }
+            </tbody>
+        </table>
+        <p class="small text-muted">Test 只對選定模型評估一次（凍結閾值）；Predict 無真實標籤，不計算準確率。</p> @* 說明 *@
+    </div>
+    <div class="col-lg-3"> @* 混淆矩陣 *@
+        <h2 class="h5">混淆矩陣</h2> @* 標題 *@
+        @foreach (var (title, row) in new[] { ($"Validation（{sel}）", val), ("Test（選定）", test) }) // Validation 與 Test
+        {
+            if (row is null) { continue; } // 無資料略過
+            <div class="small fw-semibold">@title</div> @* 小標 *@
+            <table class="table table-bordered table-sm small text-center confusion"> @* 矩陣 *@
+                <thead><tr><th></th><th>預測低分</th><th>預測高分</th></tr></thead> @* 標題列 *@
+                <tbody>
+                    <tr><th>實際低分</th><td class="hit">@row.D("actual_low_pred_low").ToString("0")</td><td>@row.D("actual_low_pred_high").ToString("0")</td></tr> @* 實際低分 *@
+                    <tr><th>實際高分</th><td>@row.D("actual_high_pred_low").ToString("0")</td><td class="hit">@row.D("actual_high_pred_high").ToString("0")</td></tr> @* 實際高分 *@
+                </tbody>
+            </table>
+        }
+    </div>
+    <div class="col-lg-4"> @* Predict 摘要 *@
+        <h2 class="h5">Predict（無標籤）</h2> @* 標題 *@
+        <ul class="small"> @* 摘要 *@
+            <li>房源數：@d.PredictRows</li> @* 筆數 *@
+            <li>預測低分：@d.PredictLow（@((d.PredictRows == 0 ? 0 : d.PredictLow / (double)d.PredictRows).ToString("P1"))）</li> @* 低分 *@
+            <li>平均低分機率：@d.PredictMeanProbLow.ToString("P2")</li> @* 平均機率 *@
+            <li>房東曾出現在訓練資料：@d.HostSeenRows 筆（同房東資訊可能使結果偏樂觀）</li> @* 房東重疊 *@
+        </ul>
+    </div>
+</div>
+<div class="row g-3 mt-2">
+    <div class="col-lg-6"> @* 校準圖 *@
+        <h2 class="h5">校準曲線（@sel，選定 @calMethod）</h2> @* 標題 *@
+        <canvas id="calChart" height="260" data-points="@bins" role="img" aria-label="校準曲線"></canvas> @* 圖表 *@
+    </div>
+    <div class="col-lg-6"> @* 閾值曲線 *@
+        <h2 class="h5">閾值曲線（@sel，Validation）</h2> @* 標題 *@
+        <canvas id="sweepChart" height="260" data-points="@sweep" data-threshold="@(d.ModelComparison.FirstOrDefault(r => r.S("experiment_id") == sel)?.S("threshold_low"))" role="img" aria-label="閾值曲線"></canvas> @* 圖表 *@
+    </div>
+</div>
+@if (d.QcWarnings.Count > 0) // QC 警示
+{
+    <h2 class="h5 mt-4">Step 6 QC 警示</h2> @* 標題 *@
+    <ul class="small">@foreach (var w in d.QcWarnings) { <li><code>@w.S("check_id")</code> @w.S("experiment")：@w.S("message")（實際 @w.S("actual")，期望 @w.S("expected")）</li> }</ul> @* 警示清單 *@
+}
+<h2 class="h5 mt-4">Step 6 報告圖（ROC、PR、校準、機率分布、閾值、混淆矩陣、比較、Test）</h2> @* 標題 *@
+<div class="row g-3"> @* 靜態圖 *@
+    @foreach (var fig in d.Figures) // 逐一白名單圖
+    {
+        <div class="col-md-6 col-xl-4"><figure class="figure"><img class="figure-img img-fluid border" loading="lazy" src="@Url.Action("Figure", new { name = fig })" alt="@fig" /><figcaption class="figure-caption">@fig</figcaption></figure></div> @* 圖片 *@
+    }
+</div>
+@section Scripts { @* 圖表 JS *@
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin="anonymous"></script> @* Chart.js *@
+    <script src="~/js/charts.js" asp-append-version="true"></script> @* 圖表邏輯 *@
+}

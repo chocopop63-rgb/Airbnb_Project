@@ -1,0 +1,10 @@
+﻿feature,n,iqr_outliers,iqr_pct,iqr_applicable,z_outliers,z_pct,modified_z_outliers,mad_applicable,p99,max,action
+price,11908,779,6.5418206247900565,True,14,0.11756802149815251,718,True,965.510000000002,100000.0,No automatic removal; compare treatments in Step 5/6
+latitude,11908,80,0.6718172657037286,True,9,0.07557944239166947,2,True,40.876563,40.90884,No automatic removal; compare treatments in Step 5/6
+longitude,11908,941,7.902250587840108,True,205,1.7215317433658044,466,True,-73.7470112,-73.71365,No automatic removal; compare treatments in Step 5/6
+minimum_nights,11908,2079,17.458851192475645,False,60,0.5038629492777964,,False,90.0,1124.0,No automatic removal; compare treatments in Step 5/6
+calculated_host_listings_count,11908,1753,14.721195834732953,True,351,2.947598253275109,1984,True,236.0,589.0,No automatic removal; compare treatments in Step 5/6
+availability_365,11908,0,0.0,True,0,0.0,0,True,365.0,365.0,No automatic removal; compare treatments in Step 5/6
+bedrooms,10838,286,2.6388632589038568,True,286,2.6388632589038568,,False,4.0,14.0,No automatic removal; compare treatments in Step 5/6
+beds,11908,899,7.54954652334565,True,182,1.5283842794759825,,False,6.0,42.0,No automatic removal; compare treatments in Step 5/6
+baths,11901,2013,16.914544996218805,False,179,1.504075287790942,,False,3.0,15.5,No automatic removal; compare treatments in Step 5/6

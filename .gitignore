@@ -1,0 +1,28 @@
+# =============================================================================
+# .gitignore：不納入版本控制的檔案
+# =============================================================================
+
+# Python 虛擬環境（由 requirements.txt 重建，體積約 800 MB）
+env/
+.venv/
+# Python 位元組碼與測試快取
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Visual Studio 使用者設定與暫存
+.vs/
+*.user
+*.suo
+
+# .NET 建置輸出與測試結果
+bin/
+obj/
+TestResults/
+
+# 網站執行期資料（歷史、上傳、匯出；每個環境各自產生）
+Airbnb_Web/App_Data/
+
+# 課程文件與 Office 暫存鎖定檔（不屬於程式）
+Airbnb_DataCleaning/VibeCode_Info/
+~$*

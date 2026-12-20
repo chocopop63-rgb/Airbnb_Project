@@ -1,0 +1,6 @@
+﻿feature,percentile,interpolation,upper,reference_upper,train_max_before,capped_Train,capped_Validation,capped_Test,capped_Predict
+price,0.99,higher,966.0,966,100000.0,119,35,15,54
+minimum_nights,0.99,higher,90.0,90,1124.0,80,15,12,45
+calculated_host_listings_count,0.99,higher,236.0,236,589.0,109,0,6,380
+beds,0.99,higher,6.0,6,42.0,89,30,24,16
+baths,0.99,higher,3.0,3,15.5,85,25,17,27

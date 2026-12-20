@@ -1,0 +1,229 @@
+﻿feature,category,label_0,label_1,total
+neighbourhood_group,Brooklyn,424,4049,4473
+neighbourhood_group,Manhattan,810,3562,4372
+neighbourhood_group,Queens,330,2004,2334
+neighbourhood_group,Bronx,90,461,551
+neighbourhood_group,Staten Island,15,163,178
+neighbourhood,Bedford-Stuyvesant,107,792,899
+neighbourhood,Harlem,78,571,649
+neighbourhood,Williamsburg,42,494,536
+neighbourhood,Hell's Kitchen,116,356,472
+neighbourhood,Upper East Side,88,360,448
+neighbourhood,Bushwick,45,362,407
+neighbourhood,Midtown,104,301,405
+neighbourhood,Crown Heights,37,359,396
+neighbourhood,Upper West Side,64,280,344
+neighbourhood,Astoria,23,224,247
+neighbourhood,East Village,30,209,239
+neighbourhood,East Flatbush,27,200,227
+neighbourhood,East Harlem,35,184,219
+neighbourhood,Flushing,35,160,195
+neighbourhood,Chelsea,38,151,189
+neighbourhood,Washington Heights,29,151,180
+neighbourhood,Flatbush,18,148,166
+neighbourhood,East New York,16,149,165
+neighbourhood,Greenpoint,6,155,161
+neighbourhood,Long Island City,25,135,160
+neighbourhood,Lower East Side,33,121,154
+neighbourhood,Jamaica,27,123,150
+neighbourhood,West Village,14,111,125
+neighbourhood,East Elmhurst,10,115,125
+neighbourhood,Prospect-Lefferts Gardens,17,102,119
+neighbourhood,Canarsie,8,109,117
+neighbourhood,Financial District,25,88,113
+neighbourhood,Clinton Hill,6,105,111
+neighbourhood,Murray Hill,22,85,107
+neighbourhood,Sunset Park,8,97,105
+neighbourhood,Ridgewood,13,91,104
+neighbourhood,Fort Greene,8,96,104
+neighbourhood,Woodside,27,77,104
+neighbourhood,Kips Bay,18,83,101
+neighbourhood,Park Slope,4,92,96
+neighbourhood,Cypress Hills,14,80,94
+neighbourhood,Gramercy,22,64,86
+neighbourhood,Sunnyside,10,74,84
+neighbourhood,Chinatown,11,73,84
+neighbourhood,Ditmars Steinway,9,75,84
+neighbourhood,Jackson Heights,19,64,83
+neighbourhood,St. Albans,7,69,76
+neighbourhood,Elmhurst,10,63,73
+neighbourhood,SoHo,10,60,70
+neighbourhood,Theater District,23,45,68
+neighbourhood,Springfield Gardens,13,52,65
+neighbourhood,Brownsville,4,57,61
+neighbourhood,Richmond Hill,5,53,58
+neighbourhood,Carroll Gardens,1,54,55
+neighbourhood,Prospect Heights,2,50,52
+neighbourhood,Gowanus,3,48,51
+neighbourhood,Rosedale,2,45,47
+neighbourhood,South Slope,2,44,46
+neighbourhood,Forest Hills,11,34,45
+neighbourhood,Little Italy,13,32,45
+neighbourhood,Inwood,6,37,43
+neighbourhood,Bay Ridge,4,39,43
+neighbourhood,Maspeth,7,35,42
+neighbourhood,Greenwich Village,7,35,42
+neighbourhood,Sheepshead Bay,5,36,41
+neighbourhood,Nolita,1,39,40
+neighbourhood,Arverne,2,37,39
+neighbourhood,Kensington,9,30,39
+neighbourhood,Woodhaven,2,37,39
+neighbourhood,Wakefield,7,32,39
+neighbourhood,Rockaway Beach,2,37,39
+neighbourhood,Flatlands,5,34,39
+neighbourhood,South Ozone Park,3,35,38
+neighbourhood,Mott Haven,4,33,37
+neighbourhood,Queens Village,7,29,36
+neighbourhood,Corona,6,29,35
+neighbourhood,Williamsbridge,9,25,34
+neighbourhood,Kingsbridge,9,24,33
+neighbourhood,Windsor Terrace,2,31,33
+neighbourhood,Laurelton,12,20,32
+neighbourhood,Morningside Heights,5,26,31
+neighbourhood,Midwood,2,29,31
+neighbourhood,Tribeca,2,28,30
+neighbourhood,Ozone Park,6,23,29
+neighbourhood,Borough Park,8,20,28
+neighbourhood,Boerum Hill,0,27,27
+neighbourhood,Glendale,3,22,25
+neighbourhood,Fordham,6,18,24
+neighbourhood,Rego Park,4,20,24
+neighbourhood,Flatiron District,9,15,24
+neighbourhood,Brooklyn Heights,2,22,24
+neighbourhood,College Point,1,22,23
+neighbourhood,Briarwood,3,20,23
+neighbourhood,Jamaica Estates,1,21,22
+neighbourhood,St. George,1,21,22
+neighbourhood,Brighton Beach,2,19,21
+neighbourhood,Longwood,5,16,21
+neighbourhood,Concourse,2,19,21
+neighbourhood,Tompkinsville,2,18,20
+neighbourhood,Cambria Heights,0,20,20
+neighbourhood,Far Rockaway,5,15,20
+neighbourhood,Bensonhurst,5,15,20
+neighbourhood,Norwood,6,14,20
+neighbourhood,Gravesend,0,19,19
+neighbourhood,Allerton,2,17,19
+neighbourhood,Fresh Meadows,4,15,19
+neighbourhood,Bayside,2,16,18
+neighbourhood,Battery Park City,3,15,18
+neighbourhood,Fort Hamilton,0,17,17
+neighbourhood,Belmont,2,14,16
+neighbourhood,Pelham Gardens,0,16,16
+neighbourhood,Clason Point,1,15,16
+neighbourhood,Bath Beach,1,14,15
+neighbourhood,Concourse Village,1,14,15
+neighbourhood,Cobble Hill,0,15,15
+neighbourhood,Hunts Point,3,12,15
+neighbourhood,Roosevelt Island,1,14,15
+neighbourhood,Throgs Neck,1,13,14
+neighbourhood,Claremont Village,2,12,14
+neighbourhood,Red Hook,1,13,14
+neighbourhood,Mount Hope,1,13,14
+neighbourhood,Hollis,1,13,14
+neighbourhood,Middle Village,5,9,14
+neighbourhood,Baychester,2,12,14
+neighbourhood,Howard Beach,0,13,13
+neighbourhood,Melrose,1,12,13
+neighbourhood,Sea Gate,0,12,12
+neighbourhood,Mariners Harbor,2,10,12
+neighbourhood,Morris Park,1,10,11
+neighbourhood,Whitestone,1,10,11
+neighbourhood,Two Bridges,1,10,11
+neighbourhood,Schuylerville,0,10,10
+neighbourhood,Parkchester,3,7,10
+neighbourhood,Kew Gardens Hills,1,9,10
+neighbourhood,Downtown Brooklyn,0,10,10
+neighbourhood,DUMBO,0,10,10
+neighbourhood,Clifton,2,8,10
+neighbourhood,Edenwald,0,10,10
+neighbourhood,Coney Island,0,10,10
+neighbourhood,Morris Heights,4,5,9
+neighbourhood,West Brighton,1,8,9
+neighbourhood,Bayswater,1,8,9
+neighbourhood,Kew Gardens,1,8,9
+neighbourhood,Shore Acres,1,7,8
+neighbourhood,Port Morris,0,8,8
+neighbourhood,Stapleton,1,7,8
+neighbourhood,Unionport,3,5,8
+neighbourhood,Bergen Beach,0,8,8
+neighbourhood,Dyker Heights,1,7,8
+neighbourhood,Soundview,2,5,7
+neighbourhood,Van Nest,3,4,7
+neighbourhood,Bellerose,1,6,7
+neighbourhood,Fieldston,0,7,7
+neighbourhood,Edgemere,0,7,7
+neighbourhood,Arrochar,0,7,7
+neighbourhood,Grant City,0,7,7
+neighbourhood,Vinegar Hill,2,5,7
+neighbourhood,New Brighton,0,6,6
+neighbourhood,Bronxdale,0,6,6
+neighbourhood,Stuyvesant Town,1,5,6
+neighbourhood,Pelham Bay,0,6,6
+neighbourhood,Highbridge,0,6,6
+neighbourhood,Civic Center,0,5,5
+neighbourhood,East Morrisania,2,3,5
+neighbourhood,Concord,0,5,5
+neighbourhood,NoHo,1,4,5
+neighbourhood,Midland Beach,0,5,5
+neighbourhood,Manhattan Beach,0,5,5
+neighbourhood,Randall Manor,0,5,5
+neighbourhood,Westchester Square,0,5,5
+neighbourhood,Co-op City,2,3,5
+neighbourhood,Woodlawn,1,4,5
+neighbourhood,Tremont,1,3,4
+neighbourhood,Prince's Bay,0,4,4
+neighbourhood,Port Richmond,2,2,4
+neighbourhood,Morrisania,0,4,4
+neighbourhood,Jamaica Hills,0,4,4
+neighbourhood,Marble Hill,0,4,4
+neighbourhood,Mount Eden,2,2,4
+neighbourhood,Columbia St,0,4,4
+neighbourhood,Belle Harbor,0,4,4
+neighbourhood,City Island,0,4,4
+neighbourhood,Douglaston,1,2,3
+neighbourhood,Castleton Corners,0,3,3
+neighbourhood,Eastchester,0,3,3
+neighbourhood,Arden Heights,0,3,3
+neighbourhood,Great Kills,0,3,3
+neighbourhood,Holliswood,2,1,3
+neighbourhood,Grymes Hill,0,3,3
+neighbourhood,New Dorp Beach,0,3,3
+neighbourhood,Olinville,0,3,3
+neighbourhood,Castle Hill,0,2,2
+neighbourhood,Bull's Head,0,2,2
+neighbourhood,Emerson Hill,0,2,2
+neighbourhood,Bay Terrace,0,2,2
+neighbourhood,Westerleigh,0,2,2
+neighbourhood,Graniteville,0,2,2
+neighbourhood,Eltingville,0,2,2
+neighbourhood,Gerritsen Beach,0,2,2
+neighbourhood,Mill Basin,0,2,2
+neighbourhood,North Riverdale,0,2,2
+neighbourhood,Huguenot,0,2,2
+neighbourhood,New Springville,0,2,2
+neighbourhood,University Heights,1,1,2
+neighbourhood,Woodrow,0,2,2
+neighbourhood,Tottenville,1,1,2
+neighbourhood,Spuyten Duyvil,1,1,2
+neighbourhood,Rosebank,0,2,2
+neighbourhood,Richmondtown,1,1,2
+neighbourhood,Silver Lake,1,1,2
+neighbourhood,South Beach,0,2,2
+neighbourhood,Dongan Hills,0,1,1
+neighbourhood,Navy Yard,0,1,1
+neighbourhood,Howland Hook,0,1,1
+neighbourhood,Neponsit,0,1,1
+neighbourhood,Rossville,0,1,1
+neighbourhood,Todt Hill,0,1,1
+neighbourhood,West Farms,0,1,1
+neighbourhood,Willowbrook,0,1,1
+room_type,Entire home/apt,814,5797,6611
+room_type,Private room,794,4278,5072
+room_type,Shared room,30,114,144
+room_type,Hotel room,31,50,81
+license,No License,1352,8797,10149
+license,Exempt,294,761,1055
+license,License,23,681,704
+is_Studio,0,1476,9362,10838
+is_Studio,1,193,877,1070

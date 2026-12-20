@@ -1,0 +1,104 @@
+@* ============================================================================
+   _ListingFields.cshtml：14 欄房源輸入欄位（ViewData["Prefix"] 指定欄位前綴，例如 Listing / Baseline）
+   依據：08 文件 7.6 MVC 表單欄位規則（行政區 → 社區連動、Studio 時臥室留空）
+   ============================================================================ *@
+@model ListingFormModel
+@{
+    var prefix = ViewData["Prefix"] as string ?? "Listing"; // 欄位前綴
+    var options = ViewData["Options"] as ListingOptionsDto ?? new ListingOptionsDto(); // 下拉選項
+    var hoods = System.Text.Json.JsonSerializer.Serialize(options.NeighbourhoodByGroup); // 社區對照 JSON（供連動）
+    string N(string p) => $"{prefix}.{p}"; // 組合欄位名稱
+    string I(string p) => $"{prefix}_{p}"; // 組合欄位 id
+    string V(double? v) => v?.ToString(CultureInfo.InvariantCulture) ?? ""; // 數值轉字串（固定小數點）
+}
+<div class="row g-3 listing-fields" data-hoods="@hoods"> @* 欄位群組（社區對照放在 data 屬性） *@
+    <div class="col-md-3">
+        <label class="form-label" for="@I("NeighbourhoodGroup")">行政區</label> @* 標籤 *@
+        <select class="form-select js-group" id="@I("NeighbourhoodGroup")" name="@N("NeighbourhoodGroup")"> @* 行政區下拉 *@
+            @foreach (var g in options.NeighbourhoodGroup) // 逐一行政區
+            {
+                <option value="@g" selected="@(g == Model.NeighbourhoodGroup)">@g</option> @* 選項 *@
+            }
+        </select>
+        <span class="text-danger small" data-valmsg-for="@N("NeighbourhoodGroup")">@Html.ValidationMessage(N("NeighbourhoodGroup"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="@I("Neighbourhood")">社區</label> @* 標籤 *@
+        <select class="form-select js-hood" id="@I("Neighbourhood")" name="@N("Neighbourhood")" data-selected="@Model.Neighbourhood"> @* 社區下拉（由 JS 依行政區填入） *@
+            <option value="@Model.Neighbourhood" selected>@Model.Neighbourhood</option> @* 目前值（JS 載入前的預設） *@
+        </select>
+        <span class="text-danger small">@Html.ValidationMessage(N("Neighbourhood"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="@I("Latitude")">緯度</label> @* 標籤 *@
+        <input class="form-control" type="number" step="any" id="@I("Latitude")" name="@N("Latitude")" value="@V(Model.Latitude)" required /> @* 緯度 *@
+        <span class="text-danger small">@Html.ValidationMessage(N("Latitude"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="@I("Longitude")">經度</label> @* 標籤 *@
+        <input class="form-control" type="number" step="any" id="@I("Longitude")" name="@N("Longitude")" value="@V(Model.Longitude)" required /> @* 經度 *@
+        <span class="text-danger small">@Html.ValidationMessage(N("Longitude"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="@I("RoomType")">房型</label> @* 標籤 *@
+        <select class="form-select" id="@I("RoomType")" name="@N("RoomType")"> @* 房型下拉 *@
+            @foreach (var r in options.RoomType) // 逐一房型
+            {
+                <option value="@r" selected="@(r == Model.RoomType)">@r</option> @* 選項 *@
+            }
+        </select>
+        <span class="text-danger small">@Html.ValidationMessage(N("RoomType"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="@I("Price")">每晚價格（USD）</label> @* 標籤 *@
+        <input class="form-control" type="number" step="any" min="0" id="@I("Price")" name="@N("Price")" value="@V(Model.Price)" required /> @* 價格 *@
+        <span class="text-danger small">@Html.ValidationMessage(N("Price"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="@I("MinimumNights")">最低入住晚數</label> @* 標籤 *@
+        <input class="form-control" type="number" min="1" step="1" id="@I("MinimumNights")" name="@N("MinimumNights")" value="@Model.MinimumNights" required /> @* 晚數 *@
+        <span class="text-danger small">@Html.ValidationMessage(N("MinimumNights"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="@I("Availability365")">可出租天數（0–365）</label> @* 標籤 *@
+        <input class="form-control" type="number" min="0" max="365" step="1" id="@I("Availability365")" name="@N("Availability365")" value="@Model.Availability365" required /> @* 可訂天數 *@
+        <span class="text-danger small">@Html.ValidationMessage(N("Availability365"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="@I("IsStudio")">Studio</label> @* 標籤 *@
+        <select class="form-select js-studio" id="@I("IsStudio")" name="@N("IsStudio")"> @* Studio *@
+            <option value="0" selected="@(Model.IsStudio == 0)">否</option> @* 否 *@
+            <option value="1" selected="@(Model.IsStudio == 1)">是</option> @* 是 *@
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="@I("Bedrooms")">臥室數</label> @* 標籤 *@
+        <input class="form-control js-bedrooms" type="number" min="0" step="1" id="@I("Bedrooms")" name="@N("Bedrooms")" value="@Model.Bedrooms" /> @* 臥室（Studio 時停用） *@
+        <span class="text-danger small">@Html.ValidationMessage(N("Bedrooms"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="@I("Beds")">床數</label> @* 標籤 *@
+        <input class="form-control" type="number" min="0" step="1" id="@I("Beds")" name="@N("Beds")" value="@Model.Beds" /> @* 床 *@
+        <span class="text-danger small">@Html.ValidationMessage(N("Beds"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="@I("Baths")">浴室數</label> @* 標籤 *@
+        <input class="form-control" type="number" min="0" step="0.5" id="@I("Baths")" name="@N("Baths")" value="@V(Model.Baths)" /> @* 浴室 *@
+        <span class="text-danger small">@Html.ValidationMessage(N("Baths"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="@I("CalculatedHostListingsCount")">房東房源數</label> @* 標籤 *@
+        <input class="form-control" type="number" min="1" step="1" id="@I("CalculatedHostListingsCount")" name="@N("CalculatedHostListingsCount")" value="@Model.CalculatedHostListingsCount" required /> @* 房東房源數 *@
+        <span class="text-danger small">@Html.ValidationMessage(N("CalculatedHostListingsCount"))</span> @* 錯誤 *@
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="@I("License")">營業許可</label> @* 標籤 *@
+        <select class="form-select" id="@I("License")" name="@N("License")"> @* 許可下拉 *@
+            @foreach (var l in options.License) // 逐一許可類別
+            {
+                <option value="@l" selected="@(l == Model.License)">@l</option> @* 選項 *@
+            }
+        </select>
+        <span class="text-danger small">@Html.ValidationMessage(N("License"))</span> @* 錯誤 *@
+    </div>
+</div>

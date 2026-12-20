@@ -1,0 +1,35 @@
+﻿qc_id,stage,check,actual,passed,result,error,batch_id
+QC01,標籤建立,rating_label 存在且型態為 Int64,Int64,True,PASS,,20261220_211204
+QC02,標籤建立,"完整標籤資料 shape = (20758, 19) 且欄位符合 19 欄契約","(20758, 19)",True,PASS,,20261220_211204
+QC03,標籤建立,19 欄型態符合契約（id、host_id 為 int64，rating_label 為 Int64）,全部符合,True,PASS,,20261220_211204
+QC04,標籤建立,"rating_status ∈ ['Rated', 'New', 'No rating']","{'Rated': 17006, 'No rating': 3593, 'New': 159}",True,PASS,,20261220_211204
+QC05,標籤建立,rating 有值 ⇔ rating_label 有值 ⇔ rating_status ∈ labeled_status,有標籤 17006 筆,True,PASS,,20261220_211204
+QC06,標籤建立,"rating_label ∈ {0, 1} 且符合門檻（≤4.49 為 0；>4.49 為 1）","{np.int64(1): 14626, <NA>: 3752, np.int64(0): 2380}",True,PASS,,20261220_211204
+QC07,標籤建立,建立標籤未修改清洗後 18 欄資料,與清洗結果逐欄比對,True,PASS,,20261220_211204
+QC08,資料分離,有標籤 17006、無標籤 3752，合計 20758,有標籤 17006、無標籤 3752,True,PASS,,20261220_211204
+QC09,資料分離,有標籤 / 無標籤 id 不重疊且聯集 = 全部 id,重疊 0 筆,True,PASS,,20261220_211204
+QC10,資料分離,Labeled 標籤無缺失；Unlabeled 的 rating 與 rating_label 全為缺失,Labeled 缺失 0、Unlabeled 有值 0,True,PASS,,20261220_211204
+QC11,特徵定義,feature_columns = 9 數值 + 4 類別 + 1 二元，共 14 欄且無重複,14 欄,True,PASS,,20261220_211204
+QC12,特徵定義,X 與 X_predict 欄位、順序及型態一致,比對 dtypes,True,PASS,,20261220_211204
+QC13,特徵定義,X、y、groups 長度與索引一致,X 17006、y 17006、groups 17006,True,PASS,,20261220_211204
+QC14,特徵定義,groups = labeled.host_id；y = labeled.rating_label（int64）,y dtype int64,True,PASS,,20261220_211204
+QC15,特徵定義,y 同時包含 0 與 1 兩類,"{1: 14626, 0: 2380}",True,PASS,,20261220_211204
+QC29,筆數完整,Train + Validation + Test = 有標籤筆數；Predict = 無標籤筆數；四組合計 = 全部,"{'Train': 11908, 'Validation': 2549, 'Test': 2549, 'Predict': 3752}",True,PASS,,20261220_211204
+QC30,索引一致,各組 data、X、y、groups 索引完全一致,逐組比對索引,True,PASS,,20261220_211204
+QC31,房源無重疊,Train / Validation / Test 房源 id 兩兩無交集,兩兩交集 = 0,True,PASS,,20261220_211204
+QC32,完整涵蓋,三組 id 聯集 = 原始有標籤 id,聯集 17006 筆,True,PASS,,20261220_211204
+QC33,完整涵蓋,fold_id ∈ 0～19，每筆一個 fold，且 20 折皆非空,20 折,True,PASS,,20261220_211204
+QC34,群組隔離,Train、Validation、Test 的 host_id 兩兩交集皆為空,"{'Train∩Validation': 0, 'Train∩Test': 0, 'Validation∩Test': 0}",True,PASS,,20261220_211204
+QC35,群組隔離,三組房東數合計 = 有標籤房東總數，且聯集完整,"{'Train': 7614, 'Validation': 1622, 'Test': 1619, 'labeled_hosts': 10855}",True,PASS,,20261220_211204
+QC36,比例偏差,房源比例最大絕對偏差 ≤ 2.0 百分點,0.0223 pp,True,PASS,,20261220_211204
+QC37,比例偏差,標籤比例最大絕對偏差 ≤ 0.5 百分點,0.068030 pp,True,PASS,,20261220_211204
+QC38,標籤完整,Train / Validation / Test 標籤無缺失且各組皆有 0 與 1,"{'Train': {0: 1669, 1: 10239}, 'Validation': {0: 355, 1: 2194}, 'Test': {0: 356, 1: 2193}}",True,PASS,,20261220_211204
+QC39,特徵一致,四組 X 皆為相同的 14 個特徵與欄位順序,14 欄,True,PASS,,20261220_211204
+QC40,特徵一致,四組 X 型態一致；四組完整資料欄位符合 20 欄契約,比對 dtypes 與欄位,True,PASS,,20261220_211204
+QC41,Predict,Predict id 不與有標籤集合重疊、id 唯一，rating 與 rating_label 仍為缺失,Predict 3752 筆、房東 2310 位,True,PASS,,20261220_211204
+QC42,目標洩漏,"排除欄位 ['id', 'host_id', 'rating', 'rating_status', 'rating_label'] 未進入任何 X",交集 = 0,True,PASS,,20261220_211204
+QC43,目標洩漏,各組 rating_label 與 rating 門檻規則一致,逐組重算,True,PASS,,20261220_211204
+QC44,配對正確,X、y、groups 以 id 對回來源資料逐筆一致,以 id 對回來源逐筆一致,True,PASS,,20261220_211204
+QC45,重現性,每位房東只屬於單一 Fold,最多 1 個 fold,True,PASS,,20261220_211204
+QC46,重現性,相同資料與設定重跑，fold_assignment 完全相同,重跑比對,True,PASS,,20261220_211204
+QC47,重現性,相同資料、順序、設定重跑整條 Pipeline，指紋與四組資料完全相同,指紋 c758808e6d13…,True,PASS,,20261220_211204

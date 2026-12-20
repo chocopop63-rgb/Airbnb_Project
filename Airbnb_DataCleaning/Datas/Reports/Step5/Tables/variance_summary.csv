@@ -1,0 +1,126 @@
+﻿feature,kind,variance,zero_variance,positive_rate,rare_binary,excluded,variance_removed,selected
+latitude,numeric,0.0037155821880138053,False,,False,False,False,True
+longitude,numeric,0.003877947736176699,False,,False,False,False,True
+log_price,numeric,0.4465812111124563,False,,False,False,False,True
+log_baths,numeric,0.025368169708179233,False,,False,False,False,True
+minimum_nights,numeric,149.74377062687185,False,,False,False,False,True
+log_calculated_host_listings_count,numeric,1.1580852426968582,False,,False,False,False,True
+availability_365,numeric,17972.97801194078,False,,False,False,False,True
+bedrooms,numeric,0.7715128210017704,False,,False,False,False,True
+log_beds,numeric,0.1088554584382654,False,,False,False,False,True
+log_price_per_bed,numeric,0.3703068896403746,False,,False,False,False,True
+log_price_per_effective_bedroom,numeric,0.34728292595445254,False,,False,False,False,True
+availability_ratio,numeric,0.1349069469839803,False,,False,True,False,False
+neighbourhood_group_Bronx,binary,0.04413037040555806,False,0.046271414175344305,False,False,False,True
+neighbourhood_group_Brooklyn,binary,0.23453206048747485,False,0.3756298286865972,False,False,False,True
+neighbourhood_group_Manhattan,binary,0.2323503821538976,False,0.36714813570708765,False,False,False,True
+neighbourhood_group_Queens,binary,0.1575856338523688,False,0.1960026872690628,False,False,False,True
+neighbourhood_group_Staten Island,binary,0.014724493426199222,False,0.01494793416190796,False,False,False,True
+neighbourhood_Arverne,binary,0.0032643828302282556,False,0.0032751091703056767,True,False,False,True
+neighbourhood_Astoria,binary,0.02031211265994165,False,0.02074235807860262,False,False,False,True
+neighbourhood_Bay Ridge,binary,0.003597978353582821,False,0.003611017803157541,True,False,False,True
+neighbourhood_Bedford-Stuyvesant,binary,0.06979589996264046,False,0.0754954652334565,False,False,False,True
+neighbourhood_Bensonhurst,binary,0.0016767222990187115,False,0.0016795431642593216,True,False,False,True
+neighbourhood_Boerum Hill,binary,0.002262242244849071,False,0.002267383271750084,True,False,False,True
+neighbourhood_Borough Park,binary,0.0023458315340914534,False,0.0023513604299630502,True,False,False,True
+neighbourhood_Briarwood,binary,0.0019277440446175125,False,0.0019314746388982198,True,False,False,True
+neighbourhood_Brighton Beach,binary,0.0017604103185445141,False,0.0017635203224722876,True,False,False,True
+neighbourhood_Brooklyn Heights,binary,0.0020113897511647074,False,0.002015451797111186,True,False,False,True
+neighbourhood_Brownsville,binary,0.005096365552090155,False,0.0051226066509909305,True,False,False,True
+neighbourhood_Bushwick,binary,0.03301051962707259,False,0.034178703392677194,False,False,False,True
+neighbourhood_Cambria Heights,binary,0.0016767222990187115,False,0.0016795431642593216,True,False,False,True
+neighbourhood_Canarsie,binary,0.009728790450220248,False,0.009825327510917031,True,False,False,True
+neighbourhood_Carroll Gardens,binary,0.0045974109083310195,False,0.0046187437017131345,True,False,False,True
+neighbourhood_Chelsea,binary,0.015619772584100997,False,0.01587168290225059,False,False,False,True
+neighbourhood_Chinatown,binary,0.0070043212270447875,False,0.00705408128988915,True,False,False,True
+neighbourhood_Clinton Hill,binary,0.00923457486006534,False,0.009321464561639235,True,False,False,True
+neighbourhood_College Point,binary,0.0019277440446175127,False,0.0019314746388982198,True,False,False,True
+neighbourhood_Concourse,binary,0.0017604103185445141,False,0.0017635203224722876,True,False,False,True
+neighbourhood_Corona,binary,0.002930561637654445,False,0.0029392005374538127,True,False,False,True
+neighbourhood_Crown Heights,binary,0.03214906264340574,False,0.033254954652334565,False,False,False,True
+neighbourhood_Cypress Hills,binary,0.007831539958853731,False,0.007893852872018811,True,False,False,True
+neighbourhood_Ditmars Steinway,binary,0.0070043212270447875,False,0.00705408128988915,True,False,False,True
+neighbourhood_East Elmhurst,binary,0.010386954728159422,False,0.010497144776620759,False,False,False,True
+neighbourhood_East Flatbush,binary,0.018699424001884794,False,0.0190628149143433,False,False,False,True
+neighbourhood_East Harlem,binary,0.018052768854127304,False,0.01839099764863957,False,False,False,True
+neighbourhood_East New York,binary,0.013664235964700365,False,0.013856231105139402,False,False,False,True
+neighbourhood_East Village,binary,0.019667714204376647,False,0.020070540812898892,False,False,False,True
+neighbourhood_Elmhurst,binary,0.006092751572378492,False,0.006130332549546523,True,False,False,True
+neighbourhood_Far Rockaway,binary,0.0016767222990187115,False,0.0016795431642593216,True,False,False,True
+neighbourhood_Financial District,binary,0.009399369807421785,False,0.009489418878065167,True,False,False,True
+neighbourhood_Flatbush,binary,0.013745878856926727,False,0.013940208263352368,False,False,False,True
+neighbourhood_Flatiron District,binary,0.0020113897511647074,False,0.002015451797111186,True,False,False,True
+neighbourhood_Flatlands,binary,0.0032643828302282556,False,0.0032751091703056767,True,False,False,True
+neighbourhood_Flushing,binary,0.01610738734959288,False,0.016375545851528384,False,False,False,True
+neighbourhood_Fordham,binary,0.0020113897511647074,False,0.002015451797111186,True,False,False,True
+neighbourhood_Forest Hills,binary,0.003764691489302885,False,0.003778972119583473,True,False,False,True
+neighbourhood_Fort Greene,binary,0.00865734825804237,False,0.008733624454148471,True,False,False,True
+neighbourhood_Glendale,binary,0.0020950213533856986,False,0.002099428955324152,True,False,False,True
+neighbourhood_Gowanus,binary,0.004264492392634201,False,0.00428283506886127,True,False,False,True
+neighbourhood_Gramercy,binary,0.007169877808016199,False,0.007222035606315082,True,False,False,True
+neighbourhood_Greenpoint,binary,0.013337523352532894,False,0.013520322472287538,False,False,False,True
+neighbourhood_Greenwich Village,binary,0.0035146006292334836,False,0.003527040644944575,True,False,False,True
+neighbourhood_Harlem,binary,0.05153079752968934,False,0.05450117568021498,False,False,False,True
+neighbourhood_Hell's Kitchen,binary,0.038066109572109715,False,0.03963721867651999,False,False,False,True
+neighbourhood_Inwood,binary,0.003597978353582821,False,0.003611017803157541,True,False,False,True
+neighbourhood_Jackson Heights,binary,0.006921521780069776,False,0.006970104131676184,True,False,False,True
+neighbourhood_Jamaica,binary,0.012437900062160586,False,0.01259657373194491,False,False,False,True
+neighbourhood_Jamaica Estates,binary,0.001844084233744115,False,0.0018474974806852536,True,False,False,True
+neighbourhood_Kensington,binary,0.0032643828302282556,False,0.0032751091703056767,True,False,False,True
+neighbourhood_Kingsbridge,binary,0.0027635664154103197,False,0.0027712462210278802,True,False,False,True
+neighbourhood_Kips Bay,binary,0.008409753863710907,False,0.008481692979509573,True,False,False,True
+neighbourhood_Laurelton,binary,0.002680047647798952,False,0.0026872690628149142,True,False,False,True
+neighbourhood_Little Italy,binary,0.0037646914893028857,False,0.003778972119583473,True,False,False,True
+neighbourhood_Long Island City,binary,0.013255809938675521,False,0.013436345314074572,False,False,False,True
+neighbourhood_Longwood,binary,0.0017604103185445141,False,0.0017635203224722876,True,False,False,True
+neighbourhood_Lower East Side,binary,0.012765233264680993,False,0.012932482364796775,False,False,False,True
+neighbourhood_Maspeth,binary,0.003514600629233485,False,0.003527040644944575,True,False,False,True
+neighbourhood_Midtown,binary,0.03285401802352353,False,0.03401074907625126,False,False,False,True
+neighbourhood_Midwood,binary,0.0025965147758613815,False,0.0026032919046019482,True,False,False,True
+neighbourhood_Morningside Heights,binary,0.0025965147758613815,False,0.0026032919046019482,True,False,False,True
+neighbourhood_Mott Haven,binary,0.003097500442593756,False,0.0031071548538797447,True,False,False,True
+neighbourhood_Murray Hill,binary,0.008904815713438003,False,0.00898555592878737,True,False,False,True
+neighbourhood_Nolita,binary,0.003347802867556203,False,0.003359086328518643,True,False,False,True
+neighbourhood_Norwood,binary,0.0016767222990187115,False,0.0016795431642593216,True,False,False,True
+neighbourhood_Ozone Park,binary,0.0024294067190076324,False,0.0024353375881760162,True,False,False,True
+neighbourhood_Park Slope,binary,0.007996814453301087,False,0.008061807188444743,True,False,False,True
+neighbourhood_Prospect Heights,binary,0.00434774317804771,False,0.004366812227074236,True,False,False,True
+neighbourhood_Prospect-Lefferts Gardens,binary,0.009893416145662264,False,0.009993281827342963,True,False,False,True
+neighbourhood_Queens Village,binary,0.0030140380922872015,False,0.0030231776956667787,True,False,False,True
+neighbourhood_Rego Park,binary,0.0020113897511647074,False,0.002015451797111186,True,False,False,True
+neighbourhood_Richmond Hill,binary,0.004846951699678502,False,0.0048706751763520325,True,False,False,True
+neighbourhood_Ridgewood,binary,0.00865734825804237,False,0.008733624454148471,True,False,False,True
+neighbourhood_Rockaway Beach,binary,0.0032643828302282556,False,0.0032751091703056767,True,False,False,True
+neighbourhood_Rosedale,binary,0.003931348207718135,False,0.003946926436009406,True,False,False,True
+neighbourhood_Sheepshead Bay,binary,0.0034312088005579453,False,0.003443063486731609,True,False,False,True
+neighbourhood_SoHo,binary,0.00584384547571015,False,0.005878401074907625,True,False,False,True
+neighbourhood_South Ozone Park,binary,0.003180948688574109,False,0.0031911320120927107,True,False,False,True
+neighbourhood_South Slope,binary,0.003848026900673613,False,0.0038629492777964396,True,False,False,True
+neighbourhood_Springfield Gardens,binary,0.005428719894738851,False,0.0054585152838427945,True,False,False,True
+neighbourhood_St. Albans,binary,0.0063415307301110104,False,0.006382264024185421,True,False,False,True
+neighbourhood_St. George,binary,0.0018440842337441145,False,0.0018474974806852536,True,False,False,True
+neighbourhood_Sunnyside,binary,0.0070043212270447875,False,0.00705408128988915,True,False,False,True
+neighbourhood_Sunset Park,binary,0.008739851514167117,False,0.008817601612361437,True,False,False,True
+neighbourhood_Theater District,binary,0.005677837556300238,False,0.005710446758481693,True,False,False,True
+neighbourhood_Tompkinsville,binary,0.0016767222990187118,False,0.0016795431642593216,True,False,False,True
+neighbourhood_Tribeca,binary,0.0025129677995976087,False,0.0025193147463889822,True,False,False,True
+neighbourhood_Upper East Side,binary,0.036206369536280224,False,0.037621766879408804,False,False,False,True
+neighbourhood_Upper West Side,binary,0.028053617652478206,False,0.02888814242526033,False,False,False,True
+neighbourhood_Wakefield,binary,0.003264382830228255,False,0.0032751091703056767,True,False,False,True
+neighbourhood_Washington Heights,binary,0.014887398393844465,False,0.015115888478333893,False,False,False,True
+neighbourhood_West Village,binary,0.010386954728159424,False,0.010497144776620759,False,False,False,True
+neighbourhood_Williamsbridge,binary,0.002847071078695484,False,0.0028552233792408467,True,False,False,True
+neighbourhood_Williamsburg,binary,0.04298569855173394,False,0.04501175680214981,False,False,False,True
+neighbourhood_Windsor Terrace,binary,0.002763566415410319,False,0.0027712462210278802,True,False,False,True
+neighbourhood_Woodhaven,binary,0.0032643828302282556,False,0.0032751091703056767,True,False,False,True
+neighbourhood_Woodside,binary,0.00865734825804237,False,0.008733624454148471,True,False,False,True
+neighbourhood_infrequent_sklearn,binary,0.06477052853649337,False,0.06961706415854887,False,False,False,True
+room_type_Entire home/apt,binary,0.24695594084938963,False,0.5551729929459187,False,False,False,True
+room_type_Hotel room,binary,0.006755880573141144,False,0.006802149815250252,True,False,False,True
+room_type_Private room,binary,0.24451395307140888,False,0.4259321464561639,False,False,False,True
+room_type_Shared room,binary,0.011946477128593876,False,0.012092710782667115,False,False,False,True
+license_Exempt,binary,0.08074666807860374,False,0.08859590191467921,False,False,False,True
+license_License,binary,0.05562475451420245,False,0.059119919381928114,False,False,False,True
+license_No License,binary,0.12589585743527612,False,0.8522841787033927,False,False,False,True
+is_Studio,binary,0.08178153775293713,False,0.0898555592878737,False,False,False,True
+is_multi_listing_host,binary,0.24810773538794625,False,0.5435001679543164,False,False,False,True

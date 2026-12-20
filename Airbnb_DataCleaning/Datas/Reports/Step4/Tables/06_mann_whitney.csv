@@ -1,0 +1,10 @@
+﻿feature,n_low,n_high,median_low,median_high,u_statistic_low,p_value,significant,rank_biserial,n_hosts,rows_per_host,dependency_note
+price,1669,10239,110.0,125.0,7585614.5,1.7950848845666997e-13,True,-0.11221687820467696,7614,1.5639611242448122,"Listings of the same host_id are not independent; p-values are optimistic, prioritise effect size"
+latitude,1669,10239,40.74377,40.71901413009839,9671549.5,4.935348762335873e-18,True,0.13191072492650346,7614,1.5639611242448122,"Listings of the same host_id are not independent; p-values are optimistic, prioritise effect size"
+longitude,1669,10239,-73.95027,-73.94748,8183040.0,0.00551721999591409,True,-0.04229712741452907,7614,1.5639611242448122,"Listings of the same host_id are not independent; p-values are optimistic, prioritise effect size"
+minimum_nights,1669,10239,30.0,30.0,8130672.5,1.5493573606613121e-06,True,-0.04842596280823608,7614,1.5639611242448122,"Listings of the same host_id are not independent; p-values are optimistic, prioritise effect size"
+calculated_host_listings_count,1669,10239,3.0,2.0,10913290.5,5.534487970437661e-82,True,0.2772380021617553,7614,1.5639611242448122,"Listings of the same host_id are not independent; p-values are optimistic, prioritise effect size"
+availability_365,1669,10239,269.0,202.0,9340198.0,9.197571156309571e-10,True,0.09313097028941208,7614,1.5639611242448122,"Listings of the same host_id are not independent; p-values are optimistic, prioritise effect size"
+bedrooms,1476,9362,1.0,1.0,6742706.5,0.06243662352914446,False,-0.02409114803602641,7217,1.5017320216156298,"Listings of the same host_id are not independent; p-values are optimistic, prioritise effect size"
+beds,1669,10239,1.0,1.0,8178114.0,0.0015196841168016258,True,-0.042873642297794556,7614,1.5639611242448122,"Listings of the same host_id are not independent; p-values are optimistic, prioritise effect size"
+baths,1668,10233,1.0,1.0,8564050.5,0.726164074389655,False,0.003483405008622764,7609,1.5640688658167958,"Listings of the same host_id are not independent; p-values are optimistic, prioritise effect size"

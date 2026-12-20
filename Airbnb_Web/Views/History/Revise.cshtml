@@ -1,0 +1,26 @@
+@* ============================================================================
+   History/Revise.cshtml：建立修訂版本：修改輸入後重新預測（新 prediction_id，不覆蓋舊紀錄）
+   依據：08 文件 7.9 編輯規則（working copy revision + 1）
+   ============================================================================ *@
+@model ReviseViewModel
+@{
+    ViewData["Title"] = "建立修訂版本"; // 頁面標題
+    ViewData["Prefix"] = "Listing"; // 欄位前綴
+    ViewData["Options"] = Model.Options; // 下拉選項
+}
+<h1 class="h3 mb-3">建立修訂版本</h1> @* 標題 *@
+<p class="small text-muted"> @* 說明 *@
+    @if (string.IsNullOrEmpty(Model.ListingKey)) { <text>此紀錄為新房源，送出後只會以新的 prediction_id 重新預測。</text> } @* 新房源 *@
+    else { <text>房源 <code>@Model.ListingKey</code> 目前 revision @Model.CurrentRevision；送出後工作副本更新為 revision @(Model.CurrentRevision + 1)，並以新的 prediction_id 重新預測，舊紀錄保留。</text> } @* 既有房源 *@
+</p>
+<form method="post" asp-action="Revise" class="js-once"> @* 表單 *@
+    <div asp-validation-summary="All" class="text-danger small"></div> @* 錯誤摘要 *@
+    <input type="hidden" asp-for="PredictionId" /> @* 來源歷史 *@
+    <input type="hidden" asp-for="ListingKey" /> @* 房源鍵 *@
+    <input type="hidden" asp-for="CurrentRevision" /> @* 目前版本 *@
+    <partial name="_ModelSelect" model="Model" /> @* 模型切換 *@
+    @await Html.PartialAsync("_ListingFields", Model.Listing, ViewData) @* 14 欄 *@
+    <button type="submit" class="btn btn-primary mt-3">儲存修訂並重新預測</button> @* 送出 *@
+    <a class="btn btn-link mt-3" asp-action="Details" asp-route-id="@Model.PredictionId">取消</a> @* 取消 *@
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> } @* 前端驗證 *@

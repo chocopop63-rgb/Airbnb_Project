@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Airbnb Step 7 網頁應用（ASP.NET Core MVC／.NET 10.0）；依 08_Airbnb_Step7_網頁應用Pipeline流程框架 7.3 -->
+
+  <PropertyGroup>
+    <!-- 目標框架：.NET 10.0 -->
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- 啟用可為 null 的參考型別分析 -->
+    <Nullable>enable</Nullable>
+    <!-- 啟用隱含 using -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 根命名空間 -->
+    <RootNamespace>Airbnb_Web</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- CsvHelper：CSV 讀寫（不使用資料庫）；固定 33.x（34 版命名空間重構，與 Configuration / TypeConversion API 不相容） -->
+    <PackageReference Include="CsvHelper" Version="33.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Tests 為獨立測試專案，不編譯進網站 -->
+    <Compile Remove="Tests\**" />
+    <!-- Tests 不作為網站內容 -->
+    <Content Remove="Tests\**" />
+    <!-- Tests 不列入其他項目 -->
+    <None Remove="Tests\**" />
+    <!-- Tests 不作為內嵌資源 -->
+    <EmbeddedResource Remove="Tests\**" />
+    <!-- App_Data 為執行期私有 CSV，不發布、不公開 -->
+    <Content Remove="App_Data\**" />
+    <!-- App_Data 不列入其他項目 -->
+    <None Remove="App_Data\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 允許測試專案存取 internal 成員 -->
+    <InternalsVisibleTo Include="Airbnb_Web.Tests" />
+  </ItemGroup>
+
+</Project>

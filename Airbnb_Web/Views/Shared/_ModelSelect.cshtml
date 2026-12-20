@@ -1,0 +1,20 @@
+@* ============================================================================
+   _ModelSelect.cshtml：模型切換下拉（模型 ID、演算法、校準、閾值、版本）與 API 提示
+   依據：08 文件 7.7 模型切換
+   ============================================================================ *@
+@model ModelChoiceViewModel
+@if (!string.IsNullOrEmpty(Model.ApiMessage)) // API 不可用
+{
+    <div class="alert alert-warning">推論服務目前無法使用：@Model.ApiMessage</div> @* 提示 *@
+}
+<div class="mb-3">
+    <label class="form-label fw-semibold" for="ExperimentId">模型</label> @* 標籤 *@
+    <select class="form-select" id="ExperimentId" name="ExperimentId"> @* 下拉 *@
+        @foreach (var m in Model.Models) // 逐一可用模型
+        {
+            <option value="@m.ExperimentId" selected="@(m.ExperimentId == Model.ExperimentId)">@m.Label</option> @* 選項 *@
+        }
+    </select>
+    <input type="hidden" name="RunId" value="@Model.RunId" /> @* 版本（API 會比對） *@
+    <div class="form-text">版本 run_id：@Model.RunId；切換模型只影響本次推論，不會改寫已存的歷史。</div> @* 說明 *@
+</div>

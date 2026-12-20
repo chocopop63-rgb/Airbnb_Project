@@ -1,0 +1,10 @@
+﻿feature,q1,q3,iqr,lower,upper,outliers,outlier_pct,iqr_zero,capped_by_p99
+latitude,40.683056187743794,40.76351,0.08045381225620218,40.562375469359495,40.8841907183843,80,0.6718,False,False
+longitude,-73.9793325,-73.91482,0.0645124999999922,-74.07610125,-73.81805125000002,941,7.9023,False,False
+price,81.0,198.0,117.0,-94.5,373.5,779,6.5418,False,True
+baths,1.0,1.0,0.0,1.0,1.0,0,0.0,True,True
+minimum_nights,30.0,30.0,0.0,30.0,30.0,0,0.0,True,True
+calculated_host_listings_count,1.0,4.0,3.0,-3.5,8.5,1753,14.7212,False,True
+availability_365,88.0,353.0,265.0,-309.5,750.5,0,0.0,False,False
+bedrooms,1.0,2.0,1.0,-0.5,3.5,286,2.4017,False,False
+beds,1.0,2.0,1.0,-0.5,3.5,899,7.5495,False,True

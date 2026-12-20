@@ -1,0 +1,13 @@
+﻿@* ============================================================================
+   Error.cshtml：統一錯誤頁（只顯示 Request ID，不顯示例外細節或伺服器路徑）
+   ============================================================================ *@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "發生錯誤"; // 頁面標題
+}
+<h1 class="text-danger">發生錯誤</h1> @* 標題 *@
+<p>處理您的請求時發生錯誤，請稍後再試。</p> @* 說明 *@
+@if (Model.ShowRequestId) // 有 Request ID 才顯示
+{
+    <p><strong>Request ID：</strong><code>@Model.RequestId</code></p> @* 追蹤 ID *@
+}

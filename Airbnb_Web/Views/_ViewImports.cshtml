@@ -1,0 +1,18 @@
+﻿@* ============================================================================
+   _ViewImports.cshtml：所有 View 共用的 using 與 Tag Helper
+   注意：指示詞同一行不可附加註解（@addTagHelper 會把整行當成組件名稱）
+   ============================================================================ *@
+@* 根命名空間 *@
+@using Airbnb_Web
+@* 資料模型 *@
+@using Airbnb_Web.Models
+@* DTO *@
+@using Airbnb_Web.Models.DTOs
+@* 服務資料型別 *@
+@using Airbnb_Web.Services
+@* 檢視模型 *@
+@using Airbnb_Web.ViewModels
+@* 數字格式 *@
+@using System.Globalization
+@* 啟用內建 Tag Helper（asp-action、asp-for、asp-validation-summary、antiforgery） *@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers

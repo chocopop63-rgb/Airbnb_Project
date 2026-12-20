@@ -1,0 +1,784 @@
+{
+  "variant": "B2",
+  "host_cap": false,
+  "scale": true,
+  "input_features": [
+    "latitude",
+    "longitude",
+    "price",
+    "baths",
+    "minimum_nights",
+    "calculated_host_listings_count",
+    "availability_365",
+    "bedrooms",
+    "beds",
+    "neighbourhood_group",
+    "neighbourhood",
+    "room_type",
+    "license",
+    "is_Studio"
+  ],
+  "n_features": 124,
+  "n_numeric": 11,
+  "n_binary": 113,
+  "columns": [
+    {
+      "position": 0,
+      "name": "latitude",
+      "dtype": "float64",
+      "kind": "numeric"
+    },
+    {
+      "position": 1,
+      "name": "longitude",
+      "dtype": "float64",
+      "kind": "numeric"
+    },
+    {
+      "position": 2,
+      "name": "log_price",
+      "dtype": "float64",
+      "kind": "numeric"
+    },
+    {
+      "position": 3,
+      "name": "log_baths",
+      "dtype": "float64",
+      "kind": "numeric"
+    },
+    {
+      "position": 4,
+      "name": "minimum_nights",
+      "dtype": "float64",
+      "kind": "numeric"
+    },
+    {
+      "position": 5,
+      "name": "log_calculated_host_listings_count",
+      "dtype": "float64",
+      "kind": "numeric"
+    },
+    {
+      "position": 6,
+      "name": "availability_365",
+      "dtype": "float64",
+      "kind": "numeric"
+    },
+    {
+      "position": 7,
+      "name": "bedrooms",
+      "dtype": "float64",
+      "kind": "numeric"
+    },
+    {
+      "position": 8,
+      "name": "log_beds",
+      "dtype": "float64",
+      "kind": "numeric"
+    },
+    {
+      "position": 9,
+      "name": "log_price_per_bed",
+      "dtype": "float64",
+      "kind": "numeric"
+    },
+    {
+      "position": 10,
+      "name": "log_price_per_effective_bedroom",
+      "dtype": "float64",
+      "kind": "numeric"
+    },
+    {
+      "position": 11,
+      "name": "neighbourhood_group_Bronx",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 12,
+      "name": "neighbourhood_group_Brooklyn",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 13,
+      "name": "neighbourhood_group_Manhattan",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 14,
+      "name": "neighbourhood_group_Queens",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 15,
+      "name": "neighbourhood_group_Staten Island",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 16,
+      "name": "neighbourhood_Arverne",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 17,
+      "name": "neighbourhood_Astoria",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 18,
+      "name": "neighbourhood_Bay Ridge",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 19,
+      "name": "neighbourhood_Bedford-Stuyvesant",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 20,
+      "name": "neighbourhood_Bensonhurst",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 21,
+      "name": "neighbourhood_Boerum Hill",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 22,
+      "name": "neighbourhood_Borough Park",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 23,
+      "name": "neighbourhood_Briarwood",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 24,
+      "name": "neighbourhood_Brighton Beach",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 25,
+      "name": "neighbourhood_Brooklyn Heights",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 26,
+      "name": "neighbourhood_Brownsville",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 27,
+      "name": "neighbourhood_Bushwick",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 28,
+      "name": "neighbourhood_Cambria Heights",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 29,
+      "name": "neighbourhood_Canarsie",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 30,
+      "name": "neighbourhood_Carroll Gardens",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 31,
+      "name": "neighbourhood_Chelsea",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 32,
+      "name": "neighbourhood_Chinatown",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 33,
+      "name": "neighbourhood_Clinton Hill",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 34,
+      "name": "neighbourhood_College Point",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 35,
+      "name": "neighbourhood_Concourse",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 36,
+      "name": "neighbourhood_Corona",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 37,
+      "name": "neighbourhood_Crown Heights",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 38,
+      "name": "neighbourhood_Cypress Hills",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 39,
+      "name": "neighbourhood_Ditmars Steinway",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 40,
+      "name": "neighbourhood_East Elmhurst",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 41,
+      "name": "neighbourhood_East Flatbush",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 42,
+      "name": "neighbourhood_East Harlem",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 43,
+      "name": "neighbourhood_East New York",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 44,
+      "name": "neighbourhood_East Village",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 45,
+      "name": "neighbourhood_Elmhurst",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 46,
+      "name": "neighbourhood_Far Rockaway",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 47,
+      "name": "neighbourhood_Financial District",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 48,
+      "name": "neighbourhood_Flatbush",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 49,
+      "name": "neighbourhood_Flatiron District",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 50,
+      "name": "neighbourhood_Flatlands",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 51,
+      "name": "neighbourhood_Flushing",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 52,
+      "name": "neighbourhood_Fordham",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 53,
+      "name": "neighbourhood_Forest Hills",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 54,
+      "name": "neighbourhood_Fort Greene",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 55,
+      "name": "neighbourhood_Glendale",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 56,
+      "name": "neighbourhood_Gowanus",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 57,
+      "name": "neighbourhood_Gramercy",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 58,
+      "name": "neighbourhood_Greenpoint",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 59,
+      "name": "neighbourhood_Greenwich Village",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 60,
+      "name": "neighbourhood_Harlem",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 61,
+      "name": "neighbourhood_Hell's Kitchen",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 62,
+      "name": "neighbourhood_Inwood",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 63,
+      "name": "neighbourhood_Jackson Heights",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 64,
+      "name": "neighbourhood_Jamaica",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 65,
+      "name": "neighbourhood_Jamaica Estates",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 66,
+      "name": "neighbourhood_Kensington",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 67,
+      "name": "neighbourhood_Kingsbridge",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 68,
+      "name": "neighbourhood_Kips Bay",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 69,
+      "name": "neighbourhood_Laurelton",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 70,
+      "name": "neighbourhood_Little Italy",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 71,
+      "name": "neighbourhood_Long Island City",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 72,
+      "name": "neighbourhood_Longwood",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 73,
+      "name": "neighbourhood_Lower East Side",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 74,
+      "name": "neighbourhood_Maspeth",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 75,
+      "name": "neighbourhood_Midtown",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 76,
+      "name": "neighbourhood_Midwood",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 77,
+      "name": "neighbourhood_Morningside Heights",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 78,
+      "name": "neighbourhood_Mott Haven",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 79,
+      "name": "neighbourhood_Murray Hill",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 80,
+      "name": "neighbourhood_Nolita",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 81,
+      "name": "neighbourhood_Norwood",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 82,
+      "name": "neighbourhood_Ozone Park",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 83,
+      "name": "neighbourhood_Park Slope",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 84,
+      "name": "neighbourhood_Prospect Heights",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 85,
+      "name": "neighbourhood_Prospect-Lefferts Gardens",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 86,
+      "name": "neighbourhood_Queens Village",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 87,
+      "name": "neighbourhood_Rego Park",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 88,
+      "name": "neighbourhood_Richmond Hill",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 89,
+      "name": "neighbourhood_Ridgewood",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 90,
+      "name": "neighbourhood_Rockaway Beach",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 91,
+      "name": "neighbourhood_Rosedale",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 92,
+      "name": "neighbourhood_Sheepshead Bay",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 93,
+      "name": "neighbourhood_SoHo",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 94,
+      "name": "neighbourhood_South Ozone Park",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 95,
+      "name": "neighbourhood_South Slope",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 96,
+      "name": "neighbourhood_Springfield Gardens",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 97,
+      "name": "neighbourhood_St. Albans",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 98,
+      "name": "neighbourhood_St. George",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 99,
+      "name": "neighbourhood_Sunnyside",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 100,
+      "name": "neighbourhood_Sunset Park",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 101,
+      "name": "neighbourhood_Theater District",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 102,
+      "name": "neighbourhood_Tompkinsville",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 103,
+      "name": "neighbourhood_Tribeca",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 104,
+      "name": "neighbourhood_Upper East Side",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 105,
+      "name": "neighbourhood_Upper West Side",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 106,
+      "name": "neighbourhood_Wakefield",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 107,
+      "name": "neighbourhood_Washington Heights",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 108,
+      "name": "neighbourhood_West Village",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 109,
+      "name": "neighbourhood_Williamsbridge",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 110,
+      "name": "neighbourhood_Williamsburg",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 111,
+      "name": "neighbourhood_Windsor Terrace",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 112,
+      "name": "neighbourhood_Woodhaven",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 113,
+      "name": "neighbourhood_Woodside",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 114,
+      "name": "neighbourhood_infrequent_sklearn",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 115,
+      "name": "room_type_Entire home/apt",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 116,
+      "name": "room_type_Hotel room",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 117,
+      "name": "room_type_Private room",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 118,
+      "name": "room_type_Shared room",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 119,
+      "name": "license_Exempt",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 120,
+      "name": "license_License",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 121,
+      "name": "license_No License",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 122,
+      "name": "is_Studio",
+      "dtype": "int8",
+      "kind": "binary"
+    },
+    {
+      "position": 123,
+      "name": "is_multi_listing_host",
+      "dtype": "int8",
+      "kind": "binary"
+    }
+  ],
+  "schema_hash": "92a206f447e61cccbb0b8f2a9177e6efca9a7a17c3def2dde2b04b70b60babb4",
+  "fit_scope": "Train only",
+  "versions": {
+    "python": "3.15.2",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "run_id": "20261220_211216"
+}

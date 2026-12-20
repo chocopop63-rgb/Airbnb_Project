@@ -1,0 +1,126 @@
+﻿feature,source_feature,decision,candidate_flags,mutual_info,positive_rate,reason,step4_candidate_transform
+latitude,latitude,kept,,0.017456985119627344,,保留,保留原始值；不依 IQR 截斷
+longitude,longitude,kept,,0.019757140766516024,,保留,保留原始值；不截斷地理位置
+log_price,price,kept,|r|>=0.8,0.0025784316183565803,,保留於 124 欄基準；候選標記僅送 Step 6 評估,優先評估 log1p；對照原始、P99、P99.9 截斷 + log1p
+log_baths,baths,kept,,0.0036376060887854944,,保留,候選 Train 中位數填補；保留極端值待查
+minimum_nights,minimum_nights,kept,|r|>=0.8,0.008161338998675438,,保留於 124 欄基準；候選標記僅送 Step 6 評估,保留；候選 Binning 或 30 天指示變數
+log_calculated_host_listings_count,calculated_host_listings_count,kept,,0.022300932442804067,,保留,保留；候選 log1p、規模 Binning、多房源指示
+availability_365,availability_365,kept,,0.005231578939857151,,保留,保留；候選區間或 0、365 天指示
+bedrooms,bedrooms,kept,MI=0,0.0,,保留於 124 欄基準；候選標記僅送 Step 6 評估,Studio 設為 0 的候選方案；其餘保留；不作普通中位數填補
+log_beds,beds,kept,,0.004718206292854132,,保留,保留原始值
+log_price_per_bed,price_per_bed,kept,|r|>=0.8,0.0013805292135620206,,保留於 124 欄基準；候選標記僅送 Step 6 評估,
+log_price_per_effective_bedroom,price_per_effective_bedroom,kept,|r|>=0.8,0.00839396110262669,,保留於 124 欄基準；候選標記僅送 Step 6 評估,
+availability_ratio,availability_ratio,excluded,,,,與 availability_365 完全冗餘（線性比例），正式排除,
+neighbourhood_group_Bronx,neighbourhood_group,kept,,0.00010379030631954556,0.046271414175344305,保留,完整 One-Hot Encoding（5 欄）
+neighbourhood_group_Brooklyn,neighbourhood_group,kept,,0.005391865670123369,0.3756298286865972,保留,完整 One-Hot Encoding（5 欄）
+neighbourhood_group_Manhattan,neighbourhood_group,kept,,0.0047628248107390025,0.36714813570708765,保留,完整 One-Hot Encoding（5 欄）
+neighbourhood_group_Queens,neighbourhood_group,kept,,1.5281307764319907e-06,0.1960026872690628,保留,完整 One-Hot Encoding（5 欄）
+neighbourhood_group_Staten Island,neighbourhood_group,kept,,0.0002240806793944658,0.01494793416190796,保留,完整 One-Hot Encoding（5 欄）
+neighbourhood_Arverne,neighbourhood,kept,rare_binary<1%,0.00013711468730724131,0.0032751091703056767,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Astoria,neighbourhood,kept,,0.00021617626103224638,0.02074235807860262,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Bay Ridge,neighbourhood,kept,rare_binary<1%,3.7211009189813075e-05,0.003611017803157541,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Bedford-Stuyvesant,neighbourhood,kept,,0.00015771642534461588,0.0754954652334565,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Bensonhurst,neighbourhood,kept,rare_binary<1%,7.096139582091687e-05,0.0016795431642593216,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Boerum Hill,neighbourhood,kept,rare_binary<1%,0.0003428092677526945,0.002267383271750084,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Borough Park,neighbourhood,kept,rare_binary<1%,0.0001674733350865874,0.0023513604299630502,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Briarwood,neighbourhood,kept,rare_binary<1%,7.742622497226327e-07,0.0019314746388982198,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Brighton Beach,neighbourhood,kept,rare_binary<1%,1.6381349427443135e-05,0.0017635203224722876,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Brooklyn Heights,neighbourhood,kept,rare_binary<1%,3.09623652785607e-05,0.002015451797111186,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Brownsville,neighbourhood,kept,rare_binary<1%,0.00014363035513692947,0.0051226066509909305,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Bushwick,neighbourhood,kept,,0.00013679717891690313,0.034178703392677194,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Cambria Heights,neighbourhood,kept,rare_binary<1%,0.00025385209413038463,0.0016795431642593216,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Canarsie,neighbourhood,kept,rare_binary<1%,0.0002538191296965935,0.009825327510917031,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Carroll Gardens,neighbourhood,kept,rare_binary<1%,0.0004313810201926159,0.0046187437017131345,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Chelsea,neighbourhood,kept,,0.0002238645207724571,0.01587168290225059,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Chinatown,neighbourhood,kept,rare_binary<1%,2.5447630793888967e-06,0.00705408128988915,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Clinton Hill,neighbourhood,kept,rare_binary<1%,0.00036414267564328787,0.009321464561639235,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_College Point,neighbourhood,kept,rare_binary<1%,9.870850693778979e-05,0.0019314746388982198,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Concourse,neighbourhood,kept,rare_binary<1%,1.6381349427443135e-05,0.0017635203224722876,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Corona,neighbourhood,kept,rare_binary<1%,1.12928483828891e-05,0.0029392005374538127,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Crown Heights,neighbourhood,kept,,0.00034560485802961893,0.033254954652334565,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Cypress Hills,neighbourhood,kept,rare_binary<1%,2.5010875142495587e-06,0.007893852872018811,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Ditmars Steinway,neighbourhood,kept,rare_binary<1%,3.452087300529101e-05,0.00705408128988915,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_East Elmhurst,neighbourhood,kept,,0.0001838526653116495,0.010497144776620759,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_East Flatbush,neighbourhood,kept,,3.792064021595348e-05,0.0190628149143433,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_East Harlem,neighbourhood,kept,,2.896650080645019e-05,0.01839099764863957,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_East New York,neighbourhood,kept,,0.0001197576870430924,0.013856231105139402,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_East Village,neighbourhood,kept,,1.874938481560319e-05,0.020070540812898892,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Elmhurst,neighbourhood,kept,rare_binary<1%,2.590520331025026e-07,0.006130332549546523,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Far Rockaway,neighbourhood,kept,rare_binary<1%,7.096139582091687e-05,0.0016795431642593216,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Financial District,neighbourhood,kept,rare_binary<1%,0.00022887982915417195,0.009489418878065167,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Flatbush,neighbourhood,kept,,6.320370998833501e-05,0.013940208263352368,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Flatiron District,neighbourhood,kept,rare_binary<1%,0.0003429251416333717,0.002015451797111186,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Flatlands,neighbourhood,kept,rare_binary<1%,1.996021286710444e-06,0.0032751091703056767,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Flushing,neighbourhood,kept,,9.963722795916508e-05,0.016375545851528384,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Fordham,neighbourhood,kept,rare_binary<1%,8.518771762042665e-05,0.002015451797111186,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Forest Hills,neighbourhood,kept,rare_binary<1%,0.00014528606322818279,0.003778972119583473,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Fort Greene,neighbourhood,kept,rare_binary<1%,0.00017030556632229368,0.008733624454148471,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Glendale,neighbourhood,kept,rare_binary<1%,3.700364171958792e-06,0.002099428955324152,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Gowanus,neighbourhood,kept,rare_binary<1%,0.00014609197948555809,0.00428283506886127,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Gramercy,neighbourhood,kept,rare_binary<1%,0.00033813104568444427,0.007222035606315082,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Greenpoint,neighbourhood,kept,,0.000811884112641359,0.013520322472287538,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Greenwich Village,neighbourhood,kept,rare_binary<1%,9.824510951226065e-06,0.003527040644944575,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Harlem,neighbourhood,kept,,9.926642459769791e-05,0.05450117568021498,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Hell's Kitchen,neighbourhood,kept,,0.0016294690740142823,0.03963721867651999,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Inwood,neighbourhood,kept,rare_binary<1%,5.843038430267816e-09,0.003611017803157541,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Jackson Heights,neighbourhood,kept,rare_binary<1%,0.0001987989476265658,0.006970104131676184,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Jamaica,neighbourhood,kept,,7.826727702310576e-05,0.01259657373194491,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Jamaica Estates,neighbourhood,kept,rare_binary<1%,8.982817249308548e-05,0.0018474974806852536,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Kensington,neighbourhood,kept,rare_binary<1%,9.669743533871449e-05,0.0032751091703056767,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Kingsbridge,neighbourhood,kept,rare_binary<1%,0.00016621456704732276,0.0027712462210278802,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Kips Bay,neighbourhood,kept,rare_binary<1%,4.801547781863903e-05,0.008481692979509573,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Laurelton,neighbourhood,kept,rare_binary<1%,0.00045764948245305935,0.0026872690628149142,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Little Italy,neighbourhood,kept,rare_binary<1%,0.0002805496595887323,0.003778972119583473,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Long Island City,neighbourhood,kept,,1.4195739192514323e-05,0.013436345314074572,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Longwood,neighbourhood,kept,rare_binary<1%,6.0140036587831916e-05,0.0017635203224722876,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Lower East Side,neighbourhood,kept,,0.0002642853046755482,0.012932482364796775,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Maspeth,neighbourhood,kept,rare_binary<1%,9.824510951226065e-06,0.003527040644944575,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Midtown,neighbourhood,kept,,0.0016716075027565641,0.03401074907625126,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Midwood,neighbourhood,kept,rare_binary<1%,7.518892747789018e-05,0.0026032919046019482,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Morningside Heights,neighbourhood,kept,rare_binary<1%,4.647609653652199e-06,0.0026032919046019482,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Mott Haven,neighbourhood,kept,rare_binary<1%,1.4243597985238304e-05,0.0031071548538797447,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Murray Hill,neighbourhood,kept,rare_binary<1%,0.00014428174396689981,0.00898555592878737,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Nolita,neighbourhood,kept,rare_binary<1%,0.0002674988755454645,0.003359086328518643,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Norwood,neighbourhood,kept,rare_binary<1%,0.00014194559555512744,0.0016795431642593216,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Ozone Park,neighbourhood,kept,rare_binary<1%,4.0285301100815e-05,0.0024353375881760162,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Park Slope,neighbourhood,kept,rare_binary<1%,0.00043300229645203657,0.008061807188444743,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Prospect Heights,neighbourhood,kept,rare_binary<1%,0.0002530101268018892,0.004366812227074236,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Prospect-Lefferts Gardens,neighbourhood,kept,rare_binary<1%,3.0353008104860857e-07,0.009993281827342963,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Queens Village,neighbourhood,kept,rare_binary<1%,3.373296581565127e-05,0.0030231776956667787,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Rego Park,neighbourhood,kept,rare_binary<1%,5.605072013839443e-06,0.002015451797111186,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Richmond Hill,neighbourhood,kept,rare_binary<1%,6.706965684300263e-05,0.0048706751763520325,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Ridgewood,neighbourhood,kept,rare_binary<1%,8.664926308370527e-06,0.008733624454148471,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Rockaway Beach,neighbourhood,kept,rare_binary<1%,0.00013711468730724131,0.0032751091703056767,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Rosedale,neighbourhood,kept,rare_binary<1%,0.00020673396696052615,0.003946926436009406,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Sheepshead Bay,neighbourhood,kept,rare_binary<1%,4.935659913639975e-06,0.003443063486731609,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_SoHo,neighbourhood,kept,rare_binary<1%,1.7780408523987434e-07,0.005878401074907625,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_South Ozone Park,neighbourhood,kept,rare_binary<1%,5.767715930813386e-05,0.0031911320120927107,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_South Slope,neighbourhood,kept,rare_binary<1%,0.00019770771507807519,0.0038629492777964396,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Springfield Gardens,neighbourhood,kept,rare_binary<1%,7.358909699090206e-05,0.0054585152838427945,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_St. Albans,neighbourhood,kept,rare_binary<1%,6.869397244431939e-05,0.006382264024185421,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_St. George,neighbourhood,kept,rare_binary<1%,8.982817249308548e-05,0.0018474974806852536,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Sunnyside,neighbourhood,kept,rare_binary<1%,1.373006311470009e-05,0.00705408128988915,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Sunset Park,neighbourhood,kept,rare_binary<1%,0.00017635333754822177,0.008817601612361437,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Theater District,neighbourhood,kept,rare_binary<1%,0.0007174451939987309,0.005710446758481693,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Tompkinsville,neighbourhood,kept,rare_binary<1%,1.2315581740639974e-05,0.0016795431642593216,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Tribeca,neighbourhood,kept,rare_binary<1%,6.818522012788002e-05,0.0025193147463889822,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Upper East Side,neighbourhood,kept,,0.0004675762884165796,0.037621766879408804,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Upper West Side,neighbourhood,kept,,0.00024012682108652886,0.02888814242526033,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Wakefield,neighbourhood,kept,rare_binary<1%,1.964615699831182e-05,0.0032751091703056767,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Washington Heights,neighbourhood,kept,,2.6889822571743785e-05,0.015115888478333893,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_West Village,neighbourhood,kept,,3.7060656092958826e-05,0.010497144776620759,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Williamsbridge,neighbourhood,kept,rare_binary<1%,0.00015258342405432938,0.0028552233792408467,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Williamsburg,neighbourhood,kept,,0.0008618896256692675,0.04501175680214981,保留,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Windsor Terrace,neighbourhood,kept,rare_binary<1%,8.974870463022847e-05,0.0027712462210278802,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Woodhaven,neighbourhood,kept,rare_binary<1%,0.00013711468730724131,0.0032751091703056767,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_Woodside,neighbourhood,kept,rare_binary<1%,0.0004350385560841132,0.008733624454148471,保留於 124 欄基準；候選標記僅送 Step 6 評估,Min_Count=20 合併 + OHE（99 欄）
+neighbourhood_infrequent_sklearn,neighbourhood,kept,,0.0004437875091135163,0.06961706415854887,保留,Min_Count=20 合併 + OHE（99 欄）
+room_type_Entire home/apt,room_type,kept,|r|>=0.8,0.0014931518195715754,0.5551729929459187,保留於 124 欄基準；候選標記僅送 Step 6 評估,完整 One-Hot Encoding（4 欄）
+room_type_Hotel room,room_type,kept,rare_binary<1%,0.0012348941736564749,0.006802149815250252,保留於 124 欄基準；候選標記僅送 Step 6 評估,完整 One-Hot Encoding（4 欄）
+room_type_Private room,room_type,kept,|r|>=0.8,0.000821031294674035,0.4259321464561639,保留於 124 欄基準；候選標記僅送 Step 6 評估,完整 One-Hot Encoding（4 欄）
+room_type_Shared room,room_type,kept,,0.00021059707264495069,0.012092710782667115,保留,完整 One-Hot Encoding（4 欄）
+license_Exempt,license,kept,,0.006447498708115437,0.08859590191467921,保留,完整 One-Hot Encoding（3 欄）；確認推論時可取得
+license_License,license,kept,,0.004099178897121466,0.059119919381928114,保留,完整 One-Hot Encoding（3 欄）；確認推論時可取得
+license_No License,license,kept,|r|>=0.8,0.0010877749859152935,0.8522841787033927,保留於 124 欄基準；候選標記僅送 Step 6 評估,完整 One-Hot Encoding（3 欄）；確認推論時可取得
+is_Studio,is_Studio,kept,,0.0006207935202020703,0.0898555592878737,保留,保留 0、1（1 欄）
+is_multi_listing_host,is_multi_listing_host,kept,,0.009706479095156803,0.5435001679543164,保留,

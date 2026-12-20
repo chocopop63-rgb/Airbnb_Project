@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Airbnb_Web 單元測試（xUnit）：CSV 原子寫入與防重、公式注入、路徑白名單、批次解析、Step 6 報表讀取 -->
+
+  <PropertyGroup>
+    <!-- 目標框架：與網站相同 .NET 10.0 -->
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- 啟用隱含 using -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 啟用可為 null 的參考型別分析 -->
+    <Nullable>enable</Nullable>
+    <!-- 測試專案不打包 -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 覆蓋率收集器 -->
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <!-- 測試 SDK -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <!-- xUnit 測試框架 -->
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <!-- Visual Studio 測試總管整合 -->
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 受測網站專案 -->
+    <ProjectReference Include="..\Airbnb_Web.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 全域 using Xunit -->
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

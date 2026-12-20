@@ -1,0 +1,5 @@
+﻿feature,source,formula,upper,reference_upper,train_mean_raw,train_max_raw,capped_Train,capped_Validation,capped_Test,capped_Predict,status
+log_price_per_bed,price_per_bed,price / beds,475.0,475.0,130.49760945605544,100000.0,118,40,17,78,kept
+log_price_per_effective_bedroom,price_per_effective_bedroom,"price / max(bedrooms, 1)",500.0,500.0,148.09024462013,100000.0,115,35,20,81,kept
+availability_ratio,availability_365,availability_365 / 365,,,0.5673223020324774,1.0,0,0,0,0,excluded (redundant with availability_365)
+is_multi_listing_host,calculated_host_listings_count,calculated_host_listings_count > 1,,,0.5435001679543164,1.0,0,0,0,0,kept

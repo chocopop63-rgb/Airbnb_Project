@@ -1,0 +1,17 @@
+﻿experiment,dataset,rows,columns,identical,max_abs_diff
+A1,Train,11908,124,True,0.0
+A1,Validation,2549,124,True,0.0
+A1,Test,2549,124,True,0.0
+A1,Predict,3752,124,True,0.0
+A2,Train,11908,124,True,0.0
+A2,Validation,2549,124,True,0.0
+A2,Test,2549,124,True,0.0
+A2,Predict,3752,124,True,0.0
+B1,Train,11908,124,True,0.0
+B1,Validation,2549,124,True,0.0
+B1,Test,2549,124,True,0.0
+B1,Predict,3752,124,True,0.0
+B2,Train,11908,124,True,0.0
+B2,Validation,2549,124,True,0.0
+B2,Test,2549,124,True,0.0
+B2,Predict,3752,124,True,0.0

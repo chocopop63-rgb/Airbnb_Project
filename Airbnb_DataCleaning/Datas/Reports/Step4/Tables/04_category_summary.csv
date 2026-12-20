@@ -1,0 +1,6 @@
+﻿feature,n_categories,top_category,top_pct,top5_cum_pct,hhi,is_high_cardinality,rare_categories_lt_ratio,rare_rows,rare_rows_pct,min_category_count
+neighbourhood_group,5,Brooklyn,37.562982868659724,100.0,0.31667705967450144,False,0,0,0.0,178
+neighbourhood,214,Bedford-Stuyvesant,7.54954652334565,25.226738327175006,0.023444704666128597,True,190,4650,39.04937856902922,1
+room_type,4,Entire home/apt,55.51729929459187,100.0,0.48982774837746645,False,1,81,0.6802149815250252,81
+license,3,No License,85.22841787033927,100.0,0.7377327199719178,False,0,0,0.0,704
+is_Studio,2,0,91.01444407121264,100.0,0.8364369244941259,False,0,0,0.0,1070

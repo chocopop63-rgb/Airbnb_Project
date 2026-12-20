@@ -1,0 +1,14 @@
+<Solution>
+  <!-- Step 1–6：資料清洗、EDA、特徵工程、模型訓練（Python） -->
+  <Project Path="Airbnb_DataCleaning/Airbnb_DataCleaning.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="cbc059f0-a5e3-4fd4-b0e0-3278c6a7e08f">
+    <Build Project="false" />
+  </Project>
+  <!-- Step 7：Python FastAPI 推論服務（載入 Step 6 已核准模型，不重新訓練） -->
+  <Project Path="Airbnb_ModelPrediction/Airbnb_ModelPrediction.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="5e1a7c3d-2b84-4f0e-9c61-7d3a8e2f4b19">
+    <Build Project="false" />
+  </Project>
+  <!-- Step 7：ASP.NET Core MVC 網站（.NET 10.0，CSV 保存，不使用資料庫） -->
+  <Project Path="Airbnb_Web/Airbnb_Web.csproj" />
+  <!-- Step 7：網站單元測試（xUnit） -->
+  <Project Path="Airbnb_Web/Tests/Airbnb_Web.Tests.csproj" />
+</Solution>

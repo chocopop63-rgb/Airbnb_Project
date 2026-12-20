@@ -1,0 +1,23 @@
+@* ============================================================================
+   _PredictionResult.cshtml：推論結果卡：低分 / 高分機率、預測類別、閾值、模型版本與警示
+   依據：08 文件 7.7 單筆預測（顯示機率、類別、閾值、模型版本與警示）
+   ============================================================================ *@
+@model PredictResponseDto
+@{
+    var isLow = Model.PredictedRatingLabel == 0; // 是否判定低分
+}
+<div class="card border-@(isLow ? "danger" : "success") mb-3"> @* 結果卡（低分紅框、高分綠框） *@
+    <div class="card-body">
+        <div class="d-flex flex-wrap align-items-baseline gap-4"> @* 主要數字 *@
+            <div><div class="text-muted small">預測類別</div><div class="fs-3 fw-bold text-@(isLow ? "danger" : "success")">@(isLow ? "低分（≤ 4.49）" : "高分（> 4.49）")</div></div> @* 類別 *@
+            <div><div class="text-muted small">低分機率</div><div class="fs-3">@Model.ProbLow.ToString("P2")</div></div> @* 低分機率 *@
+            <div><div class="text-muted small">高分機率</div><div class="fs-3">@Model.ProbHigh.ToString("P2")</div></div> @* 高分機率 *@
+            <div><div class="text-muted small">低分閾值</div><div class="fs-3">@Model.ThresholdLow.ToString("0.00")</div></div> @* 閾值 *@
+        </div>
+        <div class="progress my-2" style="height: 10px;" role="progressbar" aria-label="低分機率" aria-valuenow="@((Model.ProbLow * 100).ToString("0"))" aria-valuemin="0" aria-valuemax="100"> @* 機率條 *@
+            <div class="progress-bar bg-danger" style="width: @((Model.ProbLow * 100).ToString("0.0", CultureInfo.InvariantCulture))%"></div> @* 低分比例 *@
+        </div>
+        <div class="small text-muted">模型 @Model.ExperimentId｜校準 @Model.Calibration｜run_id @Model.RunId｜schema @Model.SchemaHash[..Math.Min(12, Model.SchemaHash.Length)]…｜request @Model.RequestId</div> @* 版本資訊 *@
+    </div>
+</div>
+<partial name="_Warnings" model="Model.Warnings" /> @* 警示 *@

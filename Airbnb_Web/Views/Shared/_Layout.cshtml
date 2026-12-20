@@ -1,0 +1,53 @@
+﻿@* ============================================================================
+   _Layout.cshtml：共用版面（導覽列：首頁、預測、地圖、模擬、歷史、模型效能）
+   依據：08 文件 7.7 網頁功能與 MVC 路由
+   ============================================================================ *@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" /> @* 字元編碼 *@
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> @* 行動裝置縮放 *@
+    <title>@ViewData["Title"] - Airbnb 評分預測</title> @* 頁面標題 *@
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /> @* Bootstrap 樣式 *@
+    @await RenderSectionAsync("Styles", required: false) @* 各頁額外樣式（Leaflet 等） *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /> @* 網站樣式 *@
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-3"> @* 導覽列 *@
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">Airbnb 評分預測</a> @* 品牌 *@
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="切換導覽"> @* 行動版展開鈕 *@
+                    <span class="navbar-toggler-icon"></span> @* 圖示 *@
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav"> @* 選單 *@
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">首頁</a></li> @* 首頁 *@
+                        <li class="nav-item dropdown"> @* 預測下拉 *@
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">預測</a> @* 標題 *@
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Prediction" asp-action="Single">單筆預測</a></li> @* 單筆 *@
+                                <li><a class="dropdown-item" asp-controller="Prediction" asp-action="Batch">批次預測</a></li> @* 批次 *@
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Map" asp-action="Index">地圖</a></li> @* 地圖 *@
+                        <li class="nav-item"><a class="nav-link" asp-controller="Simulation" asp-action="Index">模擬</a></li> @* 模擬 *@
+                        <li class="nav-item"><a class="nav-link" asp-controller="History" asp-action="Index">歷史</a></li> @* 歷史 *@
+                        <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">模型效能</a></li> @* 儀表板 *@
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="container-xl pb-4" role="main"> @* 主內容 *@
+        @RenderBody() @* 各頁內容 *@
+    </main>
+    <footer class="border-top text-muted small py-2"> @* 頁尾 *@
+        <div class="container-xl">預測結果為模型推估的機率，不代表因果；資料以 CSV 保存，不使用資料庫。</div> @* 使用限制 *@
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script> @* jQuery（驗證套件需要） *@
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> @* Bootstrap JS *@
+    <script src="~/js/site.js" asp-append-version="true"></script> @* 共用 JS *@
+    @await RenderSectionAsync("Scripts", required: false) @* 各頁 JS *@
+</body>
+</html>

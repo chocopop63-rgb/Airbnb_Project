@@ -1,0 +1,15 @@
+﻿feature,rule,fill_value,filled_Train,filled_Validation,filled_Test,filled_Predict,filled_total
+latitude,missing → Train median,40.7214553,0,0,0,0,0
+longitude,missing → Train median,-73.94784,0,0,0,0,0
+price,missing → Train median,125.0,0,0,0,0,0
+baths,missing → Train median,1.0,7,1,1,4,13
+minimum_nights,missing → Train median,30.0,0,0,0,0,0
+calculated_host_listings_count,missing → Train median,2.0,0,0,0,0,0
+availability_365,missing → Train median,213.0,0,0,0,0,0
+bedrooms,Studio & missing → 0,0.0,1070,233,172,340,1815
+bedrooms,non-Studio & missing → Train non-Studio median,1.0,0,0,0,0,0
+beds,missing → Train median,1.0,0,0,0,0,0
+neighbourhood_group,missing → constant,__MISSING__,0,0,0,0,0
+neighbourhood,missing → constant,__MISSING__,0,0,0,0,0
+room_type,missing → constant,__MISSING__,0,0,0,0,0
+license,missing → constant,__MISSING__,0,0,0,0,0

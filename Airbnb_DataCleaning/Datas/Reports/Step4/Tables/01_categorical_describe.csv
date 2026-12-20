@@ -1,0 +1,6 @@
+﻿feature,count,missing,unique,top,freq,top_pct
+neighbourhood_group,11908,0,5,Brooklyn,4473,37.562982868659724
+neighbourhood,11908,0,214,Bedford-Stuyvesant,899,7.54954652334565
+room_type,11908,0,4,Entire home/apt,6611,55.51729929459187
+license,11908,0,3,No License,10149,85.22841787033927
+is_Studio,11908,0,2,0,10838,91.01444407121264

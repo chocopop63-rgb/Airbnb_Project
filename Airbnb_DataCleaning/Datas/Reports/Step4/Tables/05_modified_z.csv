@@ -1,0 +1,10 @@
+﻿feature,n,median,mad,threshold,n_outliers,outlier_pct,mad_applicable
+price,11908,125.0,51.0,3.5,718,6.029559959690964,True
+latitude,11908,40.7214553,0.04011469999999662,3.5,2,0.016795431642593214,True
+longitude,11908,-73.94784,0.03219049999999868,3.5,466,3.913335572724219,True
+minimum_nights,11908,30.0,0.0,3.5,,,False
+calculated_host_listings_count,11908,2.0,1.0,3.5,1984,16.661068189452468,True
+availability_365,11908,213.0,130.0,3.5,0,0.0,True
+bedrooms,10838,1.0,0.0,3.5,,,False
+beds,11908,1.0,0.0,3.5,,,False
+baths,11901,1.0,0.0,3.5,,,False
